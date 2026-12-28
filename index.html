@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plab-Port | ภาษาอังกฤษเพื่อการสื่อสาร</title>
+  <title>Plab-Port | English for Communication</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -129,22 +130,22 @@
     .unit-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .unit-chip.locked { opacity: 0.5; cursor: default; }
 
-    /* ---------- SVG UNIT BANNER ---------- */
+    /* ---------- PHOTO UNIT BANNER (ไม่ต้องเซฟไฟล์รูป) ---------- */
     .unit-banner {
-      border-radius: 18px; padding: 24px; color: #fff; margin-bottom: 16px;
-      position: relative; overflow: hidden; display: flex; align-items: center;
-      justify-content: space-between; gap: 16px; box-shadow: 0 10px 24px rgba(15,23,42,0.12);
+      border-radius: 18px; padding: 32px 28px; color: #fff; margin-bottom: 16px;
+      position: relative; overflow: hidden; display: flex; align-items: flex-end;
+      min-height: 165px; background-size: cover; background-position: center;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.16);
     }
-    .banner-text { position: relative; z-index: 2; }
-    .banner-tag { font-size: 0.75rem; font-weight: 600; opacity: 0.9; letter-spacing: 0.06em; margin-bottom: 4px; }
-    .banner-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
-    .banner-sub { font-size: 0.9rem; opacity: 0.92; }
-    .banner-art {
-      position: relative; z-index: 2; font-size: 3.1rem;
-      background: rgba(255,255,255,0.18); backdrop-filter: blur(4px);
-      width: 84px; height: 84px; border-radius: 20px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    .unit-banner::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.55) 55%, rgba(15,23,42,0.18) 100%);
+      z-index: 1;
     }
+    .banner-text { position: relative; z-index: 2; max-width: 680px; }
+    .banner-tag { font-size: 0.75rem; font-weight: 600; color: #93c5fd; letter-spacing: 0.08em; margin-bottom: 6px; text-transform: uppercase; }
+    .banner-title { font-size: 1.65rem; font-weight: 700; margin-bottom: 4px; text-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+    .banner-sub { font-size: 0.92rem; opacity: 0.92; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
 
     .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     .tab-btn {
@@ -245,19 +246,13 @@
 
       <div id="unitChipNav" class="chip-nav"></div>
 
-      <!-- SVG DECORATIVE UNIT BANNER (ไม่ต้องเซฟไฟล์รูป) -->
+      <!-- PHOTO UNIT BANNER (ไม่ต้องเซฟไฟล์รูป) -->
       <div id="unitBannerCard" class="unit-banner">
         <div class="banner-text">
           <div id="bannerTag" class="banner-tag">UNIT 1 · ENGLISH FOR COMMUNICATION</div>
           <div id="bannerTitle" class="banner-title">Getting to Know You</div>
           <div id="bannerSub" class="banner-sub">ฝึกทักทาย แนะนำตัว และคุยเรื่องงานอดิเรก</div>
         </div>
-        <div id="bannerArt" class="banner-art">👋</div>
-        <svg style="position:absolute; right:-20px; bottom:-20px; width:240px; height:150px; opacity:0.14; z-index:1;" viewBox="0 0 240 150" fill="none">
-          <circle cx="185" cy="115" r="95" fill="white"/>
-          <circle cx="70" cy="135" r="48" fill="white"/>
-          <path d="M10 30 Q 80 10, 140 50 T 230 20" stroke="white" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
-        </svg>
       </div>
 
       <div class="card" style="padding:16px 20px;">
@@ -340,22 +335,22 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzx6e1w6JQEDPZuDGcTT
 const MAX_ATTEMPTS = 3;
 
 const BANNER_STYLES = {
-  1: { grad: "linear-gradient(135deg, #1e3a8a, #3b82f6)", icon: "👋", sub: "ฝึกทักทาย แนะนำตัว และคุยเรื่องงานอดิเรก" },
-  2: { grad: "linear-gradient(135deg, #0f766e, #14b8a6)", icon: "⏰", sub: "เล่ากิจวัตรประจำวันและเวลาต่างๆ" },
-  3: { grad: "linear-gradient(135deg, #7e22ce, #a855f7)", icon: "👨‍👩‍👧‍👦", sub: "บรรยายลักษณะครอบครัวและเพื่อน" },
-  4: { grad: "linear-gradient(135deg, #0369a1, #38bdf8)", icon: "🏫", sub: "ถาม-ตอบเกี่ยวกับชีวิตในโรงเรียน" },
-  5: { grad: "linear-gradient(135deg, #be185d, #f472b6)", icon: "🎨", sub: "บอกสิ่งที่ชอบและไม่ชอบในเวลาว่าง" },
-  6: { grad: "linear-gradient(135deg, #15803d, #4ade80)", icon: "🥗", sub: "การสั่งอาหารและการให้คำแนะนำด้านสุขภาพ" },
-  7: { grad: "linear-gradient(135deg, #b45309, #fbbf24)", icon: "🛍️", sub: "การซื้อของและเปรียบเทียบสินค้า" },
-  8: { grad: "linear-gradient(135deg, #334155, #64748b)", icon: "🎤", sub: "ทักษะการนำเสนอผลงานกลางภาค" },
-  9: { grad: "linear-gradient(135deg, #0e7490, #22d3ee)", icon: "🧳", sub: "การถามและบอกเส้นทางในการเดินทาง" },
-  10: { grad: "linear-gradient(135deg, #4338ca, #818cf8)", icon: "📱", sub: "สนทนาเกี่ยวกับเทคโนโลยีและโซเชียลมีเดีย" },
-  11: { grad: "linear-gradient(135deg, #c2410c, #fb923c)", icon: "🌍", sub: "เปรียบเทียบวัฒนธรรมรอบโลก" },
-  12: { grad: "linear-gradient(135deg, #9d174d, #ec4899)", icon: "🎬", sub: "การแสดงความคิดเห็นเกี่ยวกับสื่อและความบันเทิง" },
-  13: { grad: "linear-gradient(135deg, #1e40af, #60a5fa)", icon: "💼", sub: "พูดถึงอาชีพและแผนการในอนาคต" },
-  14: { grad: "linear-gradient(135deg, #0f766e, #2dd4bf)", icon: "💡", sub: "การสื่อสารเพื่อแก้ไขสถานการณ์ต่างๆ" },
-  15: { grad: "linear-gradient(135deg, #6d28d9, #a78bfa)", icon: "🗣️", sub: "การพูดต่อหน้าสาธารณชนอย่างมั่นใจ" },
-  16: { grad: "linear-gradient(135deg, #0f172a, #1d4ed8)", icon: "🏆", sub: "โครงงานนำเสนอการสื่อสารปลายภาค" }
+  1: { img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80", sub: "ฝึกทักทาย แนะนำตัว และคุยเรื่องงานอดิเรก" },
+  2: { img: "https://images.unsplash.com/photo-1495364141860-b0d03eccd065?auto=format&fit=crop&w=1200&q=80", sub: "เล่ากิจวัตรประจำวันและเวลาต่างๆ" },
+  3: { img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=80", sub: "บรรยายลักษณะครอบครัวและเพื่อน" },
+  4: { img: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80", sub: "ถาม-ตอบเกี่ยวกับชีวิตในโรงเรียน" },
+  5: { img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80", sub: "บอกสิ่งที่ชอบและไม่ชอบในเวลาว่าง" },
+  6: { img: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=80", sub: "การสั่งอาหารและการให้คำแนะนำด้านสุขภาพ" },
+  7: { img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80", sub: "การซื้อของและเปรียบเทียบสินค้า" },
+  8: { img: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80", sub: "ทักษะการนำเสนอผลงานกลางภาค" },
+  9: { img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80", sub: "การถามและบอกเส้นทางในการเดินทาง" },
+  10: { img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80", sub: "สนทนาเกี่ยวกับเทคโนโลยีและโซเชียลมีเดีย" },
+  11: { img: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=80", sub: "เปรียบเทียบวัฒนธรรมรอบโลก" },
+  12: { img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80", sub: "การแสดงความคิดเห็นเกี่ยวกับสื่อและความบันเทิง" },
+  13: { img: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80", sub: "พูดถึงอาชีพและแผนการในอนาคต" },
+  14: { img: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80", sub: "การสื่อสารเพื่อแก้ไขสถานการณ์ต่างๆ" },
+  15: { img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80", sub: "การพูดต่อหน้าสาธารณชนอย่างมั่นใจ" },
+  16: { img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80", sub: "โครงงานนำเสนอการสื่อสารปลายภาค" }
 };
 
 const UNIT_CATALOG = [
@@ -606,14 +601,10 @@ function renderUnitGrid() {
     } else if (!hasContent) {
       badgeHtml = `<span class="badge badge-idle">กำลังอัปเดต</span>`;
     }
-    const icon = (BANNER_STYLES[item.unit] && BANNER_STYLES[item.unit].icon) || "✈️";
     grid.innerHTML += `
       <div class="unit-card ${hasContent ? '' : 'locked'}" onclick="${hasContent ? `openUnit(${item.unit})` : ''}">
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span class="unit-num" style="margin:0;">Unit ${item.unit}</span>
-            <span style="font-size:1.3rem;">${icon}</span>
-          </div>
+          <span class="unit-num">Unit ${item.unit}</span>
           <div class="unit-title">${item.title}</div>
           <div class="unit-skill">${item.skill}</div>
         </div>
@@ -651,13 +642,12 @@ function openUnit(unitNum) {
   playedFullConv = false;
   blankChecked = false;
 
-  // Update SVG Banner
-  const bStyle = BANNER_STYLES[unitNum] || { grad: "linear-gradient(135deg, #0f172a, #1d4ed8)", icon: "✈️", sub: "ฝึกทักษะภาษาอังกฤษเพื่อการสื่อสาร" };
-  document.getElementById('unitBannerCard').style.background = bStyle.grad;
+  // Update Photo Banner
+  const bStyle = BANNER_STYLES[unitNum] || { img: BANNER_STYLES[1].img, sub: "ฝึกทักษะภาษาอังกฤษเพื่อการสื่อสาร" };
+  document.getElementById('unitBannerCard').style.backgroundImage = `url('${bStyle.img}')`;
   document.getElementById('bannerTag').textContent = `UNIT ${currentUnitData.unit} · ENGLISH FOR COMMUNICATION`;
   document.getElementById('bannerTitle').textContent = currentUnitData.title;
   document.getElementById('bannerSub').textContent = bStyle.sub;
-  document.getElementById('bannerArt').textContent = bStyle.icon;
 
   const displayInfo = [currentStudentId, currentStudentName, currentClassroom ? `(${currentClassroom})` : ''].filter(Boolean).join(' ');
   document.getElementById('lessonTitle').textContent = `Unit ${currentUnitData.unit}: ${currentUnitData.title}`;
