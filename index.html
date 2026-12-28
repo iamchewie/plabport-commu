@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plab-Port | English For Communication</title>
+  <title>Plab-Port | English for Communication</title>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -170,15 +170,15 @@
       <div class="login-icon-box">✈️</div>
       <div class="terminal-label">PLAB-PORT INTERNATIONAL TERMINAL</div>
       <h1 class="login-title">ภาษาอังกฤษเพื่อการสื่อสาร<br><span style="font-size:1.1rem; font-weight:500; color:#475569;">(English for Communication)</span></h1>
-      <p class="login-subtitle">กรุณาสแกนรหัสนักเรียนเพื่อเข้าสู่ระบบและดูความคืบหน้าการเรียน</p>
+      <p class="login-subtitle">เฉพาะนักเรียนชั้น <strong>ม.6/2</strong> เท่านั้น กรุณากรอกรหัสนักเรียนเพื่อเข้าสู่ระบบ</p>
       <label class="login-input-label" for="loginStudentId">รหัสประจำตัวนักเรียน</label>
-      <input type="text" id="loginStudentId" class="login-input" placeholder="กรอกรหัสนักเรียน" onkeydown="if(event.key==='Enter') login()" />
+      <input type="text" id="loginStudentId" class="login-input" placeholder="กรอกรหัสนักเรียน ม.6/2" onkeydown="if(event.key==='Enter') login()" />
       <button class="login-btn" onclick="login()">🛂 สแกน Passport &amp; เข้าสู่ระบบ</button>
       <div id="loginStatus" style="font-size:0.85rem; color:var(--muted); margin-top:12px;"></div>
     </div>
   </section>
 
-  <!-- VIEW 2: UNIT HUB (แถบความคืบหน้าโดยรวม + แยกย่อยรายบท) -->
+  <!-- VIEW 2: UNIT HUB -->
   <section id="viewHub" class="view">
     <div class="app-wrap">
       <div class="app-header">
@@ -212,7 +212,7 @@
     </div>
   </section>
 
-  <!-- VIEW 3: LESSON WORKSPACE (แถบความคืบหน้ารายบท + แยกย่อยรายเนื้อหา) -->
+  <!-- VIEW 3: LESSON WORKSPACE -->
   <section id="viewLesson" class="view">
     <div class="app-wrap">
       <div class="app-header">
@@ -226,10 +226,8 @@
         </div>
       </div>
 
-      <!-- MINI UNIT CHIP NAV -->
       <div id="unitChipNav" class="chip-nav"></div>
 
-      <!-- UNIT STEP PROGRESS CARD -->
       <div class="card" style="padding:16px 20px;">
         <div class="progress-meta">
           <span id="unitStepText">ความคืบหน้า Unit 1: 0/4 ขั้นตอน (0%)</span>
@@ -378,13 +376,14 @@ const UNITS_DATA = {
 };
 
 let currentStudentId = "";
+let currentStudentName = "";
+let currentClassroom = "ม.6/2";
 let currentUnitData = null;
 let studentRecords = [];
 let speakingState = [];
 let blankTotal = 0;
 let availableVoices = [];
 
-// Step trackers for current unit
 let listenedWords = new Set();
 let vocabChecked = false;
 let playedFullConv = false;
@@ -448,7 +447,6 @@ function playNextLine() {
   window.speechSynthesis.speak(u);
 }
 
-// ---------- PROGRESS COMPUTATION ----------
 function updateOverallProgressUI() {
   const passedCount = studentRecords.filter(r => r.status === 'Passed').length;
   const total = UNIT_CATALOG.length;
@@ -500,26 +498,44 @@ async function login() {
   const id = document.getElementById('loginStudentId').value.trim();
   const statusEl = document.getElementById('loginStatus');
   if (!id) { statusEl.textContent = "กรุณากรอกรหัสนักเรียนก่อนค่ะ"; return; }
-  statusEl.textContent = "⏳ กำลังตรวจสอบข้อมูล...";
-  currentStudentId = id;
+  statusEl.style.color = "var(--muted)";
+  statusEl.textContent = "⏳ กำลังตรวจสอบสิทธิ์ (ม.6/2)...";
   try {
     const res = await fetch(`${SCRIPT_URL}?action=getProgress&studentId=${encodeURIComponent(id)}`);
     const data = await res.json();
+    if (!data.ok && data.blocked) {
+      statusEl.style.color = "var(--danger)";
+      statusEl.textContent = `⛔ ${data.message}`;
+      return;
+    }
+    currentStudentId = id;
+    currentStudentName = data.studentName || "";
+    currentClassroom = data.classroom || "ม.6/2";
     studentRecords = (data.ok && Array.isArray(data.records)) ? data.records : [];
-  } catch (e) { studentRecords = []; }
-  statusEl.textContent = "";
-  showHub();
+    statusEl.style.color = "var(--muted)";
+    statusEl.textContent = "";
+    showHub();
+  } catch (e) {
+    statusEl.style.color = "var(--danger)";
+    statusEl.textContent = "⚠️ เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
+  }
 }
 
 function logout() {
-  currentStudentId = ""; currentUnitData = null; studentRecords = [];
+  currentStudentId = "";
+  currentStudentName = "";
+  currentClassroom = "ม.6/2";
+  currentUnitData = null;
+  studentRecords = [];
   document.getElementById('loginStudentId').value = "";
   switchView('viewLogin');
 }
 
 function showHub() {
   stopSpeech();
-  document.getElementById('hubStudentId').textContent = `รหัสนักเรียน: ${currentStudentId}`;
+  const displayName = currentStudentName ? ` · ${currentStudentName}` : '';
+  const displayClass = currentClassroom ? ` (${currentClassroom})` : '';
+  document.getElementById('hubStudentId').textContent = `${currentStudentId}${displayName}${displayClass}`;
   updateOverallProgressUI();
   renderUnitGrid();
   switchView('viewHub');
@@ -575,14 +591,14 @@ function openUnit(unitNum) {
   currentUnitData = UNITS_DATA[unitNum];
   if (!currentUnitData) return;
 
-  // Reset trackers
   listenedWords = new Set();
   vocabChecked = false;
   playedFullConv = false;
   blankChecked = false;
 
+  const displayInfo = [currentStudentId, currentStudentName, currentClassroom ? `(${currentClassroom})` : ''].filter(Boolean).join(' ');
   document.getElementById('lessonTitle').textContent = `Unit ${currentUnitData.unit}: ${currentUnitData.title}`;
-  document.getElementById('lessonSubtitle').textContent = `ภาษาอังกฤษเพื่อการสื่อสาร | รหัสนักเรียน: ${currentStudentId}`;
+  document.getElementById('lessonSubtitle').textContent = `ภาษาอังกฤษเพื่อการสื่อสาร | ${displayInfo}`;
   speakingState = currentUnitData.conversation.map(() => ({ attempts: 0, bestScore: 0, lastText: "" }));
 
   renderChipNav();
@@ -773,8 +789,8 @@ async function submitAll() {
   const payload = {
     action: "saveProgress",
     studentId: currentStudentId,
-    studentName: "",
-    classroom: "",
+    studentName: currentStudentName,
+    classroom: currentClassroom,
     unit: currentUnitData.unit,
     unitTitle: currentUnitData.title,
     vocabScore: getVocabScoreText(),
