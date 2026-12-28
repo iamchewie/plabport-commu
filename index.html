@@ -3,190 +3,307 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plab-Port to English | English for Communication</title>
+  <title>Plab-Port | English For Communication</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --bg: #f1f5f9;
+      --bg-grad-start: #0f172a;
+      --bg-grad-end: #1d4ed8;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --bg-page: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --success: #16a34a;
+      --success-soft: #dcfce7;
       --warning: #ca8a04;
+      --warning-soft: #fef9c3;
       --danger: #dc2626;
       --border: #e2e8f0;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 920px; margin: 0 auto; }
-    header {
-      background: linear-gradient(135deg, var(--primary), #2563eb);
-      color: #fff; padding: 20px; border-radius: 16px; margin-bottom: 16px;
+    * { box-sizing: border-box; font-family: 'Kanit', 'Segoe UI', sans-serif; }
+    body { margin: 0; color: var(--text); background: var(--bg-page); }
+
+    /* ---------- VIEW 1: FULL-SCREEN LOGIN ---------- */
+    #viewLogin {
+      display: none; min-height: 100vh; width: 100%;
+      background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    #viewLogin.active { display: flex; }
+    .login-card {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 24px;
+      padding: 40px 36px; text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.18);
+    }
+    .login-icon-box {
+      width: 68px; height: 68px; background: var(--primary-soft); border-radius: 18px;
+      display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 18px;
+    }
+    .terminal-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--primary); text-transform: uppercase; margin-bottom: 6px;
+    }
+    .login-title { font-size: 1.55rem; font-weight: 700; margin: 0 0 4px; line-height: 1.3; }
+    .login-subtitle { font-size: 0.88rem; color: var(--muted); margin: 0 0 24px; }
+    .login-input-label { display: block; text-align: left; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 8px; }
+    .login-input {
+      width: 100%; padding: 14px 16px; border: 1.5px solid #e2e8f0; background: #f8fafc;
+      border-radius: 12px; font-size: 1rem; text-align: center; outline: none; transition: 0.2s;
+    }
+    .login-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+    .login-btn {
+      width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px;
+      background: var(--primary); color: #fff; font-size: 0.98rem; font-weight: 600;
+      cursor: pointer; transition: 0.2s; box-shadow: 0 8px 18px rgba(29,78,216,0.25);
+    }
+    .login-btn:hover { background: var(--primary-hover); }
+
+    /* ---------- APP SHELL ---------- */
+    .app-wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .app-header {
+      background: linear-gradient(135deg, var(--bg-grad-start), var(--bg-grad-end));
+      color: #fff; padding: 18px 22px; border-radius: 18px; margin-bottom: 16px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    header h1 { margin: 0 0 4px; font-size: 1.4rem; }
-    header p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+    .app-header h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+    .app-header p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
-    }
-    .login-box { max-width: 420px; margin: 40px auto; text-align: center; }
-    label { font-size: 0.85rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 6px; text-align: left; }
-    input[type="text"], select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
     }
     .btn {
-      border: none; border-radius: 8px; padding: 9px 15px; cursor: pointer;
-      font-weight: 600; font-size: 0.88rem; transition: 0.15s;
+      border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+      font-weight: 500; font-size: 0.88rem; transition: 0.15s;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-record { background: var(--danger); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-outline { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .btn-outline { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .unit-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
+
+    /* ---------- PROGRESS BARS ---------- */
+    .progress-track {
+      width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px;
     }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #2563eb, #10b981); border-radius: 999px;
+      width: 0%; transition: width 0.35s ease;
+    }
+    .progress-meta {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 0.9rem; font-weight: 600;
+    }
+    .step-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .step-pill {
+      font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
+      background: #f1f5f9; color: var(--muted); font-weight: 500; border: 1px solid var(--border);
+    }
+    .step-pill.done { background: var(--success-soft); color: var(--success); border-color: #86efac; }
+    .condition-box {
+      background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px;
+      padding: 10px 14px; font-size: 0.85rem; color: #334155; margin-bottom: 14px;
+    }
+
+    /* ---------- UNIT HUB ---------- */
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     .unit-card {
       border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff;
       cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .unit-card:hover { border-color: var(--primary-light); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(30,58,138,0.08); }
-    .unit-card.locked { opacity: 0.65; cursor: default; }
+    .unit-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(29,78,216,0.08); }
+    .unit-card.locked { opacity: 0.6; cursor: default; }
     .unit-card.locked:hover { transform: none; box-shadow: none; border-color: var(--border); }
-    .unit-num { font-size: 0.78rem; font-weight: 700; color: var(--primary); background: #eff6ff; padding: 3px 8px; border-radius: 999px; display: inline-block; width: fit-content; margin-bottom: 8px; }
-    .unit-title { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+    .unit-num { font-size: 0.75rem; font-weight: 600; color: var(--primary); background: var(--primary-soft); padding: 3px 9px; border-radius: 999px; display: inline-block; width: fit-content; margin-bottom: 8px; }
+    .unit-title { font-weight: 600; font-size: 0.98rem; margin-bottom: 4px; }
     .unit-skill { font-size: 0.82rem; color: var(--muted); }
+
+    /* ---------- LESSON CHIP NAV ---------- */
+    .chip-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .unit-chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff;
+      font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .unit-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .unit-chip.locked { opacity: 0.5; cursor: default; }
+
     .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       padding: 12px 8px; border: 1px solid var(--border); background: var(--card);
       border-radius: 10px; cursor: pointer; font-weight: 600; color: var(--text); font-size: 0.85rem;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
     .view, .section { display: none; }
     .view.active, .section.active { display: block; }
     h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; }
     .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
     .vocab-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; }
-    .vocab-word { font-weight: 700; font-size: 1.05rem; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+    .vocab-word { font-weight: 600; font-size: 1.05rem; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
     .item-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
+    input[type="text"], select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;
+    }
     .dialogue-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
     .dialogue-line { margin-bottom: 10px; line-height: 1.8; }
-    .speaker { font-weight: 700; color: var(--primary); margin-right: 6px; }
+    .speaker { font-weight: 600; color: var(--primary); margin-right: 6px; }
     .blank-select {
       width: auto; display: inline-block; padding: 3px 8px; margin: 0 4px;
-      border: 1.5px solid var(--primary-light); border-radius: 6px; background: #eff6ff; font-weight: 600;
+      border: 1.5px solid var(--primary); border-radius: 6px; background: var(--primary-soft); font-weight: 500;
     }
     .speak-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
-    .badge { padding: 3px 8px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; }
-    .badge-pass { background: #dcfce7; color: var(--success); }
-    .badge-try { background: #fef9c3; color: var(--warning); }
+    .badge { padding: 3px 8px; border-radius: 999px; font-weight: 500; font-size: 0.78rem; }
+    .badge-pass { background: var(--success-soft); color: var(--success); }
+    .badge-try { background: var(--warning-soft); color: var(--warning); }
+    .badge-idle { background: #f1f5f9; color: var(--muted); }
     .result-box { margin-top: 10px; font-weight: 600; }
     @media (max-width: 700px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div>
-      <h1>✈️ Plab-Port to English | English for Communication</h1>
-      <p id="headerSubtitle">เข้าสู่ระบบด้วยรหัสนักเรียน</p>
-    </div>
-    <div id="headerActions" style="display:none; gap:8px;">
-      <button class="btn btn-outline" id="btnBackHub" onclick="showHub()" style="display:none;">← กลับหน้าเลือกบท</button>
-      <button class="btn btn-outline" onclick="logout()">ออกจากระบบ</button>
-    </div>
-  </header>
 
-  <!-- VIEW 1: LOGIN (กรอกแค่รหัสนักเรียน) -->
+  <!-- VIEW 1: LOGIN -->
   <section id="viewLogin" class="view active">
-    <div class="card login-box">
-      <h2 style="margin-bottom:8px;">Boarding Pass Check-in</h2>
-      <p style="font-size:0.9rem; color:var(--muted); margin-top:0; margin-bottom:18px;">
-        กรอกเฉพาะรหัสนักเรียนเพื่อเข้าสู่บทเรียน
-      </p>
-      <label for="loginStudentId">รหัสนักเรียน (Student ID)</label>
-      <input type="text" id="loginStudentId" placeholder="เช่น 67001" onkeydown="if(event.key==='Enter') login()" />
-      <button class="btn btn-primary" style="width:100%; margin-top:14px; padding:11px;" onclick="login()">
-        เข้าสู่ระบบ (Enter Plab-Port)
-      </button>
+    <div class="login-card">
+      <div class="login-icon-box">✈️</div>
+      <div class="terminal-label">PLAB-PORT INTERNATIONAL TERMINAL</div>
+      <h1 class="login-title">ภาษาอังกฤษเพื่อการสื่อสาร<br><span style="font-size:1.1rem; font-weight:500; color:#475569;">(English for Communication)</span></h1>
+      <p class="login-subtitle">กรุณาสแกนรหัสนักเรียนเพื่อเข้าสู่ระบบและดูความคืบหน้าการเรียน</p>
+      <label class="login-input-label" for="loginStudentId">รหัสประจำตัวนักเรียน</label>
+      <input type="text" id="loginStudentId" class="login-input" placeholder="กรอกรหัสนักเรียน" onkeydown="if(event.key==='Enter') login()" />
+      <button class="login-btn" onclick="login()">🛂 สแกน Passport &amp; เข้าสู่ระบบ</button>
       <div id="loginStatus" style="font-size:0.85rem; color:var(--muted); margin-top:12px;"></div>
     </div>
   </section>
 
-  <!-- VIEW 2: UNIT HUB (หน้าเลือกบทเรียน) -->
+  <!-- VIEW 2: UNIT HUB (แถบความคืบหน้าโดยรวม + แยกย่อยรายบท) -->
   <section id="viewHub" class="view">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 style="margin:0;">เลือกบทเรียน (Course Units)</h2>
-        <span style="font-size:0.88rem; color:var(--muted);">รหัสนักเรียน: <strong id="hubStudentId"></strong></span>
+    <div class="app-wrap">
+      <div class="app-header">
+        <div>
+          <h1>✈️ ภาษาอังกฤษเพื่อการสื่อสาร (English for Communication)</h1>
+          <p>เลือก Unit ที่ต้องการเรียน</p>
+        </div>
+        <button class="btn btn-outline" onclick="logout()">ออกจากระบบ</button>
       </div>
-      <div id="unitGrid" class="unit-grid"></div>
+
+      <!-- OVERALL COURSE PROGRESS CARD -->
+      <div class="card">
+        <div class="progress-meta">
+          <div>
+            <span style="font-size:0.8rem; color:var(--muted); font-weight:400;">ผู้โดยสาร / นักเรียน</span><br>
+            <span id="hubStudentId" style="font-size:1.1rem;"></span>
+          </div>
+          <span class="badge" style="background:var(--primary-soft); color:var(--primary); font-size:0.88rem; padding:6px 12px;" id="overallProgressBadge">
+            ความคืบหน้าโดยรวม 0 / 16 บท (0%)
+          </span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom:14px;">รายการบทเรียน (Unit 1 – 16)</h2>
+        <div id="unitGrid" class="unit-grid"></div>
+      </div>
     </div>
   </section>
 
-  <!-- VIEW 3: LESSON WORKSPACE -->
+  <!-- VIEW 3: LESSON WORKSPACE (แถบความคืบหน้ารายบท + แยกย่อยรายเนื้อหา) -->
   <section id="viewLesson" class="view">
-    <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('tab1', this)">1. Vocabulary</button>
-      <button class="tab-btn" onclick="openTab('tab2', this)">2. Listening & Blank</button>
-      <button class="tab-btn" onclick="openTab('tab3', this)">3. Speaking (Max 3)</button>
-      <button class="tab-btn" onclick="openTab('tab4', this)">4. Critical Thinking</button>
-    </div>
-
-    <!-- PART 1 -->
-    <div id="tab1" class="card section active">
-      <h2>1. Vocabulary (+ Vocabulary Review)</h2>
-      <div id="vocabList" class="vocab-grid"></div>
-      <h3>Vocabulary Review (Complete the sentences)</h3>
-      <div id="vocabReview"></div>
-      <button class="btn btn-primary" onclick="checkVocabReview()">Check Vocabulary Answers</button>
-      <div id="vocabScore" class="result-box"></div>
-    </div>
-
-    <!-- PART 2 -->
-    <div id="tab2" class="card section">
-      <h2>2. Conversation (Read, Listen, Fill in the Blank & Answer)</h2>
-      <div style="margin-bottom: 12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <button class="btn btn-primary" onclick="playFullConversation()">▶ Listen to Full Conversation</button>
-        <button class="btn btn-secondary" onclick="stopSpeech()">⏹ Stop</button>
-        <button class="btn btn-success" onclick="checkBlanks()">Check Blanks</button>
-        <select id="voiceSpeed" style="width:auto; padding:6px 10px;">
-          <option value="1.0">ความเร็ว 1.0x (ปกติ)</option>
-          <option value="1.08" selected>ความเร็ว 1.08x (ธรรมชาติ)</option>
-          <option value="0.95">ความเร็ว 0.95x (ช้าลงนิดหน่อย)</option>
-        </select>
+    <div class="app-wrap">
+      <div class="app-header">
+        <div>
+          <h1 id="lessonTitle">Unit 1: Getting to Know You</h1>
+          <p id="lessonSubtitle">ภาษาอังกฤษเพื่อการสื่อสาร</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" onclick="showHub()">← กลับหน้าเลือกบท</button>
+          <button class="btn btn-outline" onclick="logout()">ออกจากระบบ</button>
+        </div>
       </div>
-      <div id="dialogueBox" class="dialogue-box"></div>
-      <div id="blankScore" class="result-box" style="margin-bottom:14px;"></div>
 
-      <h3>Conversation Questions</h3>
-      <div id="convQuestions"></div>
-    </div>
+      <!-- MINI UNIT CHIP NAV -->
+      <div id="unitChipNav" class="chip-nav"></div>
 
-    <!-- PART 3 -->
-    <div id="tab3" class="card section">
-      <h2>3. Conversation Speaking Practice</h2>
-      <p style="font-size:0.9rem; color:var(--muted);">
-        กดฟังต้นแบบ แล้วกดอัดเสียงพูดตามทีละประโยค (จำกัดโอกาส <strong>ประโยคละ 3 ครั้ง</strong> | เกณฑ์ผ่าน ≥ 80%)
-      </p>
-      <div id="speakingList"></div>
-      <div id="speakingSummary" class="result-box"></div>
-    </div>
+      <!-- UNIT STEP PROGRESS CARD -->
+      <div class="card" style="padding:16px 20px;">
+        <div class="progress-meta">
+          <span id="unitStepText">ความคืบหน้า Unit 1: 0/4 ขั้นตอน (0%)</span>
+          <div class="step-pills">
+            <span class="step-pill" id="pillStep1">1. คำศัพท์</span>
+            <span class="step-pill" id="pillStep2">2. ฟัง-เติมคำ</span>
+            <span class="step-pill" id="pillStep3">3. พูด (≥80%)</span>
+            <span class="step-pill" id="pillStep4">4. วิเคราะห์</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="unitProgressFill"></div>
+        </div>
+      </div>
 
-    <!-- PART 4 -->
-    <div id="tab4" class="card section">
-      <h2>4. Critical Thinking</h2>
-      <div id="criticalList"></div>
-      <button class="btn btn-success" style="font-size:1rem; padding:10px 18px;" onclick="submitAll()">
-        💾 ส่งงานเข้าสู่ระบบ Plab-Port
-      </button>
-      <div id="submitMsg" class="result-box"></div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('tab1', this)">1. Vocabulary</button>
+        <button class="tab-btn" onclick="openTab('tab2', this)">2. Listening &amp; Blank</button>
+        <button class="tab-btn" onclick="openTab('tab3', this)">3. Speaking (Max 3)</button>
+        <button class="tab-btn" onclick="openTab('tab4', this)">4. Critical Thinking</button>
+      </div>
+
+      <!-- PART 1 -->
+      <div id="tab1" class="card section active">
+        <h2>1. Vocabulary (+ Vocabulary Review)</h2>
+        <div class="condition-box" id="condStep1">📌 เงื่อนไขผ่านขั้นตอนที่ 1: ฟังคำศัพท์ครบและกดตรวจแบบฝึกหัด Vocabulary Review</div>
+        <div id="vocabList" class="vocab-grid"></div>
+        <h3>Vocabulary Review (Complete the sentences)</h3>
+        <div id="vocabReview"></div>
+        <button class="btn btn-primary" onclick="checkVocabReview()">Check Vocabulary Answers</button>
+        <div id="vocabScore" class="result-box"></div>
+      </div>
+
+      <!-- PART 2 -->
+      <div id="tab2" class="card section">
+        <h2>2. Conversation (Read, Listen, Fill in the Blank &amp; Answer)</h2>
+        <div class="condition-box" id="condStep2">📌 เงื่อนไขผ่านขั้นตอนที่ 2: กดฟังบทสนทนา + เติมคำในช่องว่างและกด Check Blanks</div>
+        <div style="margin-bottom: 12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-primary" onclick="playFullConversation()">▶ Listen to Full Conversation</button>
+          <button class="btn btn-secondary" onclick="stopSpeech()">⏹ Stop</button>
+          <button class="btn btn-success" onclick="checkBlanks()">Check Blanks</button>
+          <select id="voiceSpeed" style="width:auto; padding:6px 10px;">
+            <option value="1.0">ความเร็ว 1.0x (ปกติ)</option>
+            <option value="1.08" selected>ความเร็ว 1.08x (ธรรมชาติ)</option>
+            <option value="0.95">ความเร็ว 0.95x (ช้าลงนิดหน่อย)</option>
+          </select>
+        </div>
+        <div id="dialogueBox" class="dialogue-box"></div>
+        <div id="blankScore" class="result-box" style="margin-bottom:14px;"></div>
+
+        <h3>Conversation Questions</h3>
+        <div id="convQuestions"></div>
+      </div>
+
+      <!-- PART 3 -->
+      <div id="tab3" class="card section">
+        <h2>3. Conversation Speaking Practice</h2>
+        <div class="condition-box" id="condStep3">📌 เงื่อนไขผ่านขั้นตอนที่ 3: อัดเสียงพูดตามทีละประโยค (จำกัดประโยคละ 3 ครั้ง) ให้ค่าเฉลี่ย ≥ 80%</div>
+        <div id="speakingList"></div>
+        <div id="speakingSummary" class="result-box"></div>
+      </div>
+
+      <!-- PART 4 -->
+      <div id="tab4" class="card section">
+        <h2>4. Critical Thinking</h2>
+        <div class="condition-box" id="condStep4">📌 เงื่อนไขผ่านขั้นตอนที่ 4: ตอบคำถามวิเคราะห์ครบทุกข้อ แล้วกดส่งงานเข้าสู่ระบบ Plab-Port</div>
+        <div id="criticalList"></div>
+        <button class="btn btn-success" style="font-size:1rem; padding:10px 18px;" onclick="submitAll()">
+          💾 ส่งงานเข้าสู่ระบบ Plab-Port
+        </button>
+        <div id="submitMsg" class="result-box"></div>
+      </div>
     </div>
   </section>
-</div>
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzx6e1w6JQEDPZuDGcTTq7jTZ1D1Pu4bhJlqzRfCfy3ofyJwwu6e1Bqy4IkVxXmWNyc3g/exec";
@@ -267,24 +384,23 @@ let speakingState = [];
 let blankTotal = 0;
 let availableVoices = [];
 
-// ---------- SMART NATURAL VOICE SELECTOR ----------
-function loadVoices() {
-  availableVoices = window.speechSynthesis.getVoices() || [];
-}
+// Step trackers for current unit
+let listenedWords = new Set();
+let vocabChecked = false;
+let playedFullConv = false;
+let blankChecked = false;
+
+function loadVoices() { availableVoices = window.speechSynthesis.getVoices() || []; }
 loadVoices();
-if (speechSynthesis.onvoiceschanged !== undefined) {
-  speechSynthesis.onvoiceschanged = loadVoices;
-}
+if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
 
 function pickBestVoice(gender = "female") {
   if (!availableVoices.length) loadVoices();
   const enVoices = availableVoices.filter(v => v.lang.startsWith('en'));
   if (!enVoices.length) return null;
-
   const femalePrefs = ["Microsoft Aria", "Microsoft Jenny", "Samantha", "Google US English", "Karen", "Moira"];
   const malePrefs = ["Microsoft Guy", "Microsoft Andrew", "Daniel", "Alex", "Google UK English Male", "Fred"];
   const prefs = gender === "male" ? malePrefs : femalePrefs;
-
   for (const name of prefs) {
     const found = enVoices.find(v => v.name.includes(name));
     if (found) return found;
@@ -292,14 +408,18 @@ function pickBestVoice(gender = "female") {
   return enVoices.find(v => v.lang === 'en-US') || enVoices[0];
 }
 
+function speakWord(word) {
+  listenedWords.add(word);
+  speakText(word, 'female', 0.95);
+  updateUnitProgressUI();
+}
+
 function speakText(text, gender = "female", customRate = null) {
   window.speechSynthesis.cancel();
   const rateSelect = document.getElementById('voiceSpeed');
   const rate = customRate || (rateSelect ? parseFloat(rateSelect.value) : 1.08);
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US';
-  u.rate = rate;
-  u.pitch = gender === "male" ? 0.96 : 1.04;
+  u.lang = 'en-US'; u.rate = rate; u.pitch = gender === "male" ? 0.96 : 1.04;
   const best = pickBestVoice(gender);
   if (best) u.voice = best;
   window.speechSynthesis.speak(u);
@@ -310,6 +430,8 @@ function stopSpeech() { window.speechSynthesis.cancel(); }
 let fullPlayIdx = 0;
 function playFullConversation() {
   if (!currentUnitData) return;
+  playedFullConv = true;
+  updateUnitProgressUI();
   stopSpeech();
   fullPlayIdx = 0;
   playNextLine();
@@ -319,16 +441,56 @@ function playNextLine() {
   const line = currentUnitData.conversation[fullPlayIdx];
   const rate = parseFloat(document.getElementById('voiceSpeed').value || 1.08);
   const u = new SpeechSynthesisUtterance(line.text);
-  u.lang = 'en-US';
-  u.rate = rate;
-  u.pitch = line.gender === "male" ? 0.96 : 1.04;
+  u.lang = 'en-US'; u.rate = rate; u.pitch = line.gender === "male" ? 0.96 : 1.04;
   const best = pickBestVoice(line.gender || "female");
   if (best) u.voice = best;
   u.onend = () => { fullPlayIdx++; setTimeout(playNextLine, 120); };
   window.speechSynthesis.speak(u);
 }
 
-// ---------- VIEW NAVIGATION ----------
+// ---------- PROGRESS COMPUTATION ----------
+function updateOverallProgressUI() {
+  const passedCount = studentRecords.filter(r => r.status === 'Passed').length;
+  const total = UNIT_CATALOG.length;
+  const pct = Math.round((passedCount / total) * 100);
+  document.getElementById('overallProgressBadge').textContent = `ความคืบหน้าโดยรวม ${passedCount} / ${total} บท (${pct}%)`;
+  document.getElementById('overallProgressFill').style.width = `${pct}%`;
+}
+
+function updateUnitProgressUI() {
+  if (!currentUnitData) return;
+  const vocabTotal = currentUnitData.vocabulary.length;
+  const step1Done = vocabChecked && listenedWords.size >= vocabTotal;
+  const step2Done = playedFullConv && blankChecked;
+
+  const avgSpeak = speakingState.length
+    ? Math.round(speakingState.reduce((s, x) => s + Number(x.bestScore || 0), 0) / speakingState.length)
+    : 0;
+  const step3Done = avgSpeak >= 80;
+
+  const critFilled = currentUnitData.criticalThinking.every((_, i) => {
+    const el = document.getElementById(`ct_${i}`);
+    return el && el.value.trim().length > 0;
+  });
+  const step4Done = critFilled;
+
+  const doneCount = [step1Done, step2Done, step3Done, step4Done].filter(Boolean).length;
+  const pct = Math.round((doneCount / 4) * 100);
+
+  document.getElementById('unitStepText').textContent = `ความคืบหน้า Unit ${currentUnitData.unit}: ${doneCount}/4 ขั้นตอน (${pct}%)`;
+  document.getElementById('unitProgressFill').style.width = `${pct}%`;
+
+  document.getElementById('pillStep1').className = `step-pill ${step1Done ? 'done' : ''}`;
+  document.getElementById('pillStep2').className = `step-pill ${step2Done ? 'done' : ''}`;
+  document.getElementById('pillStep3').className = `step-pill ${step3Done ? 'done' : ''}`;
+  document.getElementById('pillStep4').className = `step-pill ${step4Done ? 'done' : ''}`;
+
+  document.getElementById('condStep1').textContent = `${step1Done ? '✅' : '📌'} เงื่อนไขขั้นตอนคำศัพท์: ฟังคำศัพท์แล้ว ${listenedWords.size}/${vocabTotal} คำ | ${vocabChecked ? 'ตรวจคำตอบแล้ว' : 'ยังไม่กด Check Vocabulary Answers'}`;
+  document.getElementById('condStep2').textContent = `${step2Done ? '✅' : '📌'} เงื่อนไขขั้นตอนฟัง-เติมคำ: ${playedFullConv ? 'ฟังบทสนทนาแล้ว' : 'ยังไม่กดฟังบทสนทนา'} | ${blankChecked ? 'ตรวจ Blanks แล้ว' : 'ยังไม่กด Check Blanks'}`;
+  document.getElementById('condStep3').textContent = `${step3Done ? '✅' : '📌'} เงื่อนไขขั้นตอนพูด: คะแนนเฉลี่ยปัจจุบัน ${avgSpeak}% (เป้าหมาย ≥ 80%)`;
+  document.getElementById('condStep4').textContent = `${step4Done ? '✅' : '📌'} เงื่อนไขขั้นตอนวิเคราะห์: ${critFilled ? 'ตอบคำถามครบทุกข้อแล้ว พร้อมส่งงาน' : 'กรุณาตอบคำถามให้ครบทุกข้อ'}`;
+}
+
 function switchView(viewId) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(viewId).classList.add('active');
@@ -337,39 +499,28 @@ function switchView(viewId) {
 async function login() {
   const id = document.getElementById('loginStudentId').value.trim();
   const statusEl = document.getElementById('loginStatus');
-  if (!id) {
-    statusEl.textContent = "กรุณากรอกรหัสนักเรียนก่อนค่ะ";
-    return;
-  }
+  if (!id) { statusEl.textContent = "กรุณากรอกรหัสนักเรียนก่อนค่ะ"; return; }
   statusEl.textContent = "⏳ กำลังตรวจสอบข้อมูล...";
   currentStudentId = id;
   try {
     const res = await fetch(`${SCRIPT_URL}?action=getProgress&studentId=${encodeURIComponent(id)}`);
     const data = await res.json();
     studentRecords = (data.ok && Array.isArray(data.records)) ? data.records : [];
-  } catch (e) {
-    studentRecords = [];
-  }
+  } catch (e) { studentRecords = []; }
   statusEl.textContent = "";
   showHub();
 }
 
 function logout() {
-  currentStudentId = "";
-  currentUnitData = null;
-  studentRecords = [];
+  currentStudentId = ""; currentUnitData = null; studentRecords = [];
   document.getElementById('loginStudentId').value = "";
-  document.getElementById('headerActions').style.display = "none";
-  document.getElementById('headerSubtitle').textContent = "เข้าสู่ระบบด้วยรหัสนักเรียน";
   switchView('viewLogin');
 }
 
 function showHub() {
   stopSpeech();
-  document.getElementById('headerActions').style.display = "flex";
-  document.getElementById('btnBackHub').style.display = "none";
-  document.getElementById('headerSubtitle').textContent = `เลือกบทเรียน | Student ID: ${currentStudentId}`;
-  document.getElementById('hubStudentId').textContent = currentStudentId;
+  document.getElementById('hubStudentId').textContent = `รหัสนักเรียน: ${currentStudentId}`;
+  updateOverallProgressUI();
   renderUnitGrid();
   switchView('viewHub');
 }
@@ -380,7 +531,14 @@ function renderUnitGrid() {
   UNIT_CATALOG.forEach(item => {
     const hasContent = Boolean(UNITS_DATA[item.unit]);
     const rec = studentRecords.find(r => Number(r.unit) === item.unit);
-    const statusBadge = rec ? `<span class="badge ${rec.status === 'Passed' ? 'badge-pass' : 'badge-try'}">${rec.status} (${rec.speakingAvg}%)</span>` : (hasContent ? `<span class="badge" style="background:#f1f5f9;">พร้อมเรียน</span>` : `<span class="badge" style="background:#f1f5f9; color:#94a3b8;">กำลังอัปเดต</span>`);
+    let badgeHtml = `<span class="badge badge-idle">ยังไม่เริ่ม</span>`;
+    let pct = 0;
+    if (rec) {
+      pct = rec.status === 'Passed' ? 100 : Math.min(90, Number(rec.speakingAvg || 0));
+      badgeHtml = `<span class="badge ${rec.status === 'Passed' ? 'badge-pass' : 'badge-try'}">${rec.status === 'Passed' ? 'ผ่านแล้ว' : 'กำลังเรียน'} (${rec.speakingAvg}%)</span>`;
+    } else if (!hasContent) {
+      badgeHtml = `<span class="badge badge-idle">กำลังอัปเดต</span>`;
+    }
     grid.innerHTML += `
       <div class="unit-card ${hasContent ? '' : 'locked'}" onclick="${hasContent ? `openUnit(${item.unit})` : ''}">
         <div>
@@ -388,25 +546,54 @@ function renderUnitGrid() {
           <div class="unit-title">${item.title}</div>
           <div class="unit-skill">${item.skill}</div>
         </div>
-        <div style="margin-top:12px;">${statusBadge}</div>
+        <div style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem;">
+            <span>สถานะ</span> ${badgeHtml}
+          </div>
+          <div class="progress-track" style="height:7px;">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+        </div>
       </div>`;
   });
+}
+
+function renderChipNav() {
+  const nav = document.getElementById('unitChipNav');
+  nav.innerHTML = UNIT_CATALOG.map(item => {
+    const hasContent = Boolean(UNITS_DATA[item.unit]);
+    const rec = studentRecords.find(r => Number(r.unit) === item.unit);
+    const active = currentUnitData && currentUnitData.unit === item.unit ? 'active' : '';
+    const dot = rec ? (rec.status === 'Passed' ? '🟢' : '🟡') : '⚪';
+    return `<button class="unit-chip ${active} ${hasContent ? '' : 'locked'}" onclick="${hasContent ? `openUnit(${item.unit})` : ''}">
+      ${dot} Unit ${item.unit}
+    </button>`;
+  }).join('');
 }
 
 function openUnit(unitNum) {
   currentUnitData = UNITS_DATA[unitNum];
   if (!currentUnitData) return;
-  document.getElementById('btnBackHub').style.display = "inline-block";
-  document.getElementById('headerSubtitle').textContent = `Unit ${currentUnitData.unit}: ${currentUnitData.title} | ID: ${currentStudentId}`;
+
+  // Reset trackers
+  listenedWords = new Set();
+  vocabChecked = false;
+  playedFullConv = false;
+  blankChecked = false;
+
+  document.getElementById('lessonTitle').textContent = `Unit ${currentUnitData.unit}: ${currentUnitData.title}`;
+  document.getElementById('lessonSubtitle').textContent = `ภาษาอังกฤษเพื่อการสื่อสาร | รหัสนักเรียน: ${currentStudentId}`;
   speakingState = currentUnitData.conversation.map(() => ({ attempts: 0, bestScore: 0, lastText: "" }));
 
+  renderChipNav();
   renderUnitContent();
 
-  // Restore saved progress if exists
   const rec = studentRecords.find(r => Number(r.unit) === unitNum);
   if (rec) {
     document.getElementById('vocabScore').textContent = `Saved Score: ${rec.vocabScore}`;
     document.getElementById('blankScore').textContent = `Saved Blank Score: ${rec.blankScore}`;
+    vocabChecked = true;
+    blankChecked = true;
     if (Array.isArray(rec.speakingDetails) && rec.speakingDetails.length === currentUnitData.conversation.length) {
       speakingState = rec.speakingDetails;
       renderSpeaking();
@@ -429,6 +616,7 @@ function openUnit(unitNum) {
   }
 
   document.getElementById('submitMsg').textContent = "";
+  updateUnitProgressUI();
   openTab('tab1', document.querySelectorAll('.tab-btn')[0]);
   switchView('viewLesson');
 }
@@ -440,16 +628,13 @@ function openTab(id, btn) {
   btn.classList.add('active');
 }
 
-// ---------- RENDER UNIT PARTS ----------
 function renderUnitContent() {
   const u = currentUnitData;
-
-  // Part 1
   document.getElementById('vocabList').innerHTML = u.vocabulary.map(v => `
     <div class="vocab-card">
       <div class="vocab-word">
         <span>${v.word}</span>
-        <button class="btn btn-secondary" onclick="speakText('${v.word}', 'female', 0.95)">🔊</button>
+        <button class="btn btn-secondary" onclick="speakWord('${v.word}')">🔊</button>
       </div>
       <div style="font-size:0.88rem; margin-top:6px;">${v.meaning}</div>
     </div>`).join('');
@@ -464,9 +649,8 @@ function renderUnitContent() {
       </select>
     </div>`).join('');
 
-  // Part 2
   let blankIdx = 0;
-  const dialogueHtml = u.conversation.map(line => {
+  document.getElementById('dialogueBox').innerHTML = u.conversation.map(line => {
     let htmlText = line.text;
     if (line.blanks && line.blanks.length) {
       line.blanks.forEach(ans => {
@@ -484,7 +668,6 @@ function renderUnitContent() {
       </div>`;
   }).join('');
   blankTotal = blankIdx;
-  document.getElementById('dialogueBox').innerHTML = dialogueHtml;
 
   document.getElementById('convQuestions').innerHTML = u.conversationQuestions.map((q, i) => `
     <div class="item-box">
@@ -492,14 +675,12 @@ function renderUnitContent() {
       <input type="text" id="cq_${i}" placeholder="Type your answer..." style="margin-top:6px;" />
     </div>`).join('');
 
-  // Part 3
   renderSpeaking();
 
-  // Part 4
   document.getElementById('criticalList').innerHTML = u.criticalThinking.map((q, i) => `
     <div class="item-box">
       <div><strong>${q}</strong></div>
-      <textarea id="ct_${i}" rows="3" placeholder="Write your answer in English..." style="margin-top:6px;"></textarea>
+      <textarea id="ct_${i}" rows="3" placeholder="Write your answer in English..." style="margin-top:6px;" oninput="updateUnitProgressUI()"></textarea>
     </div>`).join('');
 }
 
@@ -511,7 +692,9 @@ function getVocabScoreText() {
   return `${score}/${currentUnitData.vocabularyReview.length}`;
 }
 function checkVocabReview() {
+  vocabChecked = true;
   document.getElementById('vocabScore').textContent = `Score: ${getVocabScoreText()}`;
+  updateUnitProgressUI();
 }
 
 function getBlankScoreText() {
@@ -523,18 +706,19 @@ function getBlankScoreText() {
   return `${score}/${blankTotal}`;
 }
 function checkBlanks() {
+  blankChecked = true;
   document.getElementById('blankScore').textContent = `Listening Blank Score: ${getBlankScoreText()}`;
+  updateUnitProgressUI();
 }
 
 function renderSpeaking() {
   const el = document.getElementById('speakingList');
   el.innerHTML = "";
   let totalBest = 0;
-
   currentUnitData.conversation.forEach((line, idx) => {
     const st = speakingState[idx];
     totalBest += st.bestScore;
-    const badgeClass = st.bestScore >= 80 ? 'badge-pass' : (st.attempts > 0 ? 'badge-try' : '');
+    const badgeClass = st.bestScore >= 80 ? 'badge-pass' : (st.attempts > 0 ? 'badge-try' : 'badge-idle');
     const left = Math.max(0, MAX_ATTEMPTS - st.attempts);
     const safeText = line.text.replace(/'/g, "\\'");
     el.innerHTML += `
@@ -551,9 +735,9 @@ function renderSpeaking() {
         ${st.lastText ? `<div style="font-size:0.82rem; color:#475569; margin-top:6px;">You said: "${st.lastText}"</div>` : ''}
       </div>`;
   });
-
   const avg = Math.round(totalBest / currentUnitData.conversation.length);
   document.getElementById('speakingSummary').textContent = `Average Best Speaking Score: ${avg}%`;
+  updateUnitProgressUI();
 }
 
 function calcAccuracy(target, spoken) {
@@ -569,27 +753,18 @@ function calcAccuracy(target, spoken) {
 function recordSentence(idx) {
   const st = speakingState[idx];
   if (st.attempts >= MAX_ATTEMPTS) return;
-
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) {
-    alert("เบราว์เซอร์นี้ไม่รองรับการอัดเสียง กรุณาใช้ Google Chrome หรือ Safari รุ่นใหม่ค่ะ");
-    return;
-  }
+  if (!SR) { alert("เบราว์เซอร์นี้ไม่รองรับการอัดเสียง กรุณาใช้ Google Chrome หรือ Safari รุ่นใหม่ค่ะ"); return; }
   const recognition = new SR();
-  recognition.lang = 'en-US';
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
+  recognition.lang = 'en-US'; recognition.interimResults = false; recognition.maxAlternatives = 1;
   recognition.onresult = (e) => {
     const transcript = e.results[0][0].transcript;
     const score = calcAccuracy(currentUnitData.conversation[idx].text, transcript);
-    st.attempts += 1;
-    st.lastText = transcript;
+    st.attempts += 1; st.lastText = transcript;
     if (score > st.bestScore) st.bestScore = score;
     renderSpeaking();
   };
-  recognition.onerror = () => {
-    alert("ไม่สามารถรับเสียงได้ กรุณาตรวจสอบสิทธิ์ไมโครโฟนแล้วลองใหม่อีกครั้ง");
-  };
+  recognition.onerror = () => { alert("ไม่สามารถรับเสียงได้ กรุณาตรวจสอบสิทธิ์ไมโครโฟนแล้วลองใหม่อีกครั้ง"); };
   recognition.start();
 }
 
@@ -619,12 +794,10 @@ async function submitAll() {
     if (data.ok) {
       msgEl.textContent = `✅ ${data.message} | Speaking Avg: ${data.speakingAvg}% (${data.status})`;
       const existing = studentRecords.find(r => Number(r.unit) === currentUnitData.unit);
-      if (existing) {
-        existing.status = data.status;
-        existing.speakingAvg = data.speakingAvg;
-      } else {
-        studentRecords.push({ unit: currentUnitData.unit, status: data.status, speakingAvg: data.speakingAvg });
-      }
+      if (existing) { existing.status = data.status; existing.speakingAvg = data.speakingAvg; }
+      else { studentRecords.push({ unit: currentUnitData.unit, status: data.status, speakingAvg: data.speakingAvg }); }
+      renderChipNav();
+      updateOverallProgressUI();
     } else {
       msgEl.textContent = `❌ บันทึกไม่สำเร็จ: ${data.message}`;
     }
