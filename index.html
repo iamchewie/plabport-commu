@@ -69,7 +69,10 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .header-brand { display: flex; align-items: center; gap: 12px; }
-    .header-logo { width: 42px; height: 42px; border-radius: 10px; background: #fff; padding: 3px; object-fit: contain; }
+    .header-logo {
+      width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.15);
+      object-fit: cover; flex-shrink: 0;
+    }
     .app-header h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
     .app-header p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
     .card {
@@ -110,18 +113,18 @@
       padding: 10px 14px; font-size: 0.85rem; color: #334155; margin-bottom: 14px;
     }
 
-    /* ---------- UNIT HUB (MINIMAL + EMOJI) ---------- */
+    /* ---------- UNIT HUB ---------- */
     .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     .unit-card {
       border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff;
       cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between;
     }
     .unit-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(29,78,216,0.08); }
-    .unit-card.locked { opacity: 0.58; cursor: default; }
+    .unit-card.locked { opacity: 0.6; cursor: default; }
     .unit-card.locked:hover { transform: none; box-shadow: none; border-color: var(--border); }
-    .unit-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .unit-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .unit-num { font-size: 0.75rem; font-weight: 600; color: var(--primary); background: var(--primary-soft); padding: 3px 9px; border-radius: 999px; display: inline-block; }
-    .unit-emoji { font-size: 1.55rem; line-height: 1; }
+    .unit-emoji { font-size: 1.5rem; line-height: 1; }
     .unit-title { font-weight: 600; font-size: 0.98rem; margin-bottom: 4px; }
     .unit-skill { font-size: 0.82rem; color: var(--muted); }
 
@@ -213,7 +216,7 @@
     <div class="app-wrap">
       <div class="app-header">
         <div class="header-brand">
-          <img src="logo.png" alt="Logo" class="header-logo">
+          <img src="logo.png" alt="Plab-Port Logo" class="header-logo">
           <div>
             <h1>ภาษาอังกฤษเพื่อการสื่อสาร (English for Communication)</h1>
             <p>เลือก Unit ที่ต้องการเรียน</p>
@@ -248,9 +251,12 @@
   <section id="viewLesson" class="view">
     <div class="app-wrap">
       <div class="app-header">
-        <div>
-          <h1 id="lessonTitle">Unit 1: Getting to Know You</h1>
-          <p id="lessonSubtitle">ภาษาอังกฤษเพื่อการสื่อสาร</p>
+        <div class="header-brand">
+          <img src="logo.png" alt="Plab-Port Logo" class="header-logo">
+          <div>
+            <h1 id="lessonTitle">Unit 1: Getting to Know You</h1>
+            <p id="lessonSubtitle">ภาษาอังกฤษเพื่อการสื่อสาร</p>
+          </div>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-outline" onclick="showHub()">← กลับหน้าเลือกบท</button>
@@ -473,4 +479,463 @@ function pickBestVoice(gender = "female") {
 }
 
 function renderVocabList() {
-  if (!currentUnitData)
+  if (!currentUnitData) return;
+  document.getElementById('vocabList').innerHTML = currentUnitData.vocabulary.map(v => {
+    const isListened = listenedWords.has(v.word);
+    return `
+      <div class="vocab-card ${isListened ? 'listened' : ''}">
+        <div class="vocab-word">
+          <span>${isListened ? '✅ ' : ''}${v.word}</span>
+          <button class="btn btn-secondary" onclick="speakWord('${v.word}')">🔊</button>
+        </div>
+        <div style="font-size:0.88rem; margin-top:6px;">${v.meaning}</div>
+      </div>`;
+  }).join('');
+}
+
+function speakWord(word) {
+  listenedWords.add(word);
+  speakText(word, 'female', 0.95);
+  renderVocabList();
+  updateUnitProgressUI();
+  scheduleSaveSubProgress();
+}
+
+function speakText(text, gender = "female", customRate = null) {
+  window.speechSynthesis.cancel();
+  const rateSelect = document.getElementById('voiceSpeed');
+  const rate = customRate || (rateSelect ? parseFloat(rateSelect.value) : 1.08);
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = rate; u.pitch = gender === "male" ? 0.96 : 1.04;
+  const best = pickBestVoice(gender);
+  if (best) u.voice = best;
+  window.speechSynthesis.speak(u);
+}
+
+function stopSpeech() { window.speechSynthesis.cancel(); }
+
+let fullPlayIdx = 0;
+function playFullConversation() {
+  if (!currentUnitData) return;
+  playedFullConv = true;
+  updateUnitProgressUI();
+  scheduleSaveSubProgress();
+  stopSpeech();
+  fullPlayIdx = 0;
+  playNextLine();
+}
+function playNextLine() {
+  if (!currentUnitData || fullPlayIdx >= currentUnitData.conversation.length) return;
+  const line = currentUnitData.conversation[fullPlayIdx];
+  const rate = parseFloat(document.getElementById('voiceSpeed').value || 1.08);
+  const u = new SpeechSynthesisUtterance(line.text);
+  u.lang = 'en-US'; u.rate = rate; u.pitch = line.gender === "male" ? 0.96 : 1.04;
+  const best = pickBestVoice(line.gender || "female");
+  if (best) u.voice = best;
+  u.onend = () => { fullPlayIdx++; setTimeout(playNextLine, 120); };
+  window.speechSynthesis.speak(u);
+}
+
+function updateOverallProgressUI() {
+  const passedCount = studentRecords.filter(r => r.status === 'Passed').length;
+  const total = UNIT_CATALOG.length;
+  const pct = Math.round((passedCount / total) * 100);
+  document.getElementById('overallProgressBadge').textContent = `ความคืบหน้าโดยรวม ${passedCount} / ${total} บท (${pct}%)`;
+  document.getElementById('overallProgressFill').style.width = `${pct}%`;
+}
+
+function updateUnitProgressUI() {
+  if (!currentUnitData) return;
+  const vocabTotal = currentUnitData.vocabulary.length;
+  const step1Done = vocabChecked && listenedWords.size >= vocabTotal;
+  const step2Done = playedFullConv && blankChecked;
+
+  const avgSpeak = speakingState.length
+    ? Math.round(speakingState.reduce((s, x) => s + Number(x.bestScore || 0), 0) / speakingState.length)
+    : 0;
+  const step3Done = avgSpeak >= 80;
+
+  const critFilled = currentUnitData.criticalThinking.every((_, i) => {
+    const el = document.getElementById(`ct_${i}`);
+    return el && el.value.trim().length > 0;
+  });
+  const step4Done = critFilled;
+
+  const doneCount = [step1Done, step2Done, step3Done, step4Done].filter(Boolean).length;
+  const pct = Math.round((doneCount / 4) * 100);
+
+  document.getElementById('unitStepText').textContent = `ความคืบหน้า Unit ${currentUnitData.unit}: ${doneCount}/4 ขั้นตอน (${pct}%)`;
+  document.getElementById('unitProgressFill').style.width = `${pct}%`;
+
+  document.getElementById('pillStep1').className = `step-pill ${step1Done ? 'done' : ''}`;
+  document.getElementById('pillStep2').className = `step-pill ${step2Done ? 'done' : ''}`;
+  document.getElementById('pillStep3').className = `step-pill ${step3Done ? 'done' : ''}`;
+  document.getElementById('pillStep4').className = `step-pill ${step4Done ? 'done' : ''}`;
+
+  document.getElementById('condStep1').textContent = `${step1Done ? '✅' : '📌'} เงื่อนไขขั้นตอนคำศัพท์: ฟังคำศัพท์แล้ว ${listenedWords.size}/${vocabTotal} คำ | ${vocabChecked ? 'ตรวจคำตอบแล้ว' : 'ยังไม่กด Check Vocabulary Answers'}`;
+  document.getElementById('condStep2').textContent = `${step2Done ? '✅' : '📌'} เงื่อนไขขั้นตอนฟัง-เติมคำ: ${playedFullConv ? 'ฟังบทสนทนาแล้ว' : 'ยังไม่กดฟังบทสนทนา'} | ${blankChecked ? 'ตรวจ Blanks แล้ว' : 'ยังไม่กด Check Blanks'}`;
+  document.getElementById('condStep3').textContent = `${step3Done ? '✅' : '📌'} เงื่อนไขขั้นตอนพูด: คะแนนเฉลี่ยปัจจุบัน ${avgSpeak}% (เป้าหมาย ≥ 80%)`;
+  document.getElementById('condStep4').textContent = `${step4Done ? '✅' : '📌'} เงื่อนไขขั้นตอนวิเคราะห์: ${critFilled ? 'ตอบคำถามครบทุกข้อแล้ว พร้อมส่งงาน' : 'กรุณาตอบคำถามให้ครบทุกข้อ'}`;
+}
+
+function switchView(viewId) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(viewId).classList.add('active');
+}
+
+async function login() {
+  const id = document.getElementById('loginStudentId').value.trim();
+  const statusEl = document.getElementById('loginStatus');
+  if (!id) { statusEl.textContent = "กรุณากรอกรหัสนักเรียนก่อนค่ะ"; return; }
+  statusEl.style.color = "var(--muted)";
+  statusEl.textContent = "⏳ กำลังตรวจสอบสิทธิ์ (ม.6/2)...";
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=getProgress&studentId=${encodeURIComponent(id)}`);
+    const data = await res.json();
+    if (!data.ok && data.blocked) {
+      statusEl.style.color = "var(--danger)";
+      statusEl.textContent = `⛔ ${data.message}`;
+      return;
+    }
+    currentStudentId = id;
+    currentStudentName = data.studentName || "";
+    currentClassroom = data.classroom || "ม.602";
+    studentRecords = (data.ok && Array.isArray(data.records)) ? data.records : [];
+    allSubProgress = (data.subProgress && typeof data.subProgress === 'object') ? data.subProgress : {};
+    statusEl.style.color = "var(--muted)";
+    statusEl.textContent = "";
+    showHub();
+  } catch (e) {
+    statusEl.style.color = "var(--danger)";
+    statusEl.textContent = "⚠️ เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
+  }
+}
+
+function logout() {
+  currentStudentId = "";
+  currentStudentName = "";
+  currentClassroom = "ม.602";
+  currentUnitData = null;
+  studentRecords = [];
+  allSubProgress = {};
+  document.getElementById('loginStudentId').value = "";
+  switchView('viewLogin');
+}
+
+function showHub() {
+  stopSpeech();
+  const displayName = currentStudentName ? ` · ${currentStudentName}` : '';
+  const displayClass = currentClassroom ? ` (${currentClassroom})` : '';
+  document.getElementById('hubStudentId').textContent = `${currentStudentId}${displayName}${displayClass}`;
+  updateOverallProgressUI();
+  renderUnitGrid();
+  switchView('viewHub');
+}
+
+function renderUnitGrid() {
+  const grid = document.getElementById('unitGrid');
+  grid.innerHTML = "";
+  UNIT_CATALOG.forEach(item => {
+    const hasContent = Boolean(UNITS_DATA[item.unit]);
+    const rec = studentRecords.find(r => Number(r.unit) === item.unit);
+    let badgeHtml = `<span class="badge badge-idle">ยังไม่เริ่ม</span>`;
+    let pct = 0;
+    if (rec) {
+      pct = rec.status === 'Passed' ? 100 : Math.min(90, Number(rec.speakingAvg || 0));
+      badgeHtml = `<span class="badge ${rec.status === 'Passed' ? 'badge-pass' : 'badge-try'}">${rec.status === 'Passed' ? 'ผ่านแล้ว' : 'กำลังเรียน'} (${rec.speakingAvg}%)</span>`;
+    } else if (!hasContent) {
+      badgeHtml = `<span class="badge badge-idle">กำลังอัปเดต</span>`;
+    }
+    grid.innerHTML += `
+      <div class="unit-card ${hasContent ? '' : 'locked'}" onclick="${hasContent ? `openUnit(${item.unit})` : ''}">
+        <div>
+          <div class="unit-card-top">
+            <span class="unit-num">Unit ${item.unit}</span>
+            <span class="unit-emoji">${item.icon || '📘'}</span>
+          </div>
+          <div class="unit-title">${item.title}</div>
+          <div class="unit-skill">${item.skill}</div>
+        </div>
+        <div style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem;">
+            <span>สถานะ</span> ${badgeHtml}
+          </div>
+          <div class="progress-track" style="height:7px;">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+function renderChipNav() {
+  const nav = document.getElementById('unitChipNav');
+  nav.innerHTML = UNIT_CATALOG.map(item => {
+    const hasContent = Boolean(UNITS_DATA[item.unit]);
+    const rec = studentRecords.find(r => Number(r.unit) === item.unit);
+    const active = currentUnitData && currentUnitData.unit === item.unit ? 'active' : '';
+    const dot = rec ? (rec.status === 'Passed' ? '🟢' : '🟡') : '⚪';
+    return `<button class="unit-chip ${active} ${hasContent ? '' : 'locked'}" onclick="${hasContent ? `openUnit(${item.unit})` : ''}">
+      ${dot} Unit ${item.unit}
+    </button>`;
+  }).join('');
+}
+
+function openUnit(unitNum) {
+  currentUnitData = UNITS_DATA[unitNum];
+  if (!currentUnitData) return;
+
+  listenedWords = new Set();
+  vocabChecked = false;
+  playedFullConv = false;
+  blankChecked = false;
+  speakingState = currentUnitData.conversation.map(() => ({ attempts: 0, bestScore: 0, lastText: "" }));
+
+  const savedSub = allSubProgress[unitNum];
+  if (savedSub) {
+    listenedWords = new Set(savedSub.listenedWords || []);
+    vocabChecked = Boolean(savedSub.vocabChecked);
+    playedFullConv = Boolean(savedSub.playedFullConv);
+    blankChecked = Boolean(savedSub.blankChecked);
+    if (Array.isArray(savedSub.speakingState) && savedSub.speakingState.length === currentUnitData.conversation.length) {
+      speakingState = savedSub.speakingState;
+    }
+  }
+
+  document.getElementById('unitBannerImg').src = `unit${unitNum}.png`;
+  document.getElementById('unitBannerImg').alt = `Unit ${unitNum}: ${currentUnitData.title}`;
+
+  const displayInfo = [currentStudentId, currentStudentName, currentClassroom ? `(${currentClassroom})` : ''].filter(Boolean).join(' ');
+  document.getElementById('lessonTitle').textContent = `Unit ${currentUnitData.unit}: ${currentUnitData.title}`;
+  document.getElementById('lessonSubtitle').textContent = `ภาษาอังกฤษเพื่อการสื่อสาร | ${displayInfo}`;
+
+  renderChipNav();
+  renderUnitContent();
+
+  const rec = studentRecords.find(r => Number(r.unit) === unitNum);
+  if (rec) {
+    document.getElementById('vocabScore').textContent = `Saved Score: ${rec.vocabScore}`;
+    document.getElementById('blankScore').textContent = `Saved Blank Score: ${rec.blankScore}`;
+    vocabChecked = true;
+    blankChecked = true;
+    if (Array.isArray(rec.speakingDetails) && rec.speakingDetails.length === currentUnitData.conversation.length) {
+      speakingState = rec.speakingDetails;
+      renderSpeaking();
+    }
+    if (Array.isArray(rec.convQuestions)) {
+      rec.convQuestions.forEach((ans, i) => {
+        const el = document.getElementById(`cq_${i}`);
+        if (el) el.value = ans;
+      });
+    }
+    if (Array.isArray(rec.criticalThinking)) {
+      rec.criticalThinking.forEach((ans, i) => {
+        const el = document.getElementById(`ct_${i}`);
+        if (el) el.value = ans;
+      });
+    }
+  } else {
+    document.getElementById('vocabScore').textContent = "";
+    document.getElementById('blankScore').textContent = "";
+  }
+
+  document.getElementById('submitMsg').textContent = "";
+  updateUnitProgressUI();
+  openTab('tab1', document.querySelectorAll('.tab-btn')[0]);
+  switchView('viewLesson');
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderUnitContent() {
+  const u = currentUnitData;
+  renderVocabList();
+
+  const wordOptions = u.vocabulary.map(v => v.word);
+  document.getElementById('vocabReview').innerHTML = u.vocabularyReview.map((item, i) => `
+    <div class="item-box">
+      <div>${item.q}</div>
+      <select id="vr_${i}" style="margin-top:6px;">
+        <option value="">-- Select word --</option>
+        ${wordOptions.map(w => `<option value="${w}">${w}</option>`).join('')}
+      </select>
+    </div>`).join('');
+
+  let blankIdx = 0;
+  document.getElementById('dialogueBox').innerHTML = u.conversation.map(line => {
+    let htmlText = line.text;
+    const placeholders = [];
+
+    if (line.blanks && line.blanks.length) {
+      line.blanks.forEach(ans => {
+        const id = `blk_${blankIdx++}`;
+        const token = `___BLANK_${id}___`;
+        const optionsHtml = `<option value="">[ ... ]</option>` +
+          u.blankWords.map(w => `<option value="${w}">${w}</option>`).join('');
+        const selectHtml = `<select class="blank-select" id="${id}" data-ans="${ans}">${optionsHtml}</select>`;
+        htmlText = htmlText.replace(ans, token);
+        placeholders.push({ token, selectHtml });
+      });
+
+      placeholders.forEach(p => {
+        htmlText = htmlText.replace(p.token, p.selectHtml);
+      });
+    }
+
+    const safeText = line.text.replace(/'/g, "\\'");
+    return `
+      <div class="dialogue-line">
+        <span class="speaker">${line.speaker}:</span> ${htmlText}
+        <button class="btn btn-secondary" style="padding:2px 8px; margin-left:6px;" onclick="speakText('${safeText}', '${line.gender || 'female'}')">🔊</button>
+      </div>`;
+  }).join('');
+  blankTotal = blankIdx;
+
+  document.getElementById('convQuestions').innerHTML = u.conversationQuestions.map((q, i) => `
+    <div class="item-box">
+      <div><strong>${q}</strong></div>
+      <input type="text" id="cq_${i}" placeholder="Type your answer..." style="margin-top:6px;" />
+    </div>`).join('');
+
+  renderSpeaking();
+
+  document.getElementById('criticalList').innerHTML = u.criticalThinking.map((q, i) => `
+    <div class="item-box">
+      <div><strong>${q}</strong></div>
+      <textarea id="ct_${i}" rows="3" placeholder="Write your answer in English..." style="margin-top:6px;" oninput="updateUnitProgressUI()"></textarea>
+    </div>`).join('');
+}
+
+function getVocabScoreText() {
+  let score = 0;
+  currentUnitData.vocabularyReview.forEach((item, i) => {
+    if (document.getElementById(`vr_${i}`).value === item.ans) score++;
+  });
+  return `${score}/${currentUnitData.vocabularyReview.length}`;
+}
+function checkVocabReview() {
+  vocabChecked = true;
+  document.getElementById('vocabScore').textContent = `Score: ${getVocabScoreText()}`;
+  updateUnitProgressUI();
+  scheduleSaveSubProgress();
+}
+
+function getBlankScoreText() {
+  let score = 0;
+  for (let i = 0; i < blankTotal; i++) {
+    const el = document.getElementById(`blk_${i}`);
+    if (el && el.value === el.dataset.ans) score++;
+  }
+  return `${score}/${blankTotal}`;
+}
+function checkBlanks() {
+  blankChecked = true;
+  document.getElementById('blankScore').textContent = `Listening Blank Score: ${getBlankScoreText()}`;
+  updateUnitProgressUI();
+  scheduleSaveSubProgress();
+}
+
+function renderSpeaking() {
+  const el = document.getElementById('speakingList');
+  el.innerHTML = "";
+  let totalBest = 0;
+  currentUnitData.conversation.forEach((line, idx) => {
+    const st = speakingState[idx];
+    totalBest += st.bestScore;
+    const badgeClass = st.bestScore >= 80 ? 'badge-pass' : (st.attempts > 0 ? 'badge-try' : 'badge-idle');
+    const left = Math.max(0, MAX_ATTEMPTS - st.attempts);
+    const safeText = line.text.replace(/'/g, "\\'");
+    el.innerHTML += `
+      <div class="item-box">
+        <div><strong>#${idx + 1} (${line.speaker}):</strong> ${line.text}</div>
+        <div class="speak-meta">
+          <button class="btn btn-secondary" onclick="speakText('${safeText}', '${line.gender || 'female'}')">🔊 Listen</button>
+          <button class="btn btn-record" ${left <= 0 ? 'disabled' : ''} onclick="recordSentence(${idx})">
+            🎤 Record (${left} left)
+          </button>
+          <span>Attempts: ${st.attempts}/${MAX_ATTEMPTS}</span>
+          <span class="badge ${badgeClass}">Best: ${st.bestScore}%</span>
+        </div>
+        ${st.lastText ? `<div style="font-size:0.82rem; color:#475569; margin-top:6px;">You said: "${st.lastText}"</div>` : ''}
+      </div>`;
+  });
+  const avg = Math.round(totalBest / currentUnitData.conversation.length);
+  document.getElementById('speakingSummary').textContent = `Average Best Speaking Score: ${avg}%`;
+  updateUnitProgressUI();
+}
+
+function calcAccuracy(target, spoken) {
+  const clean = s => s.toLowerCase().replace(/[^a-z0-9\s']/g, '').trim().split(/\s+/).filter(Boolean);
+  const tWords = clean(target);
+  const sWords = clean(spoken);
+  if (!tWords.length) return 0;
+  let match = 0;
+  tWords.forEach(w => { if (sWords.includes(w)) match++; });
+  return Math.round((match / tWords.length) * 100);
+}
+
+function recordSentence(idx) {
+  const st = speakingState[idx];
+  if (st.attempts >= MAX_ATTEMPTS) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert("เบราว์เซอร์นี้ไม่รองรับการอัดเสียง กรุณาใช้ Google Chrome หรือ Safari รุ่นใหม่ค่ะ"); return; }
+  const recognition = new SR();
+  recognition.lang = 'en-US'; recognition.interimResults = false; recognition.maxAlternatives = 1;
+  recognition.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    const score = calcAccuracy(currentUnitData.conversation[idx].text, transcript);
+    st.attempts += 1; st.lastText = transcript;
+    if (score > st.bestScore) st.bestScore = score;
+    renderSpeaking();
+    scheduleSaveSubProgress();
+  };
+  recognition.onerror = () => { alert("ไม่สามารถรับเสียงได้ กรุณาตรวจสอบสิทธิ์ไมโครโฟนแล้วลองใหม่อีกครั้ง"); };
+  recognition.start();
+}
+
+async function submitAll() {
+  const msgEl = document.getElementById('submitMsg');
+  const payload = {
+    action: "saveProgress",
+    studentId: currentStudentId,
+    studentName: currentStudentName,
+    classroom: currentClassroom,
+    unit: currentUnitData.unit,
+    unitTitle: currentUnitData.title,
+    vocabScore: getVocabScoreText(),
+    blankScore: getBlankScoreText(),
+    convQuestions: currentUnitData.conversationQuestions.map((_, i) => document.getElementById(`cq_${i}`).value),
+    speaking: speakingState,
+    criticalThinking: currentUnitData.criticalThinking.map((_, i) => document.getElementById(`ct_${i}`).value)
+  };
+  msgEl.textContent = "⏳ กำลังบันทึกข้อมูลเข้า Google Sheets...";
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.ok) {
+      msgEl.textContent = `✅ ${data.message} | Speaking Avg: ${data.speakingAvg}% (${data.status})`;
+      const existing = studentRecords.find(r => Number(r.unit) === currentUnitData.unit);
+      if (existing) { existing.status = data.status; existing.speakingAvg = data.speakingAvg; }
+      else { studentRecords.push({ unit: currentUnitData.unit, status: data.status, speakingAvg: data.speakingAvg }); }
+      renderChipNav();
+      updateOverallProgressUI();
+      scheduleSaveSubProgress();
+    } else {
+      msgEl.textContent = `❌ บันทึกไม่สำเร็จ: ${data.message}`;
+    }
+  } catch (err) {
+    msgEl.textContent = "⚠️ เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง";
+  }
+}
+</script>
+</body>
+</html>
