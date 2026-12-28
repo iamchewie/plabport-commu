@@ -8,7 +8,7 @@
     :root {
       --primary: #1e3a8a;
       --primary-light: #3b82f6;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
@@ -19,45 +19,58 @@
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 900px; margin: 0 auto; }
+    .container { max-width: 920px; margin: 0 auto; }
     header {
       background: linear-gradient(135deg, var(--primary), #2563eb);
       color: #fff; padding: 20px; border-radius: 16px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    header h1 { margin: 0 0 4px; font-size: 1.45rem; }
-    header p { margin: 0; opacity: 0.9; font-size: 0.92rem; }
+    header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; margin-bottom: 16px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
     }
-    .student-bar {
-      display: grid; grid-template-columns: 1fr 1.5fr 1fr auto; gap: 10px; align-items: end;
-    }
-    label { font-size: 0.82rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+    .login-box { max-width: 420px; margin: 40px auto; text-align: center; }
+    label { font-size: 0.85rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 6px; text-align: left; }
     input[type="text"], select, textarea {
-      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem;
     }
+    .btn {
+      border: none; border-radius: 8px; padding: 9px 15px; cursor: pointer;
+      font-weight: 600; font-size: 0.88rem; transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-record { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .unit-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
+    }
+    .unit-card {
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff;
+      cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .unit-card:hover { border-color: var(--primary-light); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(30,58,138,0.08); }
+    .unit-card.locked { opacity: 0.65; cursor: default; }
+    .unit-card.locked:hover { transform: none; box-shadow: none; border-color: var(--border); }
+    .unit-num { font-size: 0.78rem; font-weight: 700; color: var(--primary); background: #eff6ff; padding: 3px 8px; border-radius: 999px; display: inline-block; width: fit-content; margin-bottom: 8px; }
+    .unit-title { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+    .unit-skill { font-size: 0.82rem; color: var(--muted); }
     .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       padding: 12px 8px; border: 1px solid var(--border); background: var(--card);
       border-radius: 10px; cursor: pointer; font-weight: 600; color: var(--text); font-size: 0.85rem;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .section { display: none; }
-    .section.active { display: block; }
+    .view, .section { display: none; }
+    .view.active, .section.active { display: block; }
     h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; }
     .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .vocab-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f1f5f9; }
+    .vocab-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; }
     .vocab-word { font-weight: 700; font-size: 1.05rem; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
-    .btn {
-      border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer;
-      font-weight: 600; font-size: 0.85rem; transition: 0.15s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-record { background: var(--danger); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .item-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
     .dialogue-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
     .dialogue-line { margin-bottom: 10px; line-height: 1.8; }
@@ -71,100 +84,132 @@
     .badge-pass { background: #dcfce7; color: var(--success); }
     .badge-try { background: #fef9c3; color: var(--warning); }
     .result-box { margin-top: 10px; font-weight: 600; }
-    @media (max-width: 700px) {
-      .student-bar { grid-template-columns: 1fr 1fr; }
-      .tabs { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 700px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>✈️ Plab-Port to English | English for Communication</h1>
-    <p id="unitHeader">Unit 1: Getting to Know You</p>
+    <div>
+      <h1>✈️ Plab-Port to English | English for Communication</h1>
+      <p id="headerSubtitle">เข้าสู่ระบบด้วยรหัสนักเรียน</p>
+    </div>
+    <div id="headerActions" style="display:none; gap:8px;">
+      <button class="btn btn-outline" id="btnBackHub" onclick="showHub()" style="display:none;">← กลับหน้าเลือกบท</button>
+      <button class="btn btn-outline" onclick="logout()">ออกจากระบบ</button>
+    </div>
   </header>
 
-  <!-- STUDENT LOGIN / SYNC BAR -->
-  <div class="card">
-    <div class="student-bar">
-      <div>
-        <label>รหัสนักเรียน (Student ID)</label>
-        <input type="text" id="studentId" placeholder="เช่น 67001" />
-      </div>
-      <div>
-        <label>ชื่อ-นามสกุล (Student Name)</label>
-        <input type="text" id="studentName" placeholder="เช่น ด.ช./นาย/น.ส. ..." />
-      </div>
-      <div>
-        <label>ห้องเรียน (Class)</label>
-        <input type="text" id="classroom" placeholder="เช่น ม.6/1" />
-      </div>
-      <div>
-        <button class="btn btn-primary" onclick="loadProgress()">🔄 โหลดข้อมูลเดิม</button>
-      </div>
+  <!-- VIEW 1: LOGIN (กรอกแค่รหัสนักเรียน) -->
+  <section id="viewLogin" class="view active">
+    <div class="card login-box">
+      <h2 style="margin-bottom:8px;">Boarding Pass Check-in</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:0; margin-bottom:18px;">
+        กรอกเฉพาะรหัสนักเรียนเพื่อเข้าสู่บทเรียน
+      </p>
+      <label for="loginStudentId">รหัสนักเรียน (Student ID)</label>
+      <input type="text" id="loginStudentId" placeholder="เช่น 67001" onkeydown="if(event.key==='Enter') login()" />
+      <button class="btn btn-primary" style="width:100%; margin-top:14px; padding:11px;" onclick="login()">
+        เข้าสู่ระบบ (Enter Plab-Port)
+      </button>
+      <div id="loginStatus" style="font-size:0.85rem; color:var(--muted); margin-top:12px;"></div>
     </div>
-    <div id="syncStatus" style="font-size:0.85rem; color:var(--muted); margin-top:8px;">
-      กรอกรหัสนักเรียนแล้วกด "โหลดข้อมูลเดิม" เพื่อดึงความคืบหน้าข้ามอุปกรณ์
-    </div>
-  </div>
-
-  <!-- TABS -->
-  <div class="tabs">
-    <button class="tab-btn active" onclick="openTab('tab1', this)">1. Vocabulary</button>
-    <button class="tab-btn" onclick="openTab('tab2', this)">2. Listening & Blank</button>
-    <button class="tab-btn" onclick="openTab('tab3', this)">3. Speaking (Max 3)</button>
-    <button class="tab-btn" onclick="openTab('tab4', this)">4. Critical Thinking</button>
-  </div>
-
-  <!-- PART 1: VOCABULARY -->
-  <section id="tab1" class="card section active">
-    <h2>1. Vocabulary (+ Vocabulary Review)</h2>
-    <div id="vocabList" class="vocab-grid"></div>
-    <h3>Vocabulary Review (Complete the sentences)</h3>
-    <div id="vocabReview"></div>
-    <button class="btn btn-primary" onclick="checkVocabReview()">Check Vocabulary Answers</button>
-    <div id="vocabScore" class="result-box"></div>
   </section>
 
-  <!-- PART 2: CONVERSATION (READING + LISTENING + FILL-IN-THE-BLANK + QUESTIONS) -->
-  <section id="tab2" class="card section">
-    <h2>2. Conversation (Read, Listen, Fill in the Blank & Answer)</h2>
-    <div style="margin-bottom: 12px; display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="btn btn-primary" onclick="playFullConversation()">▶ Listen to Full Conversation</button>
-      <button class="btn btn-secondary" onclick="stopSpeech()">⏹ Stop</button>
-      <button class="btn btn-success" onclick="checkBlanks()">Check Blanks</button>
+  <!-- VIEW 2: UNIT HUB (หน้าเลือกบทเรียน) -->
+  <section id="viewHub" class="view">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="margin:0;">เลือกบทเรียน (Course Units)</h2>
+        <span style="font-size:0.88rem; color:var(--muted);">รหัสนักเรียน: <strong id="hubStudentId"></strong></span>
+      </div>
+      <div id="unitGrid" class="unit-grid"></div>
     </div>
-    <div id="dialogueBox" class="dialogue-box"></div>
-    <div id="blankScore" class="result-box" style="margin-bottom:14px;"></div>
-
-    <h3>Conversation Questions</h3>
-    <div id="convQuestions"></div>
   </section>
 
-  <!-- PART 3: SPEAKING PRACTICE -->
-  <section id="tab3" class="card section">
-    <h2>3. Conversation Speaking Practice</h2>
-    <p style="font-size:0.9rem; color:var(--muted);">
-      กดฟังต้นแบบ แล้วกดอัดเสียงพูดตามทีละประโยค (จำกัดโอกาส <strong>ประโยคละ 3 ครั้ง</strong> | เกณฑ์ผ่าน ≥ 80%)
-    </p>
-    <div id="speakingList"></div>
-    <div id="speakingSummary" class="result-box"></div>
-  </section>
+  <!-- VIEW 3: LESSON WORKSPACE -->
+  <section id="viewLesson" class="view">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tab1', this)">1. Vocabulary</button>
+      <button class="tab-btn" onclick="openTab('tab2', this)">2. Listening & Blank</button>
+      <button class="tab-btn" onclick="openTab('tab3', this)">3. Speaking (Max 3)</button>
+      <button class="tab-btn" onclick="openTab('tab4', this)">4. Critical Thinking</button>
+    </div>
 
-  <!-- PART 4: CRITICAL THINKING -->
-  <section id="tab4" class="card section">
-    <h2>4. Critical Thinking</h2>
-    <div id="criticalList"></div>
-    <button class="btn btn-success" style="font-size:1rem; padding:10px 18px;" onclick="submitAll()">
-      💾 ส่งงานเข้าสู่ระบบ Plab-Port
-    </button>
-    <div id="submitMsg" class="result-box"></div>
+    <!-- PART 1 -->
+    <div id="tab1" class="card section active">
+      <h2>1. Vocabulary (+ Vocabulary Review)</h2>
+      <div id="vocabList" class="vocab-grid"></div>
+      <h3>Vocabulary Review (Complete the sentences)</h3>
+      <div id="vocabReview"></div>
+      <button class="btn btn-primary" onclick="checkVocabReview()">Check Vocabulary Answers</button>
+      <div id="vocabScore" class="result-box"></div>
+    </div>
+
+    <!-- PART 2 -->
+    <div id="tab2" class="card section">
+      <h2>2. Conversation (Read, Listen, Fill in the Blank & Answer)</h2>
+      <div style="margin-bottom: 12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-primary" onclick="playFullConversation()">▶ Listen to Full Conversation</button>
+        <button class="btn btn-secondary" onclick="stopSpeech()">⏹ Stop</button>
+        <button class="btn btn-success" onclick="checkBlanks()">Check Blanks</button>
+        <select id="voiceSpeed" style="width:auto; padding:6px 10px;">
+          <option value="1.0">ความเร็ว 1.0x (ปกติ)</option>
+          <option value="1.08" selected>ความเร็ว 1.08x (ธรรมชาติ)</option>
+          <option value="0.95">ความเร็ว 0.95x (ช้าลงนิดหน่อย)</option>
+        </select>
+      </div>
+      <div id="dialogueBox" class="dialogue-box"></div>
+      <div id="blankScore" class="result-box" style="margin-bottom:14px;"></div>
+
+      <h3>Conversation Questions</h3>
+      <div id="convQuestions"></div>
+    </div>
+
+    <!-- PART 3 -->
+    <div id="tab3" class="card section">
+      <h2>3. Conversation Speaking Practice</h2>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        กดฟังต้นแบบ แล้วกดอัดเสียงพูดตามทีละประโยค (จำกัดโอกาส <strong>ประโยคละ 3 ครั้ง</strong> | เกณฑ์ผ่าน ≥ 80%)
+      </p>
+      <div id="speakingList"></div>
+      <div id="speakingSummary" class="result-box"></div>
+    </div>
+
+    <!-- PART 4 -->
+    <div id="tab4" class="card section">
+      <h2>4. Critical Thinking</h2>
+      <div id="criticalList"></div>
+      <button class="btn btn-success" style="font-size:1rem; padding:10px 18px;" onclick="submitAll()">
+        💾 ส่งงานเข้าสู่ระบบ Plab-Port
+      </button>
+      <div id="submitMsg" class="result-box"></div>
+    </div>
   </section>
 </div>
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzx6e1w6JQEDPZuDGcTTq7jTZ1D1Pu4bhJlqzRfCfy3ofyJwwu6e1Bqy4IkVxXmWNyc3g/exec";
 const MAX_ATTEMPTS = 3;
+
+const UNIT_CATALOG = [
+  { unit: 1, title: "Getting to Know You", skill: "Introducing yourself" },
+  { unit: 2, title: "Everyday Life", skill: "Talking about routines" },
+  { unit: 3, title: "Family and Friends", skill: "Describing people" },
+  { unit: 4, title: "School Life", skill: "Asking and answering questions" },
+  { unit: 5, title: "Hobbies and Free Time", skill: "Expressing likes/dislikes" },
+  { unit: 6, title: "Food and Health", skill: "Ordering food, giving advice" },
+  { unit: 7, title: "Shopping Smart", skill: "Buying and comparing" },
+  { unit: 8, title: "Midterm Project", skill: "Presentation skills" },
+  { unit: 9, title: "Travel and Transportation", skill: "Asking for/giving directions" },
+  { unit: 10, title: "Technology and Social Media", skill: "Discussing technology" },
+  { unit: 11, title: "Culture Around the World", skill: "Comparing cultures" },
+  { unit: 12, title: "Entertainment and Media", skill: "Giving opinions" },
+  { unit: 13, title: "Future Careers", skill: "Talking about future plans" },
+  { unit: 14, title: "Problem Solving", skill: "Solving situations" },
+  { unit: 15, title: "Public Speaking", skill: "Public communication" },
+  { unit: 16, title: "Final Communication Project", skill: "Group presentation" }
+];
 
 const UNITS_DATA = {
   1: {
@@ -188,17 +233,17 @@ const UNITS_DATA = {
     ],
     blankWords: ["Chiang Mai", "Bangkok", "guitar", "reading books", "music", "drawing"],
     conversation: [
-      { speaker: "Maya", text: "Hi! I'm Maya." },
-      { speaker: "Alex", text: "Hi, Maya! I'm Alex." },
-      { speaker: "Maya", text: "Nice to meet you, Alex." },
-      { speaker: "Alex", text: "Nice to meet you too! Where are you from?" },
-      { speaker: "Maya", text: "I'm from Chiang Mai. How about you?", blanks: ["Chiang Mai"] },
-      { speaker: "Alex", text: "I'm from Bangkok.", blanks: ["Bangkok"] },
-      { speaker: "Maya", text: "What do you like to do in your free time?" },
-      { speaker: "Alex", text: "I like playing guitar and reading books.", blanks: ["guitar", "reading books"] },
-      { speaker: "Maya", text: "That's cool! I enjoy listening to music and drawing.", blanks: ["music", "drawing"] },
-      { speaker: "Alex", text: "We have a lot in common!" },
-      { speaker: "Maya", text: "Yes, we do. Let's be friends!" }
+      { speaker: "Maya", gender: "female", text: "Hi! I'm Maya." },
+      { speaker: "Alex", gender: "male", text: "Hi, Maya! I'm Alex." },
+      { speaker: "Maya", gender: "female", text: "Nice to meet you, Alex." },
+      { speaker: "Alex", gender: "male", text: "Nice to meet you too! Where are you from?" },
+      { speaker: "Maya", gender: "female", text: "I'm from Chiang Mai. How about you?", blanks: ["Chiang Mai"] },
+      { speaker: "Alex", gender: "male", text: "I'm from Bangkok.", blanks: ["Bangkok"] },
+      { speaker: "Maya", gender: "female", text: "What do you like to do in your free time?" },
+      { speaker: "Alex", gender: "male", text: "I like playing guitar and reading books.", blanks: ["guitar", "reading books"] },
+      { speaker: "Maya", gender: "female", text: "That's cool! I enjoy listening to music and drawing.", blanks: ["music", "drawing"] },
+      { speaker: "Alex", gender: "male", text: "We have a lot in common!" },
+      { speaker: "Maya", gender: "female", text: "Yes, we do. Let's be friends!" }
     ],
     conversationQuestions: [
       "1. What is the girl's name?",
@@ -215,9 +260,178 @@ const UNITS_DATA = {
   }
 };
 
-const unitData = UNITS_DATA[1];
-let speakingState = unitData.conversation.map(() => ({ attempts: 0, bestScore: 0, lastText: "" }));
+let currentStudentId = "";
+let currentUnitData = null;
+let studentRecords = [];
+let speakingState = [];
 let blankTotal = 0;
+let availableVoices = [];
+
+// ---------- SMART NATURAL VOICE SELECTOR ----------
+function loadVoices() {
+  availableVoices = window.speechSynthesis.getVoices() || [];
+}
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickBestVoice(gender = "female") {
+  if (!availableVoices.length) loadVoices();
+  const enVoices = availableVoices.filter(v => v.lang.startsWith('en'));
+  if (!enVoices.length) return null;
+
+  const femalePrefs = ["Microsoft Aria", "Microsoft Jenny", "Samantha", "Google US English", "Karen", "Moira"];
+  const malePrefs = ["Microsoft Guy", "Microsoft Andrew", "Daniel", "Alex", "Google UK English Male", "Fred"];
+  const prefs = gender === "male" ? malePrefs : femalePrefs;
+
+  for (const name of prefs) {
+    const found = enVoices.find(v => v.name.includes(name));
+    if (found) return found;
+  }
+  return enVoices.find(v => v.lang === 'en-US') || enVoices[0];
+}
+
+function speakText(text, gender = "female", customRate = null) {
+  window.speechSynthesis.cancel();
+  const rateSelect = document.getElementById('voiceSpeed');
+  const rate = customRate || (rateSelect ? parseFloat(rateSelect.value) : 1.08);
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = rate;
+  u.pitch = gender === "male" ? 0.96 : 1.04;
+  const best = pickBestVoice(gender);
+  if (best) u.voice = best;
+  window.speechSynthesis.speak(u);
+}
+
+function stopSpeech() { window.speechSynthesis.cancel(); }
+
+let fullPlayIdx = 0;
+function playFullConversation() {
+  if (!currentUnitData) return;
+  stopSpeech();
+  fullPlayIdx = 0;
+  playNextLine();
+}
+function playNextLine() {
+  if (!currentUnitData || fullPlayIdx >= currentUnitData.conversation.length) return;
+  const line = currentUnitData.conversation[fullPlayIdx];
+  const rate = parseFloat(document.getElementById('voiceSpeed').value || 1.08);
+  const u = new SpeechSynthesisUtterance(line.text);
+  u.lang = 'en-US';
+  u.rate = rate;
+  u.pitch = line.gender === "male" ? 0.96 : 1.04;
+  const best = pickBestVoice(line.gender || "female");
+  if (best) u.voice = best;
+  u.onend = () => { fullPlayIdx++; setTimeout(playNextLine, 120); };
+  window.speechSynthesis.speak(u);
+}
+
+// ---------- VIEW NAVIGATION ----------
+function switchView(viewId) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(viewId).classList.add('active');
+}
+
+async function login() {
+  const id = document.getElementById('loginStudentId').value.trim();
+  const statusEl = document.getElementById('loginStatus');
+  if (!id) {
+    statusEl.textContent = "กรุณากรอกรหัสนักเรียนก่อนค่ะ";
+    return;
+  }
+  statusEl.textContent = "⏳ กำลังตรวจสอบข้อมูล...";
+  currentStudentId = id;
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=getProgress&studentId=${encodeURIComponent(id)}`);
+    const data = await res.json();
+    studentRecords = (data.ok && Array.isArray(data.records)) ? data.records : [];
+  } catch (e) {
+    studentRecords = [];
+  }
+  statusEl.textContent = "";
+  showHub();
+}
+
+function logout() {
+  currentStudentId = "";
+  currentUnitData = null;
+  studentRecords = [];
+  document.getElementById('loginStudentId').value = "";
+  document.getElementById('headerActions').style.display = "none";
+  document.getElementById('headerSubtitle').textContent = "เข้าสู่ระบบด้วยรหัสนักเรียน";
+  switchView('viewLogin');
+}
+
+function showHub() {
+  stopSpeech();
+  document.getElementById('headerActions').style.display = "flex";
+  document.getElementById('btnBackHub').style.display = "none";
+  document.getElementById('headerSubtitle').textContent = `เลือกบทเรียน | Student ID: ${currentStudentId}`;
+  document.getElementById('hubStudentId').textContent = currentStudentId;
+  renderUnitGrid();
+  switchView('viewHub');
+}
+
+function renderUnitGrid() {
+  const grid = document.getElementById('unitGrid');
+  grid.innerHTML = "";
+  UNIT_CATALOG.forEach(item => {
+    const hasContent = Boolean(UNITS_DATA[item.unit]);
+    const rec = studentRecords.find(r => Number(r.unit) === item.unit);
+    const statusBadge = rec ? `<span class="badge ${rec.status === 'Passed' ? 'badge-pass' : 'badge-try'}">${rec.status} (${rec.speakingAvg}%)</span>` : (hasContent ? `<span class="badge" style="background:#f1f5f9;">พร้อมเรียน</span>` : `<span class="badge" style="background:#f1f5f9; color:#94a3b8;">กำลังอัปเดต</span>`);
+    grid.innerHTML += `
+      <div class="unit-card ${hasContent ? '' : 'locked'}" onclick="${hasContent ? `openUnit(${item.unit})` : ''}">
+        <div>
+          <div class="unit-num">Unit ${item.unit}</div>
+          <div class="unit-title">${item.title}</div>
+          <div class="unit-skill">${item.skill}</div>
+        </div>
+        <div style="margin-top:12px;">${statusBadge}</div>
+      </div>`;
+  });
+}
+
+function openUnit(unitNum) {
+  currentUnitData = UNITS_DATA[unitNum];
+  if (!currentUnitData) return;
+  document.getElementById('btnBackHub').style.display = "inline-block";
+  document.getElementById('headerSubtitle').textContent = `Unit ${currentUnitData.unit}: ${currentUnitData.title} | ID: ${currentStudentId}`;
+  speakingState = currentUnitData.conversation.map(() => ({ attempts: 0, bestScore: 0, lastText: "" }));
+
+  renderUnitContent();
+
+  // Restore saved progress if exists
+  const rec = studentRecords.find(r => Number(r.unit) === unitNum);
+  if (rec) {
+    document.getElementById('vocabScore').textContent = `Saved Score: ${rec.vocabScore}`;
+    document.getElementById('blankScore').textContent = `Saved Blank Score: ${rec.blankScore}`;
+    if (Array.isArray(rec.speakingDetails) && rec.speakingDetails.length === currentUnitData.conversation.length) {
+      speakingState = rec.speakingDetails;
+      renderSpeaking();
+    }
+    if (Array.isArray(rec.convQuestions)) {
+      rec.convQuestions.forEach((ans, i) => {
+        const el = document.getElementById(`cq_${i}`);
+        if (el) el.value = ans;
+      });
+    }
+    if (Array.isArray(rec.criticalThinking)) {
+      rec.criticalThinking.forEach((ans, i) => {
+        const el = document.getElementById(`ct_${i}`);
+        if (el) el.value = ans;
+      });
+    }
+  } else {
+    document.getElementById('vocabScore').textContent = "";
+    document.getElementById('blankScore').textContent = "";
+  }
+
+  document.getElementById('submitMsg').textContent = "";
+  openTab('tab1', document.querySelectorAll('.tab-btn')[0]);
+  switchView('viewLesson');
+}
 
 function openTab(id, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -226,91 +440,79 @@ function openTab(id, btn) {
   btn.classList.add('active');
 }
 
-function speakText(text, rate = 0.95, pitch = 1) {
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US';
-  u.rate = rate;
-  u.pitch = pitch;
-  window.speechSynthesis.speak(u);
-}
-function stopSpeech() { window.speechSynthesis.cancel(); }
+// ---------- RENDER UNIT PARTS ----------
+function renderUnitContent() {
+  const u = currentUnitData;
 
-let fullPlayIdx = 0;
-function playFullConversation() {
-  stopSpeech();
-  fullPlayIdx = 0;
-  playNextLine();
-}
-function playNextLine() {
-  if (fullPlayIdx >= unitData.conversation.length) return;
-  const line = unitData.conversation[fullPlayIdx];
-  const u = new SpeechSynthesisUtterance(line.text);
-  u.lang = 'en-US';
-  u.rate = 0.95;
-  u.pitch = line.speaker === "Maya" ? 1.15 : 0.9;
-  u.onend = () => { fullPlayIdx++; setTimeout(playNextLine, 250); };
-  window.speechSynthesis.speak(u);
-}
-
-// Render Part 1
-const vocabListEl = document.getElementById('vocabList');
-unitData.vocabulary.forEach(v => {
-  vocabListEl.innerHTML += `
+  // Part 1
+  document.getElementById('vocabList').innerHTML = u.vocabulary.map(v => `
     <div class="vocab-card">
       <div class="vocab-word">
         <span>${v.word}</span>
-        <button class="btn btn-secondary" onclick="speakText('${v.word}', 0.85)">🔊</button>
+        <button class="btn btn-secondary" onclick="speakText('${v.word}', 'female', 0.95)">🔊</button>
       </div>
       <div style="font-size:0.88rem; margin-top:6px;">${v.meaning}</div>
-    </div>`;
-});
+    </div>`).join('');
 
-const wordOptions = unitData.vocabulary.map(v => v.word);
-const vocabReviewEl = document.getElementById('vocabReview');
-unitData.vocabularyReview.forEach((item, i) => {
-  vocabReviewEl.innerHTML += `
+  const wordOptions = u.vocabulary.map(v => v.word);
+  document.getElementById('vocabReview').innerHTML = u.vocabularyReview.map((item, i) => `
     <div class="item-box">
       <div>${item.q}</div>
       <select id="vr_${i}" style="margin-top:6px;">
         <option value="">-- Select word --</option>
         ${wordOptions.map(w => `<option value="${w}">${w}</option>`).join('')}
       </select>
-    </div>`;
-});
+    </div>`).join('');
+
+  // Part 2
+  let blankIdx = 0;
+  const dialogueHtml = u.conversation.map(line => {
+    let htmlText = line.text;
+    if (line.blanks && line.blanks.length) {
+      line.blanks.forEach(ans => {
+        const id = `blk_${blankIdx++}`;
+        const optionsHtml = `<option value="">[ ... ]</option>` +
+          u.blankWords.map(w => `<option value="${w}">${w}</option>`).join('');
+        htmlText = htmlText.replace(ans, `<select class="blank-select" id="${id}" data-ans="${ans}">${optionsHtml}</select>`);
+      });
+    }
+    const safeText = line.text.replace(/'/g, "\\'");
+    return `
+      <div class="dialogue-line">
+        <span class="speaker">${line.speaker}:</span> ${htmlText}
+        <button class="btn btn-secondary" style="padding:2px 8px; margin-left:6px;" onclick="speakText('${safeText}', '${line.gender || 'female'}')">🔊</button>
+      </div>`;
+  }).join('');
+  blankTotal = blankIdx;
+  document.getElementById('dialogueBox').innerHTML = dialogueHtml;
+
+  document.getElementById('convQuestions').innerHTML = u.conversationQuestions.map((q, i) => `
+    <div class="item-box">
+      <div><strong>${q}</strong></div>
+      <input type="text" id="cq_${i}" placeholder="Type your answer..." style="margin-top:6px;" />
+    </div>`).join('');
+
+  // Part 3
+  renderSpeaking();
+
+  // Part 4
+  document.getElementById('criticalList').innerHTML = u.criticalThinking.map((q, i) => `
+    <div class="item-box">
+      <div><strong>${q}</strong></div>
+      <textarea id="ct_${i}" rows="3" placeholder="Write your answer in English..." style="margin-top:6px;"></textarea>
+    </div>`).join('');
+}
 
 function getVocabScoreText() {
   let score = 0;
-  unitData.vocabularyReview.forEach((item, i) => {
+  currentUnitData.vocabularyReview.forEach((item, i) => {
     if (document.getElementById(`vr_${i}`).value === item.ans) score++;
   });
-  return `${score}/${unitData.vocabularyReview.length}`;
+  return `${score}/${currentUnitData.vocabularyReview.length}`;
 }
 function checkVocabReview() {
   document.getElementById('vocabScore').textContent = `Score: ${getVocabScoreText()}`;
 }
-
-// Render Part 2 (Conversation with Fill-in-the-blank)
-const dialogueBoxEl = document.getElementById('dialogueBox');
-let blankIdx = 0;
-unitData.conversation.forEach(line => {
-  let htmlText = line.text;
-  if (line.blanks && line.blanks.length) {
-    line.blanks.forEach(ans => {
-      const id = `blk_${blankIdx++}`;
-      const optionsHtml = `<option value="">[ ... ]</option>` +
-        unitData.blankWords.map(w => `<option value="${w}">${w}</option>`).join('');
-      htmlText = htmlText.replace(ans, `<select class="blank-select" id="${id}" data-ans="${ans}">${optionsHtml}</select>`);
-    });
-  }
-  const safeText = line.text.replace(/'/g, "\\'");
-  dialogueBoxEl.innerHTML += `
-    <div class="dialogue-line">
-      <span class="speaker">${line.speaker}:</span> ${htmlText}
-      <button class="btn btn-secondary" style="padding:2px 8px; margin-left:6px;" onclick="speakText('${safeText}')">🔊</button>
-    </div>`;
-});
-blankTotal = blankIdx;
 
 function getBlankScoreText() {
   let score = 0;
@@ -324,22 +526,12 @@ function checkBlanks() {
   document.getElementById('blankScore').textContent = `Listening Blank Score: ${getBlankScoreText()}`;
 }
 
-const convQEl = document.getElementById('convQuestions');
-unitData.conversationQuestions.forEach((q, i) => {
-  convQEl.innerHTML += `
-    <div class="item-box">
-      <div><strong>${q}</strong></div>
-      <input type="text" id="cq_${i}" placeholder="Type your answer..." style="margin-top:6px;" />
-    </div>`;
-});
-
-// Render Part 3 (Speaking Max 3)
 function renderSpeaking() {
   const el = document.getElementById('speakingList');
   el.innerHTML = "";
   let totalBest = 0;
 
-  unitData.conversation.forEach((line, idx) => {
+  currentUnitData.conversation.forEach((line, idx) => {
     const st = speakingState[idx];
     totalBest += st.bestScore;
     const badgeClass = st.bestScore >= 80 ? 'badge-pass' : (st.attempts > 0 ? 'badge-try' : '');
@@ -349,7 +541,7 @@ function renderSpeaking() {
       <div class="item-box">
         <div><strong>#${idx + 1} (${line.speaker}):</strong> ${line.text}</div>
         <div class="speak-meta">
-          <button class="btn btn-secondary" onclick="speakText('${safeText}', 0.9)">🔊 Listen</button>
+          <button class="btn btn-secondary" onclick="speakText('${safeText}', '${line.gender || 'female'}')">🔊 Listen</button>
           <button class="btn btn-record" ${left <= 0 ? 'disabled' : ''} onclick="recordSentence(${idx})">
             🎤 Record (${left} left)
           </button>
@@ -360,7 +552,7 @@ function renderSpeaking() {
       </div>`;
   });
 
-  const avg = Math.round(totalBest / unitData.conversation.length);
+  const avg = Math.round(totalBest / currentUnitData.conversation.length);
   document.getElementById('speakingSummary').textContent = `Average Best Speaking Score: ${avg}%`;
 }
 
@@ -383,108 +575,39 @@ function recordSentence(idx) {
     alert("เบราว์เซอร์นี้ไม่รองรับการอัดเสียง กรุณาใช้ Google Chrome หรือ Safari รุ่นใหม่ค่ะ");
     return;
   }
-
   const recognition = new SR();
   recognition.lang = 'en-US';
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
-
   recognition.onresult = (e) => {
     const transcript = e.results[0][0].transcript;
-    const score = calcAccuracy(unitData.conversation[idx].text, transcript);
+    const score = calcAccuracy(currentUnitData.conversation[idx].text, transcript);
     st.attempts += 1;
     st.lastText = transcript;
     if (score > st.bestScore) st.bestScore = score;
     renderSpeaking();
   };
-
   recognition.onerror = () => {
     alert("ไม่สามารถรับเสียงได้ กรุณาตรวจสอบสิทธิ์ไมโครโฟนแล้วลองใหม่อีกครั้ง");
   };
-
   recognition.start();
 }
-renderSpeaking();
 
-// Render Part 4
-const critEl = document.getElementById('criticalList');
-unitData.criticalThinking.forEach((q, i) => {
-  critEl.innerHTML += `
-    <div class="item-box">
-      <div><strong>${q}</strong></div>
-      <textarea id="ct_${i}" rows="3" placeholder="Write your answer in English..." style="margin-top:6px;"></textarea>
-    </div>`;
-});
-
-// Load existing progress from Google Apps Script (doGet)
-async function loadProgress() {
-  const studentId = document.getElementById('studentId').value.trim();
-  const statusEl = document.getElementById('syncStatus');
-  if (!studentId) {
-    alert("กรุณากรอกรหัสนักเรียนก่อนค่ะ");
-    return;
-  }
-  statusEl.textContent = "⏳ กำลังโหลดข้อมูลจาก Google Sheets...";
-  try {
-    const res = await fetch(`${SCRIPT_URL}?action=getProgress&studentId=${encodeURIComponent(studentId)}&unit=${unitData.unit}`);
-    const data = await res.json();
-    if (data.ok && data.records && data.records.length > 0) {
-      const rec = data.records[0];
-      document.getElementById('studentName').value = rec.studentName || "";
-      document.getElementById('classroom').value = rec.classroom || "";
-      document.getElementById('vocabScore').textContent = `Saved Score: ${rec.vocabScore}`;
-      document.getElementById('blankScore').textContent = `Saved Blank Score: ${rec.blankScore}`;
-      if (Array.isArray(rec.speakingDetails) && rec.speakingDetails.length === unitData.conversation.length) {
-        speakingState = rec.speakingDetails;
-        renderSpeaking();
-      }
-      if (Array.isArray(rec.convQuestions)) {
-        rec.convQuestions.forEach((ans, i) => {
-          const el = document.getElementById(`cq_${i}`);
-          if (el) el.value = ans;
-        });
-      }
-      if (Array.isArray(rec.criticalThinking)) {
-        rec.criticalThinking.forEach((ans, i) => {
-          const el = document.getElementById(`ct_${i}`);
-          if (el) el.value = ans;
-        });
-      }
-      statusEl.textContent = `✅ โหลดข้อมูลเดิมสำเร็จ (สถานะ: ${rec.status})`;
-    } else {
-      statusEl.textContent = "ℹ️ ยังไม่พบข้อมูลเก่าของรหัสนี้ สามารถเริ่มทำแบบฝึกหัดได้เลยค่ะ";
-    }
-  } catch (err) {
-    statusEl.textContent = "⚠️ โหลดข้อมูลไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตหรือสิทธิ์ Deploy (Anyone)";
-  }
-}
-
-// Save progress to Google Apps Script (doPost)
 async function submitAll() {
-  const studentId = document.getElementById('studentId').value.trim();
-  const studentName = document.getElementById('studentName').value.trim();
-  const classroom = document.getElementById('classroom').value.trim();
   const msgEl = document.getElementById('submitMsg');
-
-  if (!studentId || !studentName) {
-    alert("กรุณากรอกรหัสนักเรียนและชื่อ-นามสกุลก่อนส่งงานค่ะ");
-    return;
-  }
-
   const payload = {
     action: "saveProgress",
-    studentId,
-    studentName,
-    classroom,
-    unit: unitData.unit,
-    unitTitle: unitData.title,
+    studentId: currentStudentId,
+    studentName: "",
+    classroom: "",
+    unit: currentUnitData.unit,
+    unitTitle: currentUnitData.title,
     vocabScore: getVocabScoreText(),
     blankScore: getBlankScoreText(),
-    convQuestions: unitData.conversationQuestions.map((_, i) => document.getElementById(`cq_${i}`).value),
+    convQuestions: currentUnitData.conversationQuestions.map((_, i) => document.getElementById(`cq_${i}`).value),
     speaking: speakingState,
-    criticalThinking: unitData.criticalThinking.map((_, i) => document.getElementById(`ct_${i}`).value)
+    criticalThinking: currentUnitData.criticalThinking.map((_, i) => document.getElementById(`ct_${i}`).value)
   };
-
   msgEl.textContent = "⏳ กำลังบันทึกข้อมูลเข้า Google Sheets...";
   try {
     const res = await fetch(SCRIPT_URL, {
@@ -495,6 +618,13 @@ async function submitAll() {
     const data = await res.json();
     if (data.ok) {
       msgEl.textContent = `✅ ${data.message} | Speaking Avg: ${data.speakingAvg}% (${data.status})`;
+      const existing = studentRecords.find(r => Number(r.unit) === currentUnitData.unit);
+      if (existing) {
+        existing.status = data.status;
+        existing.speakingAvg = data.speakingAvg;
+      } else {
+        studentRecords.push({ unit: currentUnitData.unit, status: data.status, speakingAvg: data.speakingAvg });
+      }
     } else {
       msgEl.textContent = `❌ บันทึกไม่สำเร็จ: ${data.message}`;
     }
