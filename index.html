@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plab-Port | English for Communication</title>
+  <title>Plab-Port | ภาษาอังกฤษเพื่อการสื่อสาร</title>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -377,7 +377,7 @@ const UNITS_DATA = {
 
 let currentStudentId = "";
 let currentStudentName = "";
-let currentClassroom = "ม.6/2";
+let currentClassroom = "ม.602";
 let currentUnitData = null;
 let studentRecords = [];
 let speakingState = [];
@@ -510,7 +510,7 @@ async function login() {
     }
     currentStudentId = id;
     currentStudentName = data.studentName || "";
-    currentClassroom = data.classroom || "ม.6/2";
+    currentClassroom = data.classroom || "ม.602";
     studentRecords = (data.ok && Array.isArray(data.records)) ? data.records : [];
     statusEl.style.color = "var(--muted)";
     statusEl.textContent = "";
@@ -524,7 +524,7 @@ async function login() {
 function logout() {
   currentStudentId = "";
   currentStudentName = "";
-  currentClassroom = "ม.6/2";
+  currentClassroom = "ม.602";
   currentUnitData = null;
   studentRecords = [];
   document.getElementById('loginStudentId').value = "";
@@ -665,17 +665,28 @@ function renderUnitContent() {
       </select>
     </div>`).join('');
 
+  // PART 2: ใช้ Placeholder ชั่วคราว ป้องกัน replace() ทับซ้อนกันใน <option>
   let blankIdx = 0;
   document.getElementById('dialogueBox').innerHTML = u.conversation.map(line => {
     let htmlText = line.text;
+    const placeholders = [];
+
     if (line.blanks && line.blanks.length) {
       line.blanks.forEach(ans => {
         const id = `blk_${blankIdx++}`;
+        const token = `___BLANK_${id}___`;
         const optionsHtml = `<option value="">[ ... ]</option>` +
           u.blankWords.map(w => `<option value="${w}">${w}</option>`).join('');
-        htmlText = htmlText.replace(ans, `<select class="blank-select" id="${id}" data-ans="${ans}">${optionsHtml}</select>`);
+        const selectHtml = `<select class="blank-select" id="${id}" data-ans="${ans}">${optionsHtml}</select>`;
+        htmlText = htmlText.replace(ans, token);
+        placeholders.push({ token, selectHtml });
+      });
+
+      placeholders.forEach(p => {
+        htmlText = htmlText.replace(p.token, p.selectHtml);
       });
     }
+
     const safeText = line.text.replace(/'/g, "\\'");
     return `
       <div class="dialogue-line">
