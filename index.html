@@ -155,7 +155,18 @@
     .view.active, .section.active { display: block; }
     h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; }
     .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .vocab-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; }
+    .vocab-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; transition: 0.2s; }
+    .vocab-card.listened {
+      background: var(--success-soft);
+      border-color: #86efac;
+    }
+    .vocab-card.listened .vocab-word {
+      color: var(--success);
+    }
+    .vocab-card.listened .btn-secondary {
+      background: #bbf7d0;
+      color: var(--success);
+    }
     .vocab-word { font-weight: 600; font-size: 1.05rem; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
     .item-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
     input[type="text"], select, textarea {
@@ -454,9 +465,25 @@ function pickBestVoice(gender = "female") {
   return enVoices.find(v => v.lang === 'en-US') || enVoices[0];
 }
 
+function renderVocabList() {
+  if (!currentUnitData) return;
+  document.getElementById('vocabList').innerHTML = currentUnitData.vocabulary.map(v => {
+    const isListened = listenedWords.has(v.word);
+    return `
+      <div class="vocab-card ${isListened ? 'listened' : ''}">
+        <div class="vocab-word">
+          <span>${isListened ? '✅ ' : ''}${v.word}</span>
+          <button class="btn btn-secondary" onclick="speakWord('${v.word}')">🔊</button>
+        </div>
+        <div style="font-size:0.88rem; margin-top:6px;">${v.meaning}</div>
+      </div>`;
+  }).join('');
+}
+
 function speakWord(word) {
   listenedWords.add(word);
   speakText(word, 'female', 0.95);
+  renderVocabList();
   updateUnitProgressUI();
   scheduleSaveSubProgress();
 }
@@ -713,14 +740,7 @@ function openTab(id, btn) {
 
 function renderUnitContent() {
   const u = currentUnitData;
-  document.getElementById('vocabList').innerHTML = u.vocabulary.map(v => `
-    <div class="vocab-card">
-      <div class="vocab-word">
-        <span>${v.word}</span>
-        <button class="btn btn-secondary" onclick="speakWord('${v.word}')">🔊</button>
-      </div>
-      <div style="font-size:0.88rem; margin-top:6px;">${v.meaning}</div>
-    </div>`).join('');
+  renderVocabList();
 
   const wordOptions = u.vocabulary.map(v => v.word);
   document.getElementById('vocabReview').innerHTML = u.vocabularyReview.map((item, i) => `
