@@ -130,22 +130,19 @@
     .unit-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .unit-chip.locked { opacity: 0.5; cursor: default; }
 
-    /* ---------- PHOTO UNIT BANNER (ไม่ต้องเซฟไฟล์รูป) ---------- */
+    /* ---------- UNIT BANNER (PNG เต็มใบ ไม่มีข้อความทับ) ---------- */
     .unit-banner {
-      border-radius: 18px; padding: 32px 28px; color: #fff; margin-bottom: 16px;
-      position: relative; overflow: hidden; display: flex; align-items: flex-end;
-      min-height: 165px; background-size: cover; background-position: center;
-      box-shadow: 0 10px 24px rgba(15,23,42,0.16);
+      border-radius: 18px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.12);
+      background: #fff;
     }
-    .unit-banner::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to right, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.55) 55%, rgba(15,23,42,0.18) 100%);
-      z-index: 1;
+    .unit-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
-    .banner-text { position: relative; z-index: 2; max-width: 680px; }
-    .banner-tag { font-size: 0.75rem; font-weight: 600; color: #93c5fd; letter-spacing: 0.08em; margin-bottom: 6px; text-transform: uppercase; }
-    .banner-title { font-size: 1.65rem; font-weight: 700; margin-bottom: 4px; text-shadow: 0 2px 6px rgba(0,0,0,0.3); }
-    .banner-sub { font-size: 0.92rem; opacity: 0.92; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
 
     .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     .tab-btn {
@@ -207,7 +204,6 @@
         <button class="btn btn-outline" onclick="logout()">ออกจากระบบ</button>
       </div>
 
-      <!-- OVERALL COURSE PROGRESS CARD -->
       <div class="card">
         <div class="progress-meta">
           <div>
@@ -246,13 +242,9 @@
 
       <div id="unitChipNav" class="chip-nav"></div>
 
-      <!-- PHOTO UNIT BANNER (ไม่ต้องเซฟไฟล์รูป) -->
+      <!-- UNIT BANNER (ดึงไฟล์ unit1.png - unit16.png โดยตรง) -->
       <div id="unitBannerCard" class="unit-banner">
-        <div class="banner-text">
-          <div id="bannerTag" class="banner-tag">UNIT 1 · ENGLISH FOR COMMUNICATION</div>
-          <div id="bannerTitle" class="banner-title">Getting to Know You</div>
-          <div id="bannerSub" class="banner-sub">ฝึกทักทาย แนะนำตัว และคุยเรื่องงานอดิเรก</div>
-        </div>
+        <img id="unitBannerImg" src="unit1.png" alt="Unit Banner">
       </div>
 
       <div class="card" style="padding:16px 20px;">
@@ -333,25 +325,6 @@
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzx6e1w6JQEDPZuDGcTTq7jTZ1D1Pu4bhJlqzRfCfy3ofyJwwu6e1Bqy4IkVxXmWNyc3g/exec";
 const MAX_ATTEMPTS = 3;
-
-const BANNER_STYLES = {
-  1: { img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80", sub: "ฝึกทักทาย แนะนำตัว และคุยเรื่องงานอดิเรก" },
-  2: { img: "https://images.unsplash.com/photo-1495364141860-b0d03eccd065?auto=format&fit=crop&w=1200&q=80", sub: "เล่ากิจวัตรประจำวันและเวลาต่างๆ" },
-  3: { img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=80", sub: "บรรยายลักษณะครอบครัวและเพื่อน" },
-  4: { img: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80", sub: "ถาม-ตอบเกี่ยวกับชีวิตในโรงเรียน" },
-  5: { img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80", sub: "บอกสิ่งที่ชอบและไม่ชอบในเวลาว่าง" },
-  6: { img: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=80", sub: "การสั่งอาหารและการให้คำแนะนำด้านสุขภาพ" },
-  7: { img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80", sub: "การซื้อของและเปรียบเทียบสินค้า" },
-  8: { img: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80", sub: "ทักษะการนำเสนอผลงานกลางภาค" },
-  9: { img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80", sub: "การถามและบอกเส้นทางในการเดินทาง" },
-  10: { img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80", sub: "สนทนาเกี่ยวกับเทคโนโลยีและโซเชียลมีเดีย" },
-  11: { img: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=80", sub: "เปรียบเทียบวัฒนธรรมรอบโลก" },
-  12: { img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80", sub: "การแสดงความคิดเห็นเกี่ยวกับสื่อและความบันเทิง" },
-  13: { img: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80", sub: "พูดถึงอาชีพและแผนการในอนาคต" },
-  14: { img: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80", sub: "การสื่อสารเพื่อแก้ไขสถานการณ์ต่างๆ" },
-  15: { img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80", sub: "การพูดต่อหน้าสาธารณชนอย่างมั่นใจ" },
-  16: { img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80", sub: "โครงงานนำเสนอการสื่อสารปลายภาค" }
-};
 
 const UNIT_CATALOG = [
   { unit: 1, title: "Getting to Know You", skill: "Introducing yourself" },
@@ -435,6 +408,34 @@ let vocabChecked = false;
 let playedFullConv = false;
 let blankChecked = false;
 
+let allSubProgress = {};
+let subSaveTimer = null;
+
+function scheduleSaveSubProgress() {
+  if (!currentStudentId || !currentUnitData) return;
+  allSubProgress[currentUnitData.unit] = {
+    listenedWords: Array.from(listenedWords),
+    vocabChecked,
+    playedFullConv,
+    blankChecked,
+    speakingState
+  };
+  clearTimeout(subSaveTimer);
+  subSaveTimer = setTimeout(async () => {
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "saveSubProgress",
+          studentId: currentStudentId,
+          subProgress: allSubProgress
+        })
+      });
+    } catch (e) {}
+  }, 800);
+}
+
 function loadVoices() { availableVoices = window.speechSynthesis.getVoices() || []; }
 loadVoices();
 if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
@@ -457,6 +458,7 @@ function speakWord(word) {
   listenedWords.add(word);
   speakText(word, 'female', 0.95);
   updateUnitProgressUI();
+  scheduleSaveSubProgress();
 }
 
 function speakText(text, gender = "female", customRate = null) {
@@ -477,6 +479,7 @@ function playFullConversation() {
   if (!currentUnitData) return;
   playedFullConv = true;
   updateUnitProgressUI();
+  scheduleSaveSubProgress();
   stopSpeech();
   fullPlayIdx = 0;
   playNextLine();
@@ -558,6 +561,7 @@ async function login() {
     currentStudentName = data.studentName || "";
     currentClassroom = data.classroom || "ม.602";
     studentRecords = (data.ok && Array.isArray(data.records)) ? data.records : [];
+    allSubProgress = (data.subProgress && typeof data.subProgress === 'object') ? data.subProgress : {};
     statusEl.style.color = "var(--muted)";
     statusEl.textContent = "";
     showHub();
@@ -573,6 +577,7 @@ function logout() {
   currentClassroom = "ม.602";
   currentUnitData = null;
   studentRecords = [];
+  allSubProgress = {};
   document.getElementById('loginStudentId').value = "";
   switchView('viewLogin');
 }
@@ -641,18 +646,27 @@ function openUnit(unitNum) {
   vocabChecked = false;
   playedFullConv = false;
   blankChecked = false;
+  speakingState = currentUnitData.conversation.map(() => ({ attempts: 0, bestScore: 0, lastText: "" }));
 
-  // Update Photo Banner
-  const bStyle = BANNER_STYLES[unitNum] || { img: BANNER_STYLES[1].img, sub: "ฝึกทักษะภาษาอังกฤษเพื่อการสื่อสาร" };
-  document.getElementById('unitBannerCard').style.backgroundImage = `url('${bStyle.img}')`;
-  document.getElementById('bannerTag').textContent = `UNIT ${currentUnitData.unit} · ENGLISH FOR COMMUNICATION`;
-  document.getElementById('bannerTitle').textContent = currentUnitData.title;
-  document.getElementById('bannerSub').textContent = bStyle.sub;
+  // โหลดความคืบหน้าย่อย (Sub_Progress) ถ้าเคยทำค้างไว้
+  const savedSub = allSubProgress[unitNum];
+  if (savedSub) {
+    listenedWords = new Set(savedSub.listenedWords || []);
+    vocabChecked = Boolean(savedSub.vocabChecked);
+    playedFullConv = Boolean(savedSub.playedFullConv);
+    blankChecked = Boolean(savedSub.blankChecked);
+    if (Array.isArray(savedSub.speakingState) && savedSub.speakingState.length === currentUnitData.conversation.length) {
+      speakingState = savedSub.speakingState;
+    }
+  }
+
+  // Update Unit Banner from GitHub root (unit1.png - unit16.png)
+  document.getElementById('unitBannerImg').src = `unit${unitNum}.png`;
+  document.getElementById('unitBannerImg').alt = `Unit ${unitNum}: ${currentUnitData.title}`;
 
   const displayInfo = [currentStudentId, currentStudentName, currentClassroom ? `(${currentClassroom})` : ''].filter(Boolean).join(' ');
   document.getElementById('lessonTitle').textContent = `Unit ${currentUnitData.unit}: ${currentUnitData.title}`;
   document.getElementById('lessonSubtitle').textContent = `ภาษาอังกฤษเพื่อการสื่อสาร | ${displayInfo}`;
-  speakingState = currentUnitData.conversation.map(() => ({ attempts: 0, bestScore: 0, lastText: "" }));
 
   renderChipNav();
   renderUnitContent();
@@ -775,6 +789,7 @@ function checkVocabReview() {
   vocabChecked = true;
   document.getElementById('vocabScore').textContent = `Score: ${getVocabScoreText()}`;
   updateUnitProgressUI();
+  scheduleSaveSubProgress();
 }
 
 function getBlankScoreText() {
@@ -789,6 +804,7 @@ function checkBlanks() {
   blankChecked = true;
   document.getElementById('blankScore').textContent = `Listening Blank Score: ${getBlankScoreText()}`;
   updateUnitProgressUI();
+  scheduleSaveSubProgress();
 }
 
 function renderSpeaking() {
@@ -843,6 +859,7 @@ function recordSentence(idx) {
     st.attempts += 1; st.lastText = transcript;
     if (score > st.bestScore) st.bestScore = score;
     renderSpeaking();
+    scheduleSaveSubProgress();
   };
   recognition.onerror = () => { alert("ไม่สามารถรับเสียงได้ กรุณาตรวจสอบสิทธิ์ไมโครโฟนแล้วลองใหม่อีกครั้ง"); };
   recognition.start();
@@ -878,6 +895,7 @@ async function submitAll() {
       else { studentRecords.push({ unit: currentUnitData.unit, status: data.status, speakingAvg: data.speakingAvg }); }
       renderChipNav();
       updateOverallProgressUI();
+      scheduleSaveSubProgress();
     } else {
       msgEl.textContent = `❌ บันทึกไม่สำเร็จ: ${data.message}`;
     }
