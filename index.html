@@ -137,19 +137,12 @@
     .unit-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .unit-chip.locked { opacity: 0.5; cursor: default; }
 
-    /* ---------- UNIT BANNER (PNG เต็มใบ ไม่มีข้อความทับ) ---------- */
+    /* ---------- UNIT BANNER ---------- */
     .unit-banner {
-      border-radius: 18px;
-      margin-bottom: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 24px rgba(15,23,42,0.12);
-      background: #fff;
+      border-radius: 18px; margin-bottom: 16px; overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.12); background: #fff;
     }
-    .unit-banner img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .unit-banner img { width: 100%; height: auto; display: block; }
 
     .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     .tab-btn {
@@ -163,17 +156,9 @@
     h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; }
     .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
     .vocab-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; transition: 0.2s; }
-    .vocab-card.listened {
-      background: var(--success-soft);
-      border-color: #86efac;
-    }
-    .vocab-card.listened .vocab-word {
-      color: var(--success);
-    }
-    .vocab-card.listened .btn-secondary {
-      background: #bbf7d0;
-      color: var(--success);
-    }
+    .vocab-card.listened { background: var(--success-soft); border-color: #86efac; }
+    .vocab-card.listened .vocab-word { color: var(--success); }
+    .vocab-card.listened .btn-secondary { background: #bbf7d0; color: var(--success); }
     .vocab-word { font-weight: 600; font-size: 1.05rem; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
     .item-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
     input[type="text"], select, textarea {
@@ -266,7 +251,6 @@
 
       <div id="unitChipNav" class="chip-nav"></div>
 
-      <!-- UNIT BANNER (ดึงไฟล์ unit1.png - unit16.png โดยตรง) -->
       <div id="unitBannerCard" class="unit-banner">
         <img id="unitBannerImg" src="unit1.png" alt="Unit Banner">
       </div>
@@ -414,6 +398,739 @@ const UNITS_DATA = {
     criticalThinking: [
       "1. Why is it important to introduce yourself politely when meeting someone new?",
       "2. What are some other things you can talk about when meeting someone for the first time?"
+    ]
+  },
+
+  2: {
+    unit: 2,
+    title: "Everyday Life",
+    vocabulary: [
+      { word: "routine", meaning: "a regular schedule of activities" },
+      { word: "wake up", meaning: "the time you get out of bed" },
+      { word: "have breakfast", meaning: "the first meal of the day" },
+      { word: "class", meaning: "school lesson" },
+      { word: "homework", meaning: "study or exercises done at home" },
+      { word: "go to bed", meaning: "the time you sleep at night" }
+    ],
+    vocabularyReview: [
+      { q: "1. I always _______ at 6:00 a.m. on weekdays.", ans: "wake up" },
+      { q: "2. I have _______ with my family at 7:00 a.m.", ans: "have breakfast" },
+      { q: "3. I have four _______ every day at school.", ans: "class" },
+      { q: "4. I do my _______ after dinner.", ans: "homework" },
+      { q: "5. It's important to have a daily _______.", ans: "routine" },
+      { q: "6. I usually _______ at 10:00 p.m.", ans: "go to bed" }
+    ],
+    blankWords: ["6:30 a.m.", "exercise", "breakfast", "bus", "8:00 a.m.", "homework", "10:30 p.m."],
+    conversation: [
+      { speaker: "Ben", gender: "male", text: "Hi, Sara! What time do you usually wake up?" },
+      { speaker: "Sara", gender: "female", text: "Hi, Ben! I usually wake up at 6:30 a.m.", blanks: ["6:30 a.m."] },
+      { speaker: "Ben", gender: "male", text: "Wow, that's early! What do you do after that?" },
+      { speaker: "Sara", gender: "female", text: "I do some exercise and then have breakfast with my family.", blanks: ["exercise", "breakfast"] },
+      { speaker: "Ben", gender: "male", text: "Do you go to school by bus?", blanks: ["bus"] },
+      { speaker: "Sara", gender: "female", text: "Yes, I do. My classes start at 8:00 a.m.", blanks: ["8:00 a.m."] },
+      { speaker: "Ben", gender: "male", text: "What do you do after school?" },
+      { speaker: "Sara", gender: "female", text: "I do my homework first, and then I read a book or listen to music.", blanks: ["homework"] },
+      { speaker: "Ben", gender: "male", text: "That sounds relaxing! What time do you go to bed?" },
+      { speaker: "Sara", gender: "female", text: "I usually go to bed at 10:30 p.m.", blanks: ["10:30 p.m."] },
+      { speaker: "Ben", gender: "male", text: "Great! I should try to sleep earlier, too." }
+    ],
+    conversationQuestions: [
+      "1. What time does Sara usually wake up?",
+      "2. What does Sara do after waking up?",
+      "3. How does Sara go to school?",
+      "4. What does Sara do after school?",
+      "5. What time does Sara usually go to bed?",
+      "6. What does Ben say he should do?"
+    ],
+    criticalThinking: [
+      "1. Why is having a daily routine important?",
+      "2. What are some healthy habits you have in your daily routine?"
+    ]
+  },
+
+  3: {
+    unit: 3,
+    title: "Family and Friends",
+    vocabulary: [
+      { word: "friendly", meaning: "kind and likes to help others" },
+      { word: "patient", meaning: "waits calmly and does not get angry easily" },
+      { word: "outgoing", meaning: "likes being with other people" },
+      { word: "generous", meaning: "kind and likes to share with others" },
+      { word: "honest", meaning: "tells the truth and is trustworthy" },
+      { word: "hardworking", meaning: "works very hard and does not give up" },
+      { word: "funny", meaning: "good at making people laugh" },
+      { word: "shy", meaning: "feels nervous around other people" }
+    ],
+    vocabularyReview: [
+      { q: "1. My sister is very _______. She always tells the truth.", ans: "honest" },
+      { q: "2. Tom is _______. He doesn't like speaking in front of people.", ans: "shy" },
+      { q: "3. My uncle is very _______. He gives food to people in need.", ans: "generous" },
+      { q: "4. Jane is _______ and has many friends.", ans: "friendly" },
+      { q: "5. My brother is _______. He can wait calmly.", ans: "patient" },
+      { q: "6. Our teacher is _______. She helps us learn a lot.", ans: "outgoing" },
+      { q: "7. The comedian is very _______. He makes everyone laugh.", ans: "funny" },
+      { q: "8. She always tries her best. She is very _______.", ans: "hardworking" }
+    ],
+    blankWords: ["Tae", "friendly", "outgoing", "basketball", "music", "hardworking"],
+    conversation: [
+      { speaker: "Mina", gender: "female", text: "Who is your best friend, Alex?" },
+      { speaker: "Alex", gender: "male", text: "My best friend is Tae.", blanks: ["Tae"] },
+      { speaker: "Mina", gender: "female", text: "What is he like?" },
+      { speaker: "Alex", gender: "male", text: "He's very friendly and outgoing. He always makes me laugh.", blanks: ["friendly", "outgoing"] },
+      { speaker: "Mina", gender: "female", text: "That sounds great! What about his hobbies?" },
+      { speaker: "Alex", gender: "male", text: "He loves playing basketball and listening to music.", blanks: ["basketball", "music"] },
+      { speaker: "Mina", gender: "female", text: "Is he good at school?" },
+      { speaker: "Alex", gender: "male", text: "Yes, he is. He's very hardworking and always helps me with my homework.", blanks: ["hardworking"] },
+      { speaker: "Mina", gender: "female", text: "You're lucky to have such a good friend!" }
+    ],
+    conversationQuestions: [
+      "1. Who is Alex's best friend?",
+      "2. What is Tae like?",
+      "3. What hobbies does Tae have?",
+      "4. Is Tae good at school?",
+      "5. What does Tae do for Alex?",
+      "6. How does Mina feel about Tae?"
+    ],
+    criticalThinking: [
+      "1. What qualities do you think are most important in a good friend? Why?",
+      "2. Describe one of your family members or friends. What are they like?"
+    ]
+  },
+
+  4: {
+    unit: 4,
+    title: "School Life",
+    vocabulary: [
+      { word: "subject", meaning: "a topic you study in school" },
+      { word: "schedule", meaning: "a plan that shows what you have to do and when" },
+      { word: "period", meaning: "a part of the school day" },
+      { word: "break", meaning: "a short rest between lessons" },
+      { word: "exam", meaning: "a test to check what you have learned" },
+      { word: "assignment", meaning: "schoolwork that you must do" },
+      { word: "science", meaning: "a subject that studies the natural world" },
+      { word: "literature", meaning: "a subject that studies books and writing" }
+    ],
+    vocabularyReview: [
+      { q: "1. I have four _______ this morning.", ans: "period" },
+      { q: "2. Our school _______ starts at 8:00 a.m.", ans: "schedule" },
+      { q: "3. Biology is my favorite _______.", ans: "subject" },
+      { q: "4. We have a short _______ after the second period.", ans: "break" },
+      { q: "5. The _______ next week is very important.", ans: "exam" },
+      { q: "6. I need to finish this _______ before Friday.", ans: "assignment" },
+      { q: "7. Chemistry is a _______ subject.", ans: "science" },
+      { q: "8. She enjoys reading _______ books.", ans: "literature" }
+    ],
+    blankWords: ["Math", "Science", "History", "8:30 to 9:30", "break", "next Friday"],
+    conversation: [
+      { speaker: "Nina", gender: "female", text: "Hi, Mark! What subjects do you have today?" },
+      { speaker: "Mark", gender: "male", text: "Hi, Nina! I have Math, English, Science, and History.", blanks: ["Math", "Science", "History"] },
+      { speaker: "Nina", gender: "female", text: "Which subject do you like the most?" },
+      { speaker: "Mark", gender: "male", text: "I like Science. It's really interesting!" },
+      { speaker: "Nina", gender: "female", text: "Me too! When do you have Science?" },
+      { speaker: "Mark", gender: "male", text: "It's our first period, from 8:30 to 9:30.", blanks: ["8:30 to 9:30"] },
+      { speaker: "Nina", gender: "female", text: "Do you have a break after that?" },
+      { speaker: "Mark", gender: "male", text: "Yes, we have a short break from 9:30 to 9:45.", blanks: ["break"] },
+      { speaker: "Nina", gender: "female", text: "What do you usually do during break time?" },
+      { speaker: "Mark", gender: "male", text: "I usually talk with my friends or get a snack." },
+      { speaker: "Nina", gender: "female", text: "Do you have any exams this month?" },
+      { speaker: "Mark", gender: "male", text: "Yes, we have a Math exam next Friday.", blanks: ["next Friday"] },
+      { speaker: "Nina", gender: "female", text: "Good luck! You'll do great!" },
+      { speaker: "Mark", gender: "male", text: "Thanks!" }
+    ],
+    conversationQuestions: [
+      "1. What subjects does Mark have today?",
+      "2. Which subject does Mark like the most?",
+      "3. When does Mark have Science?",
+      "4. How long is the break?",
+      "5. What does Mark usually do during break time?",
+      "6. What exam does Mark have next Friday?"
+    ],
+    criticalThinking: [
+      "1. Why is it important to have a good schedule at school?",
+      "2. If you could add a new subject to your school, what would it be and why?"
+    ]
+  },
+  5: {
+    unit: 5,
+    title: "Hobbies and Free Time",
+    vocabulary: [
+      { word: "hobby", meaning: "something you like to do in your free time" },
+      { word: "prefer", meaning: "to like one thing more than another" },
+      { word: "activity", meaning: "something you do for fun or exercise" },
+      { word: "exciting", meaning: "making you feel happy and full of energy" },
+      { word: "relaxing", meaning: "helping you feel calm and not stressed" },
+      { word: "practice", meaning: "to do something regularly to get better" },
+      { word: "dislike", meaning: "to not like something" },
+      { word: "enjoy", meaning: "to get pleasure from something" }
+    ],
+    vocabularyReview: [
+      { q: "1. Playing the guitar is my favorite _______.", ans: "hobby" },
+      { q: "2. I _______ swimming to running.", ans: "prefer" },
+      { q: "3. Reading books is a very _______ activity.", ans: "relaxing" },
+      { q: "4. That roller coaster was so _______!", ans: "exciting" },
+      { q: "5. I like yoga because it is _______ and calming.", ans: "relaxing" },
+      { q: "6. You need to _______ every day to improve your skills.", ans: "practice" },
+      { q: "7. I _______ horror movies because they are too scary.", ans: "dislike" },
+      { q: "8. I really _______ spending time with my family.", ans: "enjoy" }
+    ],
+    blankWords: ["badminton", "stay fit", "video games", "adventure", "reading books", "cycling"],
+    conversation: [
+      { speaker: "Liam", gender: "male", text: "Hi, Grace! What do you like doing in your free time?" },
+      { speaker: "Grace", gender: "female", text: "Hi, Liam! I really enjoy playing badminton.", blanks: ["badminton"] },
+      { speaker: "Liam", gender: "male", text: "That's great! Why do you like it?" },
+      { speaker: "Grace", gender: "female", text: "Because it's exciting and it helps me stay fit. I also like listening to pop music.", blanks: ["stay fit"] },
+      { speaker: "Liam", gender: "male", text: "Nice! I prefer playing video games.", blanks: ["video games"] },
+      { speaker: "Grace", gender: "female", text: "Oh, what kind of games do you like?" },
+      { speaker: "Liam", gender: "male", text: "I like adventure games. They are so much fun!", blanks: ["adventure"] },
+      { speaker: "Grace", gender: "female", text: "Do you play with your friends?" },
+      { speaker: "Liam", gender: "male", text: "Yes, I do. We usually play online on weekends." },
+      { speaker: "Grace", gender: "female", text: "Sounds fun! I don't really like video games, but I enjoy reading books.", blanks: ["reading books"] },
+      { speaker: "Liam", gender: "male", text: "That's relaxing! We all have different hobbies." },
+      { speaker: "Grace", gender: "female", text: "Exactly! What other activities do you enjoy?" },
+      { speaker: "Liam", gender: "male", text: "I like cycling in the park. It helps me relax.", blanks: ["cycling"] },
+      { speaker: "Grace", gender: "female", text: "Great! We should try cycling together sometime." },
+      { speaker: "Liam", gender: "male", text: "Sure! Let's plan it this weekend." }
+    ],
+    conversationQuestions: [
+      "1. What does Grace like doing in her free time?",
+      "2. Why does Grace like playing badminton?",
+      "3. What does Liam prefer doing?",
+      "4. What kind of games does Liam like?",
+      "5. Does Liam play games with his friends?",
+      "6. What other activity does Liam enjoy?"
+    ],
+    criticalThinking: [
+      "1. Why is it important to have hobbies or activities in your free time?",
+      "2. What is a new hobby or activity you would like to try? Why?"
+    ]
+  },
+
+  6: {
+    unit: 6,
+    title: "Food and Health",
+    vocabulary: [
+      { word: "meal", meaning: "food you eat at a regular time, such as breakfast" },
+      { word: "order", meaning: "to ask for food or drink in a restaurant" },
+      { word: "dish", meaning: "a meal that is prepared in a particular way" },
+      { word: "healthy", meaning: "food that is good for your body" },
+      { word: "junk food", meaning: "food that is not good for your health" },
+      { word: "recommend", meaning: "to suggest something as a good choice" },
+      { word: "balanced", meaning: "including the right kinds of food in the right amounts" },
+      { word: "habit", meaning: "the things you usually do" }
+    ],
+    vocabularyReview: [
+      { q: "1. I always eat a _______ breakfast.", ans: "healthy" },
+      { q: "2. This salad is a very _______ meal.", ans: "healthy" },
+      { q: "3. French fries are an example of _______.", ans: "junk food" },
+      { q: "4. She likes trying new _______ from different countries.", ans: "dish" },
+      { q: "5. I usually _______ water instead of soft drinks.", ans: "order" },
+      { q: "6. My doctor _______ eating more fruits and vegetables.", ans: "recommend" },
+      { q: "7. A _______ diet includes rice, meat, and vegetables.", ans: "balanced" },
+      { q: "8. Exercise is a good _______ to keep your body strong.", ans: "habit" }
+    ],
+    blankWords: ["grilled chicken salad", "orange juice", "noodle soup", "water", "vegetables"],
+    conversation: [
+      { speaker: "Waiter", gender: "male", text: "Good afternoon! Can I take your order?" },
+      { speaker: "May", gender: "female", text: "Yes, please. I'd like a grilled chicken salad and a glass of orange juice.", blanks: ["grilled chicken salad", "orange juice"] },
+      { speaker: "Waiter", gender: "male", text: "Would you like anything else?" },
+      { speaker: "May", gender: "female", text: "No, that's all. Thank you." },
+      { speaker: "Waiter", gender: "male", text: "And for you?" },
+      { speaker: "Tom", gender: "male", text: "I'd like a bowl of noodle soup, please.", blanks: ["noodle soup"] },
+      { speaker: "Waiter", gender: "male", text: "Sure. Anything to drink?" },
+      { speaker: "Tom", gender: "male", text: "Just water, please.", blanks: ["water"] },
+      { speaker: "Waiter", gender: "male", text: "Here are your orders. Enjoy your meal!" },
+      { speaker: "May", gender: "female", text: "This looks great! I'm trying to eat healthier." },
+      { speaker: "Tom", gender: "male", text: "That's a good idea. You should also drink more water and eat more vegetables.", blanks: ["vegetables"] },
+      { speaker: "May", gender: "female", text: "Thanks for the advice!" }
+    ],
+    conversationQuestions: [
+      "1. What does May order?",
+      "2. What does Tom order?",
+      "3. What does Tom drink?",
+      "4. Why is May trying to eat healthier?",
+      "5. What advice does Tom give May?",
+      "6. What should we eat more of, according to Tom?"
+    ],
+    criticalThinking: [
+      "1. Why is it important to eat healthy food? Give two reasons.",
+      "2. What are some healthy habits you can do every day? Write at least three."
+    ]
+  },
+
+  7: {
+    unit: 7,
+    title: "Shopping Smart",
+    vocabulary: [
+      { word: "price", meaning: "the amount of money something costs" },
+      { word: "expensive", meaning: "costing a lot of money" },
+      { word: "cheap", meaning: "costing little money" },
+      { word: "budget", meaning: "an amount of money you plan to spend" },
+      { word: "compare", meaning: "to look at two or more things and find the differences" },
+      { word: "discount", meaning: "a lower price than usual" },
+      { word: "quality", meaning: "the standard of how good something is" },
+      { word: "worth", meaning: "to have value; to be good enough for the price" }
+    ],
+    vocabularyReview: [
+      { q: "1. This watch is too _______ for me.", ans: "expensive" },
+      { q: "2. We should always _______ prices before buying.", ans: "compare" },
+      { q: "3. I have a limited _______ this month.", ans: "budget" },
+      { q: "4. The shirt is on _______. It's 30% off!", ans: "discount" },
+      { q: "5. This restaurant has good food and high _______.", ans: "quality" },
+      { q: "6. This phone is not very expensive. It's quite _______.", ans: "cheap" },
+      { q: "7. Is the bag _______ the money?", ans: "worth" },
+      { q: "8. The _______ of this laptop is excellent.", ans: "quality" }
+    ],
+    blankWords: ["backpack", "1,200 baht", "850 baht", "quality", "1,000 baht", "discount"],
+    conversation: [
+      { speaker: "Alex", gender: "male", text: "Hi, May! What are you looking for?" },
+      { speaker: "May", gender: "female", text: "Hi, Alex! I'm looking for a new backpack.", blanks: ["backpack"] },
+      { speaker: "Alex", gender: "male", text: "How much is this one?" },
+      { speaker: "May", gender: "female", text: "It's 1,200 baht.", blanks: ["1,200 baht"] },
+      { speaker: "Alex", gender: "male", text: "That's a bit expensive. Do you have anything cheaper?" },
+      { speaker: "May", gender: "female", text: "Yes, this one is 850 baht.", blanks: ["850 baht"] },
+      { speaker: "Alex", gender: "male", text: "Let's compare. The first one has more pockets and better quality.", blanks: ["quality"] },
+      { speaker: "May", gender: "female", text: "True, but this one is lighter." },
+      { speaker: "Alex", gender: "male", text: "Do you have a budget?" },
+      { speaker: "May", gender: "female", text: "I want to spend less than 1,000 baht.", blanks: ["1,000 baht"] },
+      { speaker: "Alex", gender: "male", text: "Then the second one is a better choice." },
+      { speaker: "May", gender: "female", text: "I think so too. And it's on discount! I'll take it.", blanks: ["discount"] },
+      { speaker: "Alex", gender: "male", text: "Great choice! Smart shopping!" }
+    ],
+    conversationQuestions: [
+      "1. What is May looking for?",
+      "2. How much is the first backpack?",
+      "3. How much is the second backpack?",
+      "4. Why does Alex think the first backpack is better?",
+      "5. What is May's budget?",
+      "6. Which backpack does May decide to buy? Why?"
+    ],
+    criticalThinking: [
+      "1. Why is it important to compare prices before buying something?",
+      "2. What are some ways you can save money when shopping?",
+      "3. Have you ever bought something that was not worth the price? What happened?"
+    ]
+  },
+
+  8: {
+    unit: 8,
+    title: "Midterm Project",
+    vocabulary: [
+      { word: "assign", meaning: "to give a task or job to someone" },
+      { word: "audience", meaning: "the people who listen to or watch a presentation" },
+      { word: "confident", meaning: "feeling sure of yourself" },
+      { word: "visual aid", meaning: "something shown to help explain information" },
+      { word: "prepare", meaning: "to get ready for something" },
+      { word: "explain", meaning: "to make something clear" },
+      { word: "effective", meaning: "successful in producing a desired result" },
+      { word: "feedback", meaning: "comments or suggestions about what someone does" }
+    ],
+    vocabularyReview: [
+      { q: "1. Our teacher asked us to _______ a topic for the project.", ans: "assign" },
+      { q: "2. The _______ listened carefully to our presentation.", ans: "audience" },
+      { q: "3. Good slides are an important _______ for a presentation.", ans: "visual aid" },
+      { q: "4. You should always _______ your ideas clearly.", ans: "explain" },
+      { q: "5. Practice will make you more _______ when speaking.", ans: "confident" }
+    ],
+    blankWords: ["presentation", "laptop", "introduction", "visuals", "rehearse"],
+    conversation: [
+      { speaker: "Mai", gender: "female", text: "Hi Ken! Are we still meeting today to work on our presentation?", blanks: ["presentation"] },
+      { speaker: "Ken", gender: "male", text: "Yes! I've already gathered some information. I'll bring my laptop so we can put the slides together.", blanks: ["laptop"] },
+      { speaker: "Mai", gender: "female", text: "Great! I'll focus on the introduction and our main points. Can you handle the visuals and graphs?", blanks: ["introduction", "visuals"] },
+      { speaker: "Ken", gender: "male", text: "Sure. I'll also add some examples to explain our ideas more clearly." },
+      { speaker: "Mai", gender: "female", text: "Don't forget, we should practice our presentation. We need to speak clearly and manage our time." },
+      { speaker: "Ken", gender: "male", text: "Good point! Let's rehearse tomorrow after school.", blanks: ["rehearse"] }
+    ],
+    conversationQuestions: [
+      "1. What are Mai and Ken doing?",
+      "2. What will Ken bring to their meeting?",
+      "3. What will Mai work on?",
+      "4. Who will prepare the visuals and graphs?",
+      "5. What do they plan to do tomorrow?"
+    ],
+    criticalThinking: [
+      "1. In your opinion, what makes a presentation effective?",
+      "2. If you were the teacher, what advice would you give Mai and Ken to improve their presentation?"
+    ]
+  },
+
+  9: {
+    unit: 9,
+    title: "Travel and Transportation",
+    vocabulary: [
+      { word: "intersection", meaning: "a point where two or more roads meet" },
+      { word: "turn left / right", meaning: "to change direction to the left or right" },
+      { word: "go straight", meaning: "to continue in the same direction" },
+      { word: "next to", meaning: "beside or very near something" },
+      { word: "across from", meaning: "on the opposite side of something" },
+      { word: "take", meaning: "to follow a road or path" },
+      { word: "landmark", meaning: "a building or place that is easy to recognize" },
+      { word: "route", meaning: "a way or path to get from one place to another" },
+      { word: "traffic", meaning: "the movement of vehicles on the road" },
+      { word: "convenient", meaning: "easy and suitable" }
+    ],
+    vocabularyReview: [
+      { q: "1. Turn _______ at the next intersection.", ans: "turn left / right" },
+      { q: "2. The bank is _______ the post office.", ans: "across from" },
+      { q: "3. You should _______ this road and then take the first left.", ans: "go straight" },
+      { q: "4. This is a very _______ route to the airport.", ans: "convenient" },
+      { q: "5. There's a big tree that is a helpful _______.", ans: "landmark" }
+    ],
+    blankWords: ["Grand Museum", "Central Park", "two blocks", "traffic light", "library", "10-minute walk"],
+    conversation: [
+      { speaker: "Tourist", gender: "male", text: "Excuse me, can you help me? I'm looking for the Grand Museum.", blanks: ["Grand Museum"] },
+      { speaker: "Aya", gender: "female", text: "Sure! Where are you going from?" },
+      { speaker: "Tourist", gender: "male", text: "I'm near the Central Park.", blanks: ["Central Park"] },
+      { speaker: "Aya", gender: "female", text: "Okay. Go straight down this road for two blocks.", blanks: ["two blocks"] },
+      { speaker: "Tourist", gender: "male", text: "Then what should I do?" },
+      { speaker: "Aya", gender: "female", text: "Turn right at the traffic light and go straight. The museum will be on your left, next to the library.", blanks: ["traffic light", "library"] },
+      { speaker: "Tourist", gender: "male", text: "Great! Is it far from here?" },
+      { speaker: "Aya", gender: "female", text: "No, it's only about a 10-minute walk.", blanks: ["10-minute walk"] },
+      { speaker: "Tourist", gender: "male", text: "Thank you so much!" },
+      { speaker: "Aya", gender: "female", text: "You're welcome. Enjoy your visit!" }
+    ],
+    conversationQuestions: [
+      "1. Where is the tourist now?",
+      "2. Where does the tourist want to go?",
+      "3. What does Aya say to do first?",
+      "4. Where should the tourist turn?",
+      "5. How far is the museum from here?"
+    ],
+    criticalThinking: [
+      "1. Why is it important to know how to ask for and give directions?",
+      "2. Have you ever given directions to someone? How did it go?"
+    ]
+  },
+
+  10: {
+    unit: 10,
+    title: "Technology and Social Media",
+    vocabulary: [
+      { word: "instant", meaning: "happening immediately" },
+      { word: "connect", meaning: "to link or bring people together online" },
+      { word: "platform", meaning: "a website or app used for communication" },
+      { word: "privacy", meaning: "the state of being free from public attention" },
+      { word: "digital", meaning: "related to technology or computers" },
+      { word: "comment", meaning: "to write your opinion about something online" },
+      { word: "share", meaning: "to give or send something to others online" },
+      { word: "addictive", meaning: "difficult to stop using" },
+      { word: "notification", meaning: "an alert or message from an app or website" },
+      { word: "cyberbullying", meaning: "being unkind to someone online" }
+    ],
+    vocabularyReview: [
+      { q: "1. I got a new _______ on my phone from a messaging app.", ans: "notification" },
+      { q: "2. We use social media to _______ photos with our friends.", ans: "share" },
+      { q: "3. It's important to keep your personal information _______.", ans: "privacy" },
+      { q: "4. Spending too much time online can be _______.", ans: "addictive" },
+      { q: "5. He left a kind _______ under my post.", ans: "comment" }
+    ],
+    blankWords: ["social media", "connected", "distracting", "privacy", "cyberbullying", "time limits"],
+    conversation: [
+      { speaker: "Nicha", gender: "female", text: "Do you spend a lot of time on social media?", blanks: ["social media"] },
+      { speaker: "Bank", gender: "male", text: "Yes, I do. I use it every day to chat with friends and see what's new." },
+      { speaker: "Nicha", gender: "female", text: "Do you think social media is more helpful or harmful?" },
+      { speaker: "Bank", gender: "male", text: "I think it depends. It helps me stay connected, but sometimes it's distracting and can be stressful.", blanks: ["connected", "distracting"] },
+      { speaker: "Nicha", gender: "female", text: "I agree. I like how easy it is to share photos and ideas, but I worry about privacy and cyberbullying.", blanks: ["privacy", "cyberbullying"] },
+      { speaker: "Bank", gender: "male", text: "That's true. We should be careful about what we post and how we treat others online." },
+      { speaker: "Nicha", gender: "female", text: "So, how can we use technology in a positive way?" },
+      { speaker: "Bank", gender: "male", text: "We can set time limits, follow good content, and use it to learn new things too.", blanks: ["time limits"] }
+    ],
+    conversationQuestions: [
+      "1. How often does Bank use social media?",
+      "2. What does Bank think social media helps him do?",
+      "3. What is one problem Nicha worries about?",
+      "4. What advice does Bank give about using technology?",
+      "5. What is one way to use technology in a positive way?"
+    ],
+    criticalThinking: [
+      "1. What are the advantages and disadvantages of using social media?",
+      "2. How can we protect ourselves and others when we communicate online?"
+    ]
+  },
+
+  11: {
+    unit: 11,
+    title: "Culture Around the World",
+    vocabulary: [
+      { word: "festival", meaning: "a special event or celebration" },
+      { word: "tradition", meaning: "a custom or belief passed down through generations" },
+      { word: "custom", meaning: "a usual way of doing something" },
+      { word: "celebrate", meaning: "to do something enjoyable for a special occasion" },
+      { word: "symbol", meaning: "something that represents an idea or belief" },
+      { word: "unique", meaning: "being the only one of its kind" },
+      { word: "common", meaning: "seen or done often" },
+      { word: "heritage", meaning: "the traditions and culture that belong to a group of people" },
+      { word: "generation", meaning: "a group of people born and living around the same time" },
+      { word: "significance", meaning: "the importance of something" }
+    ],
+    vocabularyReview: [
+      { q: "1. Diwali is one of the biggest _______ in India.", ans: "festival" },
+      { q: "2. It is a _______ in Japan to take off your shoes before entering a house.", ans: "custom" },
+      { q: "3. The dragon is a powerful _______ in Chinese culture.", ans: "symbol" },
+      { q: "4. Many families gather to _______ Christmas together.", ans: "celebrate" },
+      { q: "5. Preserving our cultural _______ is important for future generations.", ans: "heritage" }
+    ],
+    blankWords: ["Songkran", "April", "Thanksgiving", "November", "khao chae", "happiness"],
+    conversation: [
+      { speaker: "Maya", gender: "female", text: "In Thailand, we have Songkran in April. It's the Thai New Year, and people splash water on each other!", blanks: ["Songkran", "April"] },
+      { speaker: "Tom", gender: "male", text: "That sounds fun! In the U.S., we have Thanksgiving in November. Families get together and eat a big meal.", blanks: ["Thanksgiving", "November"] },
+      { speaker: "Maya", gender: "female", text: "Do you have any traditional food during Thanksgiving?" },
+      { speaker: "Tom", gender: "male", text: "Yes, we usually eat turkey, mashed potatoes, and pumpkin pie. What about Songkran? Is there any special food?" },
+      { speaker: "Maya", gender: "female", text: "Yes! We eat khao chae, a cold rice dish. It helps cool down the body in the hot weather.", blanks: ["khao chae"] },
+      { speaker: "Tom", gender: "male", text: "That's interesting! Our festivals are different, but they both bring families and friends together." },
+      { speaker: "Maya", gender: "female", text: "Exactly! Festivals help us celebrate our culture and share happiness.", blanks: ["happiness"] }
+    ],
+    conversationQuestions: [
+      "1. What festival does Maya talk about?",
+      "2. When is Songkran celebrated?",
+      "3. What festival does Tom celebrate in the U.S.?",
+      "4. What food do people eat during Thanksgiving?",
+      "5. What special food does Maya eat during Songkran?",
+      "6. What do Maya and Tom say festivals help them do?"
+    ],
+    criticalThinking: [
+      "1. Why are festivals and traditions important in a culture?",
+      "2. How can learning about other cultures help people understand each other better?"
+    ]
+  },
+
+  12: {
+    unit: 12,
+    title: "Entertainment and Media",
+    vocabulary: [
+      { word: "entertaining", meaning: "very enjoyable or fun" },
+      { word: "plot", meaning: "the story in a movie or book" },
+      { word: "character", meaning: "a person in a movie, show, or story" },
+      { word: "soundtrack", meaning: "the music in a movie, show, or game" },
+      { word: "influencer", meaning: "a person who has a large online following and influences others" },
+      { word: "review", meaning: "an opinion or report about something" },
+      { word: "engaging", meaning: "interesting and holding your attention" },
+      { word: "recommend", meaning: "to suggest something as worthwhile" },
+      { word: "fan", meaning: "someone who admires and supports a person or group" },
+      { word: "trending", meaning: "very popular at the moment" }
+    ],
+    vocabularyReview: [
+      { q: "1. The movie had an exciting _______ that kept us guessing.", ans: "plot" },
+      { q: "2. I always read a _______ before watching a new movie.", ans: "review" },
+      { q: "3. This song has a great _______. I listen to it every day.", ans: "soundtrack" },
+      { q: "4. She is a popular _______ on Instagram with millions of followers.", ans: "influencer" },
+      { q: "5. This video is _______ right now. Everyone is talking about it.", ans: "trending" }
+    ],
+    blankWords: ["action and sci-fi", "Interstellar", "BTS", "BLACKPINK", "travel vlogger", "tech reviewer"],
+    conversation: [
+      { speaker: "Mint", gender: "female", text: "Hi Beam! What kind of movies do you like watching?" },
+      { speaker: "Beam", gender: "male", text: "I love action and sci-fi movies. The stories are exciting, and the special effects are amazing!", blanks: ["action and sci-fi"] },
+      { speaker: "Mint", gender: "female", text: "Nice! My favorite movie is Interstellar. The story and the music are so powerful.", blanks: ["Interstellar"] },
+      { speaker: "Beam", gender: "male", text: "That's a great movie! I also enjoy K-pop music. BTS is my favorite group.", blanks: ["BTS"] },
+      { speaker: "Mint", gender: "female", text: "I like BLACKPINK! Their songs are catchy, and their performances are fantastic.", blanks: ["BLACKPINK"] },
+      { speaker: "Beam", gender: "male", text: "Who's your favorite influencer on YouTube or TikTok?" },
+      { speaker: "Mint", gender: "female", text: "I follow a travel vlogger. She shares useful tips and shows beautiful places.", blanks: ["travel vlogger"] },
+      { speaker: "Beam", gender: "male", text: "I follow a tech reviewer. He gives honest reviews and helps me choose gadgets.", blanks: ["tech reviewer"] }
+    ],
+    conversationQuestions: [
+      "1. What kind of movies does Beam like?",
+      "2. What is Mint's favorite movie?",
+      "3. Who is Beam's favorite K-pop group?",
+      "4. Who is Mint's favorite K-pop group?",
+      "5. Who is Mint's favorite influencer?",
+      "6. Who is Beam's favorite influencer?"
+    ],
+    criticalThinking: [
+      "1. Why do you think movies and music are important in people's lives?",
+      "2. Do influencers have a positive or negative impact on teenagers? Why?"
+    ]
+  },
+  13: {
+    unit: 13,
+    title: "Future Careers",
+    vocabulary: [
+      { word: "career", meaning: "a person's job or profession" },
+      { word: "passionate", meaning: "having a strong interest or enthusiasm" },
+      { word: "goal", meaning: "something you want to achieve" },
+      { word: "qualification", meaning: "education, training, or skills needed for a job" },
+      { word: "internship", meaning: "work experience for students or beginners" },
+      { word: "salary", meaning: "the money you earn from a job" },
+      { word: "opportunity", meaning: "a chance to do something" },
+      { word: "challenge", meaning: "a difficult task or situation" },
+      { word: "work-life balance", meaning: "having enough time for work and personal life" },
+      { word: "achieve", meaning: "to succeed in reaching a goal" }
+    ],
+    vocabularyReview: [
+      { q: "1. She has a strong interest in art and wants to make it her _______.", ans: "career" },
+      { q: "2. To get the job, you need the right _______.", ans: "qualification" },
+      { q: "3. Many companies offer _______ programs for students.", ans: "internship" },
+      { q: "4. He works hard to _______ his dream of becoming a doctor.", ans: "achieve" },
+      { q: "5. Good companies support their employees' _______.", ans: "work-life balance" }
+    ],
+    blankWords: ["software developer", "computer science", "internship", "challenging", "journalist", "make a difference"],
+    conversation: [
+      { speaker: "Jane", gender: "female", text: "What do you want to be in the future, Mark?" },
+      { speaker: "Mark", gender: "male", text: "I want to be a software developer. I love technology and solving problems.", blanks: ["software developer"] },
+      { speaker: "Jane", gender: "female", text: "That's great! How do you plan to achieve your goal?" },
+      { speaker: "Mark", gender: "male", text: "I'm studying computer science and improving my coding skills. I also want to do an internship next year.", blanks: ["computer science", "internship"] },
+      { speaker: "Jane", gender: "female", text: "Do you think the job is challenging?", blanks: ["challenging"] },
+      { speaker: "Mark", gender: "male", text: "Yes, it can be. Technology changes fast, so I need to keep learning. But I'm excited about the opportunities." },
+      { speaker: "Jane", gender: "female", text: "What about you? What's your dream job?" },
+      { speaker: "Mark", gender: "male", text: "I think you would be a great journalist! You enjoy writing and talking to people.", blanks: ["journalist"] },
+      { speaker: "Jane", gender: "female", text: "Thanks! I want to be a journalist because I want to share stories that make a difference.", blanks: ["make a difference"] }
+    ],
+    conversationQuestions: [
+      "1. What does Mark want to be in the future?",
+      "2. What is Mark doing to achieve his goal?",
+      "3. What challenge does Mark mention?",
+      "4. What does Jane think she would be good at?",
+      "5. Why does Jane want to be a journalist?",
+      "6. What do Mark and Jane both think is important?"
+    ],
+    criticalThinking: [
+      "1. What steps can you take now to prepare for your future career?",
+      "2. How do your hobbies and interests help you choose a career?"
+    ]
+  },
+
+  14: {
+    unit: 14,
+    title: "Problem Solving",
+    vocabulary: [
+      { word: "problem", meaning: "a difficult situation that needs a solution" },
+      { word: "solve", meaning: "to find an answer to a problem" },
+      { word: "suggest", meaning: "to propose an idea or plan" },
+      { word: "discuss", meaning: "to talk about a problem with others" },
+      { word: "cooperate", meaning: "to work together to achieve something" },
+      { word: "responsibility", meaning: "a duty or something you should do" },
+      { word: "solution", meaning: "the way to solve a problem" },
+      { word: "plan", meaning: "a detailed idea of what to do and how" },
+      { word: "overcome", meaning: "to successfully deal with a problem" },
+      { word: "effective", meaning: "working well and successful" }
+    ],
+    vocabularyReview: [
+      { q: "1. We need to find a good _______ to this problem.", ans: "solution" },
+      { q: "2. Let's _______ our ideas before we make a decision.", ans: "discuss" },
+      { q: "3. Everyone has a _______ in keeping the classroom clean.", ans: "responsibility" },
+      { q: "4. Working together helps us _______ any difficulty.", ans: "overcome" },
+      { q: "5. Her idea was very _______ and helped the team.", ans: "effective" }
+    ],
+    blankWords: ["science project", "discuss", "divide the work", "research", "presentation", "cooperate"],
+    conversation: [
+      { speaker: "Faye", gender: "female", text: "We have a problem with our science project. We don't have enough ideas.", blanks: ["science project"] },
+      { speaker: "Nick", gender: "male", text: "Let's sit down and discuss what we already know about the topic.", blanks: ["discuss"] },
+      { speaker: "Faye", gender: "female", text: "Good idea. We can write down all our ideas and choose the best ones." },
+      { speaker: "Nick", gender: "male", text: "Also, let's divide the work. That way, we can finish it on time.", blanks: ["divide the work"] },
+      { speaker: "Faye", gender: "female", text: "I can do the research. What about you?", blanks: ["research"] },
+      { speaker: "Nick", gender: "male", text: "I can create the presentation. We'll work together and check each other's work.", blanks: ["presentation"] },
+      { speaker: "Faye", gender: "female", text: "Thanks! Working as a team always helps us find better solutions." },
+      { speaker: "Nick", gender: "male", text: "Exactly! If we cooperate, we can overcome any problem.", blanks: ["cooperate"] }
+    ],
+    conversationQuestions: [
+      "1. What is the problem Faye and Nick have?",
+      "2. What does Nick suggest they do first?",
+      "3. What do Faye and Nick decide to do with their ideas?",
+      "4. What task does Faye choose?",
+      "5. What task does Nick choose?",
+      "6. What do they believe helps them solve problems?"
+    ],
+    criticalThinking: [
+      "1. What are some ways you can solve a problem on your own?",
+      "2. Why is it important to listen to other people's ideas when solving a problem?"
+    ]
+  },
+
+  15: {
+    unit: 15,
+    title: "Public Speaking",
+    vocabulary: [
+      { word: "audience", meaning: "the group of people who listen to a speaker" },
+      { word: "confident", meaning: "feeling sure of yourself" },
+      { word: "nervous", meaning: "feeling worried or anxious" },
+      { word: "prepare", meaning: "to get ready for something" },
+      { word: "present", meaning: "to show or give information to people" },
+      { word: "body language", meaning: "the way you use your body to express ideas" },
+      { word: "eye contact", meaning: "looking at people while you speak" },
+      { word: "pause", meaning: "a short stop in speaking" },
+      { word: "emphasize", meaning: "to stress an important point" },
+      { word: "clear", meaning: "easy to understand" },
+      { word: "engage", meaning: "to interest and involve the audience" }
+    ],
+    vocabularyReview: [
+      { q: "1. She felt more _______ after practicing her speech.", ans: "confident" },
+      { q: "2. It's important to make _______ with your audience.", ans: "eye contact" },
+      { q: "3. He will _______ his project to the class tomorrow.", ans: "present" },
+      { q: "4. Use your _______ to help explain your ideas.", ans: "body language" },
+      { q: "5. A short _______ can help you think of your next words.", ans: "pause" }
+    ],
+    blankWords: ["nervous", "prepare well", "Practice", "eye contact", "Pausing", "deep breath"],
+    conversation: [
+      { speaker: "May", gender: "female", text: "I have a presentation next week, and I'm so nervous!", blanks: ["nervous"] },
+      { speaker: "Leo", gender: "male", text: "It's normal to feel nervous. The important thing is to prepare well.", blanks: ["prepare well"] },
+      { speaker: "May", gender: "female", text: "What can I do to feel more confident?" },
+      { speaker: "Leo", gender: "male", text: "Practice your speech several times. It helps you know your topic better and feel more confident.", blanks: ["Practice"] },
+      { speaker: "May", gender: "female", text: "Any tips for speaking in front of the class?" },
+      { speaker: "Leo", gender: "male", text: "Make eye contact, speak clearly, and don't forget to use gestures. Pausing is okay too!", blanks: ["eye contact", "Pausing"] },
+      { speaker: "May", gender: "female", text: "What if I forget what to say?" },
+      { speaker: "Leo", gender: "male", text: "Take a deep breath and look at your notes. The audience will understand.", blanks: ["deep breath"] },
+      { speaker: "May", gender: "female", text: "Thanks, Leo! I feel better now. I'll practice tonight." }
+    ],
+    conversationQuestions: [
+      "1. Why is May nervous?",
+      "2. What does Leo suggest May do first?",
+      "3. How can practicing help May?",
+      "4. What are some tips Leo gives for speaking in front of the class?",
+      "5. What should May do if she forgets what to say?",
+      "6. How does May feel at the end of the conversation?"
+    ],
+    criticalThinking: [
+      "1. What are the benefits of being a good public speaker?",
+      "2. What can you do to overcome your fear of speaking in front of others?"
+    ]
+  },
+
+  16: {
+    unit: 16,
+    title: "Final Communication Project",
+    vocabulary: [
+      { word: "project", meaning: "a planned task or activity with a specific goal" },
+      { word: "collaborate", meaning: "to work together" },
+      { word: "assign", meaning: "to give a task to someone" },
+      { word: "deadline", meaning: "the time by which something must be finished" },
+      { word: "research", meaning: "to look for information; the act of finding information" },
+      { word: "organize", meaning: "to plan and arrange things" },
+      { word: "present", meaning: "to show or explain information to an audience" },
+      { word: "feedback", meaning: "opinions or suggestions about something" },
+      { word: "improve", meaning: "to make something better" },
+      { word: "confident", meaning: "feeling sure of yourself" },
+      { word: "effective", meaning: "successful in achieving the desired result" }
+    ],
+    vocabularyReview: [
+      { q: "1. We must finish our project before the _______.", ans: "deadline" },
+      { q: "2. It's important to _______ with your teammates.", ans: "collaborate" },
+      { q: "3. The teacher gave us helpful _______ on our presentation.", ans: "feedback" },
+      { q: "4. We need to _______ our ideas well before we present.", ans: "organize" },
+      { q: "5. Speaking in front of people can be difficult, but practice helps you feel more _______.", ans: "confident" }
+    ],
+    blankWords: ["Social Media on Teenagers", "research", "design the slides", "write the script", "manage our time", "questions"],
+    conversation: [
+      { speaker: "Leo", gender: "male", text: "Our final communication project is coming soon. We need to plan carefully." },
+      { speaker: "May", gender: "female", text: "Yes! First, let's choose an interesting topic that our audience will enjoy." },
+      { speaker: "Nick", gender: "male", text: "How about The Impact of Social Media on Teenagers? We can research both the good and the bad sides.", blanks: ["Social Media on Teenagers"] },
+      { speaker: "Faye", gender: "female", text: "Great idea! I can do the research and collect data. Leo, can you organize the slides?", blanks: ["research"] },
+      { speaker: "Leo", gender: "male", text: "Sure! I'll design the slides and make sure they look clear and engaging.", blanks: ["design the slides"] },
+      { speaker: "May", gender: "female", text: "I'll write the script, so our presentation will flow smoothly.", blanks: ["write the script"] },
+      { speaker: "Nick", gender: "male", text: "Don't forget to practice together. We need to manage our time and speak confidently.", blanks: ["manage our time"] },
+      { speaker: "Faye", gender: "female", text: "Let's also prepare for questions from the audience. That will help us feel more confident.", blanks: ["questions"] },
+      { speaker: "Leo", gender: "male", text: "Teamwork makes the dream work! If we cooperate and support each other, we'll do great!" },
+      { speaker: "May", gender: "female", text: "Let's give our best and make this our most impressive project!" }
+    ],
+    conversationQuestions: [
+      "1. What is the group's final project about?",
+      "2. Who is going to do the research?",
+      "3. What will Leo do for the project?",
+      "4. Who will write the script?",
+      "5. What advice does Nick give to the group?",
+      "6. Why does Faye say preparing for questions is important?",
+      "7. What does Leo mean by 'Teamwork makes the dream work'?"
+    ],
+    criticalThinking: [
+      "1. What are the most important qualities for a successful group presentation? Why?",
+      "2. How can you handle problems or disagreements when working on a group project?"
     ]
   }
 };
