@@ -413,6 +413,38 @@
   @media(max-width:480px) { .collection-grid { grid-template-columns: 1fr; } .collection-hero { padding: 18px; } }
 </style>
 
+<style id="commu-v28-role-login">
+  #viewLogin .login-card { min-width: 0; padding: 28px 32px; }
+  #viewLogin .login-role-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    padding: 5px; border: 1px solid #ded6e8; border-radius: 14px;
+    background: #f0ebf6; margin: 0 0 18px;
+  }
+  #viewLogin .login-role-switch button {
+    border: 1px solid transparent; background: transparent; color: #62577f;
+    border-radius: 10px; padding: 10px 5px; font-size: 14px;
+    font-weight: 800; cursor: pointer; line-height: 1.35;
+  }
+  #viewLogin .login-role-switch button[aria-pressed="true"] {
+    background: white; color: #173e51; border-color: #dfd8e7;
+    box-shadow: 0 2px 7px #47376812;
+  }
+  #viewLogin .login-role-switch button:disabled { opacity: .65; cursor: wait; }
+  #viewLogin .login-role-panel[hidden] { display: none !important; }
+  #viewLogin .login-icon-box { margin-bottom: 12px; }
+  #viewLogin .login-subtitle { margin-bottom: 18px; }
+  #viewLogin #captainAuthForm { margin: 0; }
+  #viewLogin .captain-login-submit { margin-top: 14px; width: 100%; }
+  #viewLogin .login-feedback { min-height: 0; margin: 10px 0 0; font-size: .85rem; overflow-wrap: anywhere; }
+  #viewLogin .login-feedback:empty { display: none; }
+  #viewLogin #captainLoginStatus[data-error="true"] { color: var(--danger); }
+  #viewLogin .captain-login-note { font-size: .78rem; color: var(--muted); margin: 12px 0 0; }
+  @media(max-width:720px) {
+    #viewLogin .login-card { padding: 20px 18px 24px; }
+    #viewLogin .login-role-switch { margin-bottom: 14px; }
+    #viewLogin .login-icon-box { width: 52px; height: 52px; font-size: 27px; }
+  }
+</style>
 </head>
 <body>
 
@@ -425,22 +457,41 @@
   <button type="button" class="nav-item" data-nav="record" onclick="commuNavigate('record')"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M8 12h8m-8 4h5"/></svg></span><span class="nav-long">My Flight Record</span><span class="nav-short">Record</span></button>
   <div class="nav-group">CAPTAIN SERVICE</div>
   <button type="button" class="nav-item" data-nav="captain" onclick="commuNavigate('captain')"><span class="nav-icon" aria-hidden="true">✈</span><span class="nav-long">Captain’s Desk</span><span class="nav-short">Captain</span></button>
-  <div class="nav-progress"><div class="progress-meta"><strong>Journey progress</strong><span id="navProgressText">0 / 16</span></div><div class="progress-track"><div class="progress-fill" id="navProgressFill"></div></div><small>V.2.7 · Online · Gate 06</small></div>
+  <div class="nav-progress"><div class="progress-meta"><strong>Journey progress</strong><span id="navProgressText">0 / 16</span></div><div class="progress-track"><div class="progress-fill" id="navProgressFill"></div></div><small>V.2.8 · Online · Gate 06</small></div>
 </nav>
 
 
   <!-- VIEW 1: LOGIN -->
   <section id="viewLogin" class="view active">
     <div class="passport-layout"><div class="passport-hero"><div class="eyebrow">PLAB-PORT · BOARDING GATE 06</div><h1>Every conversation<br>is a new journey.</h1><p>เปิดโลกการสื่อสารภาษาอังกฤษไปด้วยกัน</p><svg viewBox="0 0 600 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="600" height="310" fill="#d9d3e6"/><circle cx="460" cy="64" r="36" fill="#f1d7a4"/><path d="M0 164 90 112 190 167 290 104 400 162 510 108 600 157V236H0Z" fill="#b1a9c8"/><rect y="185" width="600" height="50" fill="#a39db5"/><path d="M0 207H600" stroke="#f9f4e7" stroke-width="3" stroke-dasharray="25 18"/><g fill="#fff8e8" stroke="#456173" stroke-width="3" stroke-linejoin="round"><path d="M210 174q14-19 59-19h126l38-35h22l-13 35 40 12q17 8-8 13H265q-41 0-55-6Z"/><path d="m335 179 49 40h22l-25-40" fill="#81799f"/><path d="m433 120 22 0-13 35h-20" fill="#81799f"/></g><path d="M250 165h175" stroke="#456173" stroke-width="6" stroke-dasharray="7 12"/><path d="M0 0H600V235H0ZM0 90H600M150 0V235M300 0V235M450 0V235" fill="none" stroke="#746b91" stroke-width="5"/><rect y="237" width="600" height="73" fill="#c5bfd3"/><g stroke="#456173" stroke-width="3" stroke-linejoin="round"><rect x="348" y="22" width="225" height="46" rx="7" fill="#173e51"/><text x="365" y="50" fill="#f1d7a4" stroke="none" font-size="13" font-family="sans-serif" font-weight="700">GATE 06 · COMMUNICATION</text><rect x="62" y="193" width="108" height="92" rx="9" fill="#746b91" transform="rotate(-12 116 239)"/><circle cx="116" cy="229" r="24" fill="none" stroke="#f1d7a4"/><path d="M92 229h48m-24-24v48" stroke="#f1d7a4"/><rect x="124" y="232" width="135" height="48" rx="5" fill="#fff8e8" transform="rotate(10 191 256)"/><path d="M147 246h60m-60 10h44m35-12v23"/><rect x="469" y="227" width="67" height="70" rx="10" fill="#e6cda1"/><path d="M485 227v-20h35v20m-35 13v40m35-40v40" fill="none"/></g></svg></div><div class="login-card">
+      <div class="login-role-switch" role="group" aria-label="เลือกประเภทผู้เข้าสู่ระบบ">
+        <button id="studentRoleButton" type="button" aria-pressed="true" onclick="selectCommuLoginRole('student')">นักเรียน · Student</button>
+        <button id="captainRoleButton" type="button" aria-pressed="false" onclick="selectCommuLoginRole('captain')">ครู · Captain</button>
+      </div>
+      <div id="studentLoginPanel" class="login-role-panel">
       <div class="login-icon-box">✈</div><div class="eyebrow">PASSPORT CONTROL · อ33202</div>
       <div class="terminal-label">PLAB-PORT INTERNATIONAL TERMINAL</div>
       <h1 class="login-title">ภาษาอังกฤษเพื่อการสื่อสาร<br><span style="font-size:1.1rem; font-weight:500; color:#475569;">(English for Communication)</span></h1>
       <p class="login-subtitle">กรุณากรอกรหัสนักเรียนเพื่อเข้าสู่ระบบ</p>
       <label class="login-input-label" for="loginStudentId">รหัสประจำตัวนักเรียน</label>
-      <input type="text" id="loginStudentId" class="login-input" placeholder="กรอกรหัสนักเรียน" onkeydown="if(event.key==='Enter') login()" />
+      <input type="text" id="loginStudentId" class="login-input" placeholder="กรอกรหัสนักเรียน" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter') login()" />
       <button class="login-btn" onclick="login()">🛂 สแกน Passport &amp; เข้าสู่ระบบ</button>
       <div id="loginStatus" role="status" style="font-size:0.85rem; color:var(--muted); margin-top:12px;"></div>
-      <button type="button" class="btn captain-entry" onclick="openCaptainDesk()">✈ Captain’s Desk · สำหรับครู</button>
+      </div>
+      <div id="captainAuth" class="login-role-panel" hidden>
+        <div class="login-icon-box" aria-hidden="true">✈</div>
+        <div class="eyebrow">CAPTAIN ACCESS · GATE 06</div>
+        <div class="terminal-label">PLAB-PORT INTERNATIONAL TERMINAL</div>
+        <h1 class="login-title">Welcome, Captain Chewy!</h1>
+        <p class="login-subtitle">Captain’s Assessment Desk<br>ห้องตรวจประเมินผลการเรียน</p>
+        <form id="captainAuthForm">
+          <label class="login-input-label" for="captainCode">รหัสกัปตัน</label>
+          <input id="captainCode" class="login-input" type="password" autocomplete="current-password" placeholder="กรอกรหัสกัปตัน" required>
+          <button class="btn flight-action captain-login-submit" type="submit">เข้าสู่ระบบตรวจประเมิน →</button>
+        </form>
+        <p id="captainLoginStatus" class="login-feedback subtle" role="status" aria-live="polite"></p>
+        <p class="captain-login-note">สำหรับครูผู้สอนเท่านั้น</p>
+      </div>
       <a class="terminal-link" href="https://iamchewie.github.io/Plab-port.int/">← Back to Main Terminal</a>
     </div></div><footer class="site-credit"><span>cr: Miss Chawanrat Suriya (Kru. Plab) | นางสาวชวัลรัตน์ สุริยะ (ครูพลับ)</span><span>Learn · Explore · Grow</span></footer>
   </section>
@@ -1951,7 +2002,16 @@ function applyRecord(){const rec=currentRecord(),stamp=document.getElementById('
 openUnit=function(n){if(savingFinal||!UNITS_DATA[n])return;stopSpeech();stopRecording();priorVocab=null;priorBlank=null;document.querySelectorAll('[onclick="checkVocabReview()"],[onclick="checkBlanks()"],[onclick="submitAll()"] ').forEach(x=>x.disabled=false);originalOpenUnit(n);document.getElementById('unitBannerImg').hidden=false;document.getElementById('bannerTitle').textContent='Unit '+n+' · '+currentUnitData.title;const saved=allSubProgress[n],rec=currentRecord();if(saved?.answers&&!isPassed()){for(const [id,value] of Object.entries(saved.answers)){const el=document.getElementById(id);if(el)el.value=value;}if(saved.vocabScore)document.getElementById('vocabScore').textContent=saved.vocabScore;if(saved.blankScore)document.getElementById('blankScore').textContent=saved.blankScore;}else if(rec){priorVocab=rec.vocabScore??null;priorBlank=rec.blankScore??null;}document.querySelectorAll('#vocabReview select,#dialogueBox select,#convQuestions input,#criticalList textarea').forEach(el=>el.addEventListener('input',()=>{if(el.id.startsWith('vr_')){priorVocab=null;vocabChecked=false;document.getElementById('vocabScore').textContent='';}if(el.id.startsWith('blk_')){priorBlank=null;blankChecked=false;document.getElementById('blankScore').textContent='';}updateUnitProgressUI();scheduleSaveSubProgress();}));applyRecord();updateUnitProgressUI();window.scrollTo(0,0);};
 updateUnitProgressUI=function(){originalUpdateUnit();if(isPassed()){document.getElementById('unitStepText').textContent='Unit '+currentUnitData.unit+' · บันทึกผลและผ่านแล้ว';document.getElementById('unitProgressFill').style.width='100%';}};
 showHub=function(){if(savingFinal)return;stopRecording();originalShowHub();window.scrollTo(0,0);};logout=function(){if(savingFinal)return;stopSpeech();stopRecording();originalLogout();};openTab=function(id,btn){stopSpeech();stopRecording();originalOpenTab(id,btn);};
-const oldLogin=login;login=async function(){if(loginBusy)return;loginBusy=true;const b=document.querySelector('.login-btn');b.disabled=true;try{await oldLogin();}finally{b.disabled=false;loginBusy=false;}};
+const oldLogin = login;
+login = async function() {
+  if (loginBusy || document.getElementById('studentLoginPanel').hidden) return;
+  loginBusy = true;
+  const b = document.querySelector('.login-btn');
+  b.disabled = true;
+  setCommuRoleBusy(true);
+  try { await oldLogin(); }
+  finally { b.disabled = false; loginBusy = false; setCommuRoleBusy(false); }
+};
 // Artwork per unit is generated locally as simple editorial vector motifs; existing lesson banners are retained.
 const motifs=['chat','clock','people','book','music','food','bag','screen','map','phone','globe','film','case','bulb','mic','star'];
 function unitArt(n){const m=motifs[n-1],icons={chat:'<rect x="32" y="14" width="58" height="36" rx="10"/><path d="M44 49l-8 12 20-11M43 27h35m-35 10h25"/>',clock:'<circle cx="60" cy="36" r="25"/><path d="M60 18v19l14 8"/>',people:'<circle cx="43" cy="25" r="13"/><circle cx="77" cy="25" r="13"/><path d="M24 60V51q19-26 38 0v9Zm38 0V51q19-26 38 0v9Z"/>',book:'<path d="M24 18q20-5 36 4 16-9 36-4v39q-20-5-36 4-16-9-36-4Zm36 4v39M33 29h18m18 0h18"/>',music:'<path d="M45 51V18l41-8v32M45 24l41-8"/><ellipse cx="35" cy="52" rx="10" ry="7"/><ellipse cx="76" cy="44" rx="10" ry="7"/>',food:'<circle cx="60" cy="35" r="25"/><circle cx="60" cy="35" r="15"/><path d="M24 10v50m-6-50v19h12V10m72 0v50m0-50q-12 10-8 25h8"/>',bag:'<rect x="30" y="23" width="60" height="40" rx="5"/><path d="M46 23v-9q14-9 28 0v9"/>',screen:'<rect x="25" y="10" width="70" height="45" rx="4"/><path d="M60 55v12M44 67h32M39 43l12-13 12 7 17-16"/>',map:'<path d="M23 20l25-8 24 8 25-8v45l-25 8-24-8-25 8Zm25-8v45m24-37v45"/><path d="M30 43q20-17 56 1" stroke-dasharray="4 4"/>',phone:'<rect x="43" y="5" width="34" height="64" rx="8"/><path d="M49 16h22M55 60h10"/>',globe:'<circle cx="60" cy="35" r="27"/><ellipse cx="60" cy="35" rx="12" ry="27"/><path d="M33 35h54M38 22h44m-44 26h44"/>',film:'<rect x="28" y="19" width="64" height="45" rx="5"/><path d="M28 19l56-12 4 14-60 12M39 17l10 11m13-16 10 11m-17 17 17 10-17 10Z"/>',case:'<rect x="26" y="23" width="68" height="39" rx="5"/><path d="M48 23V13h24v10M26 38h68M55 36h10v7H55Z"/>',bulb:'<path d="M45 53v-8q-21-20-7-34 22-18 44 0 14 14-7 34v8ZM48 61h24m-19 7h14"/>',mic:'<rect x="48" y="7" width="24" height="39" rx="12"/><path d="M39 32v7q0 21 21 21t21-21v-7M60 60v10m-15 0h30"/>',star:'<path d="m60 6 10 20 23 4-17 16 4 23-20-11-20 11 4-23-17-16 23-4Z"/>'};return `<svg viewBox="0 0 120 74" aria-hidden="true"><circle cx="60" cy="37" r="32" fill="#f9f3e5"/><g fill="#c4bbd8" stroke="#4e6175" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${icons[m]}</g></svg>`;}
@@ -2035,15 +2095,6 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
         </div>
         <button type="button" class="btn btn-outline" onclick="closeCaptainDesk()">← ออกจากหน้าครู</button>
       </header>
-      <div id="captainAuth" class="card">
-        <div class="eyebrow">CAPTAIN ACCESS · PRIVATE</div>
-        <h2>Captain's Assessment Desk</h2>
-        <form id="captainAuthForm">
-          <label for="captainCode">รหัสกัปตัน</label>
-          <input id="captainCode" type="password" autocomplete="current-password" required style="display:block;width:100%;padding:12px;border:1px solid #ded5e9;border-radius:10px;margin:8px 0">
-          <button class="btn flight-action" type="submit">เข้าสู่ระบบตรวจประเมิน →</button>
-        </form>
-      </div>
       <p id="captainStatus" class="captain-status" role="status" aria-live="polite"></p>
       <div id="captainDesk" hidden>
         <div class="card">
@@ -2087,11 +2138,34 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
   </section>
 
 <script>
-/* V2.5 · Independent teacher interface. Student functions are unchanged. */
+/* V2.8 · Shared login screen. Teacher authorization remains on the server. */
+function setCommuRoleBusy(value) {
+  document.getElementById('studentRoleButton').disabled = value;
+  document.getElementById('captainRoleButton').disabled = value;
+}
+function selectCommuLoginRole(role) {
+  const studentButton = document.getElementById('studentRoleButton');
+  const captainButton = document.getElementById('captainRoleButton');
+  if (loginBusy || studentButton.disabled || captainButton.disabled) return;
+  const isCaptain = role === 'captain';
+  document.getElementById('studentLoginPanel').hidden = isCaptain;
+  document.getElementById('captainAuth').hidden = !isCaptain;
+  studentButton.setAttribute('aria-pressed', String(!isCaptain));
+  captainButton.setAttribute('aria-pressed', String(isCaptain));
+  document.getElementById('captainCode').value = '';
+  document.getElementById('captainLoginStatus').textContent = '';
+  document.getElementById('loginStatus').textContent = '';
+}
+
 (() => {
   const el = id => document.getElementById(id);
   let code = '', packet = null, epoch = 0, busy = false;
-  const status = text => { el('captainStatus').textContent = text; };
+  const status = (text, error = false) => {
+    const onLogin = el('viewLogin').classList.contains('active');
+    const target = el(onLogin ? 'captainLoginStatus' : 'captainStatus');
+    target.textContent = text;
+    target.dataset.error = String(error);
+  };
   const textNode = (tag, text, cls) => {
     const n = document.createElement(tag);
     n.textContent = String(text ?? '');
@@ -2105,6 +2179,8 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
     busy = value;
     for (const id of ['captainStudent', 'captainUnit']) el(id).disabled = value;
     el('captainAuthForm').querySelector('button').disabled = value;
+    el('captainCode').disabled = value;
+    setCommuRoleBusy(value);
     el('captainSave').disabled = value || !packet?.records?.some(r => String(r.unit) === el('captainUnit').value);
   }
   async function api(action, data = {}) {
@@ -2119,18 +2195,19 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
   }
   window.openCaptainDesk = () => {
     epoch++; code = ''; packet = null; busy = false;
-    el('captainAuth').hidden = false; el('captainDesk').hidden = true; el('captainDetail').hidden = true;
-    el('captainCode').value = ''; status(''); setBusy(false); switchView('viewCaptain'); window.scrollTo(0,0);
+    el('captainDesk').hidden = true; el('captainDetail').hidden = true;
+    el('captainCode').value = ''; setBusy(false); switchView('viewLogin');
+    selectCommuLoginRole('captain'); window.scrollTo(0,0);
   };
   window.closeCaptainDesk = () => {
     epoch++; code = ''; packet = null; busy = false;
     for (const id of ['captainAnswers','captainMetrics','captainStudent','captainUnit']) el(id).replaceChildren();
     el('captainFeedback').value = ''; el('captainScore').value = ''; el('captainCode').value = '';
     el('captainSaved').textContent = ''; status(''); el('captainDesk').hidden = true; el('captainDetail').hidden = true;
-    switchView('viewLogin'); window.scrollTo(0,0);
+    setBusy(false); switchView('viewLogin'); selectCommuLoginRole('student'); window.scrollTo(0,0);
   };
   el('captainAuthForm').addEventListener('submit', async e => {
-    e.preventDefault(); if (busy) return;
+    e.preventDefault(); if (busy || loginBusy || el('captainAuth').hidden) return;
     const token = ++epoch; code = el('captainCode').value; setBusy(true); status('กำลังโหลดรายชื่อนักเรียน…');
     try {
       const result = await api('captainRoster'); if (token !== epoch) return;
@@ -2139,10 +2216,11 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
       result.students.forEach(s => option(students,s.id,`${s.id} · ${s.name}`));
       const units = el('captainUnit'); units.replaceChildren();
       UNIT_CATALOG.forEach(u => option(units,String(u.unit),`Stop ${String(u.unit).padStart(2,'0')} · ${u.title}`));
-      el('captainCode').value = ''; el('captainAuth').hidden = true; el('captainDesk').hidden = false;
+      el('captainCode').value = ''; status(''); el('captainDesk').hidden = false;
+      switchView('viewCaptain'); window.scrollTo(0,0);
       el('captainTotals').textContent = `${result.students.length} นักเรียน · ${UNIT_CATALOG.length} บทเรียน`;
       status('');
-    } catch(err) { if (token === epoch) { code = ''; status(err.message); } }
+    } catch(err) { if (token === epoch) { code = ''; el('captainCode').value = ''; status(err.message, true); } }
     finally { if (token === epoch) setBusy(false); }
   });
   el('captainStudent').addEventListener('change', async () => {
