@@ -320,6 +320,36 @@
       }
     }
   </style>
+<style id="commu-v25-captain">
+  #viewCaptain .app-wrap { max-width: 1180px; }
+  .captain-entry { display: block; margin: 12px auto 0; width: 100%; background: #f4f0f8; color: #62577f; border: 1px solid #ded5e9; }
+  .captain-hero { padding: 26px; border-radius: 20px; color: #fff; background: linear-gradient(115deg,#173e51,#62577f); margin-bottom: 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .captain-hero .eyebrow { color: #f1d7a4; }
+  .captain-hero h1 { font-size: clamp(25px,4vw,38px); line-height: 1.2; margin: 5px 0; }
+  .captain-hero p { margin: 0; color: #e9e2f0; }
+  .captain-controls { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .captain-controls label,.captain-grade label { display:block; font-weight:700; color:#62577f; }
+  .captain-controls select,.captain-grade input,.captain-grade textarea { width:100%; margin-top: 6px; padding:10px; border:1px solid #dcd5e7; border-radius:10px; font:inherit; background:#fff; }
+  .captain-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:15px 0; }
+  .captain-metric { background:#f2edf7; padding:14px; border-radius:12px; color:#62577f; }
+  .captain-metric strong { display:block; font-size:23px; color:#173e51; }
+  .captain-review-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:15px; align-items:start; }
+  .captain-review-grid .card { min-width:0; }
+  .captain-answer { padding:12px; background:#f8f6fb; border:1px solid #e5deed; border-radius:10px; margin:8px 0; overflow-wrap:anywhere; white-space:pre-wrap; }
+  .captain-answer strong { display:block; font-size:14px; margin-bottom:5px; }
+  .captain-grade textarea { min-height:125px; resize:vertical; }
+  .captain-grade label { margin-bottom:14px; }
+  .captain-grade .btn { width:100%; }
+  .captain-status { color:#62577f; overflow-wrap:anywhere; }
+  #captainDesk[hidden], #captainAuth[hidden], #captainDetail[hidden] { display:none; }
+  @media(max-width:760px) {
+    .captain-controls,.captain-review-grid { grid-template-columns:1fr; }
+    .captain-hero { padding:18px; flex-wrap:wrap; }
+    .captain-metric { padding:9px; font-size:12px; }
+    .captain-metric strong { font-size:18px; }
+  }
+</style>
+
 </head>
 <body>
 
@@ -334,6 +364,7 @@
       <input type="text" id="loginStudentId" class="login-input" placeholder="กรอกรหัสนักเรียน" onkeydown="if(event.key==='Enter') login()" />
       <button class="login-btn" onclick="login()">🛂 สแกน Passport &amp; เข้าสู่ระบบ</button>
       <div id="loginStatus" role="status" style="font-size:0.85rem; color:var(--muted); margin-top:12px;"></div>
+      <button type="button" class="btn captain-entry" onclick="openCaptainDesk()">✈ Captain’s Desk · สำหรับครู</button>
       <a class="terminal-link" href="https://iamchewie.github.io/Plab-port.int/">← Back to Main Terminal</a>
     </div></div><footer class="site-credit"><span>cr: Miss Chawanrat Suriya (Kru. Plab) | นางสาวชวัลรัตน์ สุริยะ (ครูพลับ)</span><span>Learn · Explore · Grow</span></footer>
   </section>
@@ -1916,6 +1947,189 @@ const applyLocks22=applyStageLocks;applyStageLocks=function(){applyLocks22();if(
 function paintArrival23(){if(!currentUnitData)return;const card=$('arrivalCard'),rec=currentRecord(),passed=rec?.status==='Passed',pending=rec?.status==='In Progress';card.dataset.state=passed?'passed':pending?'recorded':'pending';$('arrivalUnitTitle').textContent='Unit '+currentUnitData.unit+' · '+currentUnitData.title;$('arrivalStampWord').textContent=passed?'ARRIVED':pending?'RECORDED':'PENDING';$('arrivalStateTitle').textContent=passed?'Destination Reached!':pending?'Progress Recorded':'Ready to stamp?';$('arrivalStateDesc').textContent=passed?'บันทึกและผ่านเกณฑ์แล้ว · สามารถกลับมาทบทวนได้':pending?'บันทึกผลแล้ว · ยังไม่ผ่านเกณฑ์พูด 80%':'ตรวจทานคำตอบให้ครบ ตราประทับจะยืนยันเมื่อบันทึกสำเร็จ';$('arrivalStateLabel').textContent=passed?'บันทึกและผ่านแล้ว':pending?'บันทึกแล้ว · In Progress':'รอบันทึกผลการเรียน';for(let i=1;i<=4;i++){const box=$('condStep'+i);box.dataset.kind=box.textContent.startsWith('✅')?'success':'notice';}}
 const update23=updateUnitProgressUI;updateUnitProgressUI=function(){update23();paintArrival23();};
 const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStatus23.textContent;submitStatus23.dataset.kind=/^บันทึกผล(สำเร็จ|การเรียนแล้ว)/.test(t)?'success':/^(ยังยืนยัน|กรุณา|บันทึกไม่สำเร็จ|เกิดข้อผิดพลาด)/.test(t)?'warning':'notice';}).observe(submitStatus23,{childList:true,characterData:true,subtree:true});
+</script>
+  <!-- VIEW 4: CAPTAIN CHEWY · Private teacher assessment -->
+  <section id="viewCaptain" class="view">
+    <div class="app-wrap">
+      <header class="captain-hero">
+        <div>
+          <div class="eyebrow">PLAB-PORT · GATE 06 · CAPTAIN SERVICE</div>
+          <h1>Welcome, Captain Chewy!</h1>
+          <p>English for Communication · ห้องตรวจประเมินผลการเรียน</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="closeCaptainDesk()">← ออกจากหน้าครู</button>
+      </header>
+      <div id="captainAuth" class="card">
+        <div class="eyebrow">CAPTAIN ACCESS · PRIVATE</div>
+        <h2>Captain's Assessment Desk</h2>
+        <form id="captainAuthForm">
+          <label for="captainCode">รหัสกัปตัน</label>
+          <input id="captainCode" type="password" autocomplete="current-password" required style="display:block;width:100%;padding:12px;border:1px solid #ded5e9;border-radius:10px;margin:8px 0">
+          <button class="btn flight-action" type="submit">เข้าสู่ระบบตรวจประเมิน →</button>
+        </form>
+      </div>
+      <p id="captainStatus" class="captain-status" role="status" aria-live="polite"></p>
+      <div id="captainDesk" hidden>
+        <div class="card">
+          <div class="eyebrow">PASSENGER MANIFEST</div>
+          <h2>Choose a passenger & destination</h2>
+          <div class="captain-controls">
+            <label>นักเรียน ม.6/2<select id="captainStudent"></select></label>
+            <label>บทเรียน<select id="captainUnit"></select></label>
+          </div>
+          <p class="subtle" id="captainTotals"></p>
+        </div>
+        <div id="captainDetail" hidden>
+          <div class="card">
+            <div class="eyebrow">FLIGHT RECORD · SYSTEM RESULTS</div>
+            <h2 id="captainUnitTitle"></h2>
+            <p id="captainSubmission" class="subtle"></p>
+            <div class="captain-metrics" id="captainMetrics"></div>
+          </div>
+          <div class="captain-review-grid">
+            <div class="card">
+              <div class="eyebrow">PASSENGER RESPONSES</div>
+              <h2>Review student work</h2>
+              <div id="captainAnswers"></div>
+            </div>
+            <div class="card captain-grade">
+              <div class="eyebrow">CAPTAIN CHEWY · FINAL ASSESSMENT</div>
+              <h2>Give a score</h2>
+              <p class="subtle">คะแนนจริงเต็ม 10 แยกจากคะแนนที่ระบบคำนวณ</p>
+              <form id="captainGradeForm">
+                <label>คะแนน / 10<input id="captainScore" type="number" min="0" max="10" step="0.5" required></label>
+                <label>Feedback<textarea id="captainFeedback" maxlength="3000" placeholder="ข้อเสนอแนะสำหรับนักเรียน"></textarea></label>
+                <button id="captainSave" class="btn flight-action" type="submit">บันทึกคะแนนประเมิน</button>
+              </form>
+              <p id="captainSaved" class="subtle"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="site-credit"><span>PLAB-PORT TO ENGLISH · Captain Chewy</span><span>Learn · Explore · Grow</span></footer>
+    </div>
+  </section>
+
+<script>
+/* V2.5 · Independent teacher interface. Student functions are unchanged. */
+(() => {
+  const el = id => document.getElementById(id);
+  let code = '', packet = null, epoch = 0, busy = false;
+  const status = text => { el('captainStatus').textContent = text; };
+  const textNode = (tag, text, cls) => {
+    const n = document.createElement(tag);
+    n.textContent = String(text ?? '');
+    if (cls) n.className = cls;
+    return n;
+  };
+  function option(select, value, label) {
+    const o = textNode('option', label); o.value = value; select.append(o);
+  }
+  function setBusy(value) {
+    busy = value;
+    for (const id of ['captainStudent', 'captainUnit']) el(id).disabled = value;
+    el('captainAuthForm').querySelector('button').disabled = value;
+    el('captainSave').disabled = value || !packet?.records?.some(r => String(r.unit) === el('captainUnit').value);
+  }
+  async function api(action, data = {}) {
+    const response = await fetch(SCRIPT_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, code, ...data }), cache: 'no-store'
+    });
+    if (!response.ok) throw Error('เชื่อมต่อระบบไม่สำเร็จ');
+    const result = await response.json();
+    if (!result.ok) throw Error(result.message || 'ไม่สามารถดำเนินการได้');
+    return result;
+  }
+  window.openCaptainDesk = () => {
+    epoch++; code = ''; packet = null; busy = false;
+    el('captainAuth').hidden = false; el('captainDesk').hidden = true; el('captainDetail').hidden = true;
+    el('captainCode').value = ''; status(''); setBusy(false); switchView('viewCaptain'); window.scrollTo(0,0);
+  };
+  window.closeCaptainDesk = () => {
+    epoch++; code = ''; packet = null; busy = false;
+    for (const id of ['captainAnswers','captainMetrics','captainStudent','captainUnit']) el(id).replaceChildren();
+    el('captainFeedback').value = ''; el('captainScore').value = ''; el('captainCode').value = '';
+    el('captainSaved').textContent = ''; status(''); el('captainDesk').hidden = true; el('captainDetail').hidden = true;
+    switchView('viewLogin'); window.scrollTo(0,0);
+  };
+  el('captainAuthForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (busy) return;
+    const token = ++epoch; code = el('captainCode').value; setBusy(true); status('กำลังโหลดรายชื่อนักเรียน…');
+    try {
+      const result = await api('captainRoster'); if (token !== epoch) return;
+      const students = el('captainStudent'); students.replaceChildren();
+      option(students, '', 'เลือกนักเรียน');
+      result.students.forEach(s => option(students,s.id,`${s.id} · ${s.name}`));
+      const units = el('captainUnit'); units.replaceChildren();
+      UNIT_CATALOG.forEach(u => option(units,String(u.unit),`Stop ${String(u.unit).padStart(2,'0')} · ${u.title}`));
+      el('captainCode').value = ''; el('captainAuth').hidden = true; el('captainDesk').hidden = false;
+      el('captainTotals').textContent = `${result.students.length} นักเรียน · ${UNIT_CATALOG.length} บทเรียน`;
+      status('');
+    } catch(err) { if (token === epoch) { code = ''; status(err.message); } }
+    finally { if (token === epoch) setBusy(false); }
+  });
+  el('captainStudent').addEventListener('change', async () => {
+    if (busy) return;
+    const token = ++epoch; packet = null; el('captainDetail').hidden = true;
+    const id = el('captainStudent').value; if (!id) return;
+    setBusy(true); status('กำลังโหลดผลการเรียนและคำตอบ…');
+    try {
+      const result = await api('captainReview', { studentId: id }); if (token !== epoch) return;
+      packet = result; status(''); render();
+    } catch(err) { if (token === epoch) status(err.message); }
+    finally { if (token === epoch) setBusy(false); }
+  });
+  el('captainUnit').addEventListener('change', () => { if (!busy) render(); });
+  function render() {
+    if (!packet) return;
+    const unit = el('captainUnit').value, lesson = UNITS_DATA[unit] || {};
+    const rec = packet.records.find(r => String(r.unit) === unit);
+    const draft = packet.drafts[unit] || {};
+    const grade = packet.grades[unit];
+    el('captainDetail').hidden = false;
+    el('captainUnitTitle').textContent = `Stop ${unit} · ${lesson.title || ''}`;
+    el('captainSubmission').textContent = rec ? `ส่งผลแล้ว · ${rec.status}` : 'ยังไม่ส่งผลสุดท้าย · ข้อมูลร่างไม่ใช่คะแนนจริง';
+    const metrics = el('captainMetrics'); metrics.replaceChildren();
+    for (const [label,value] of [['Vocabulary',rec?.vocabScore ?? draft.vocabScore],['Listening & Blanks',rec?.blankScore ?? draft.blankScore],['Speaking',rec ? `${rec.speakingAvg}%` : '—']]) {
+      const box = textNode('div',label,'captain-metric'); box.append(textNode('strong',value || '—')); metrics.append(box);
+    }
+    const out = el('captainAnswers'); out.replaceChildren();
+    function answers(title, questions, values) {
+      out.append(textNode('h3',title));
+      if (!questions?.length) { out.append(textNode('p','ไม่มีข้อมูล','subtle')); return; }
+      questions.forEach((q,i) => { const box = textNode('div','','captain-answer'); box.append(textNode('strong',q),textNode('div',values?.[i] || '— ยังไม่มีคำตอบ')); out.append(box); });
+    }
+    const fromDraft = (prefix, questions) => questions.map((_,i)=>draft.answers?.[prefix+i]);
+    const vq = (lesson.vocabularyReview || []).map(q=>q.q);
+    answers('Vocabulary Review',vq,fromDraft('vr_',vq));
+    const blanks = (lesson.conversation || []).flatMap(line => (line.blanks || []).map(w => line.speaker+': '+line.text.replace(w,'______')));
+    answers('Listening & Blanks',blanks,fromDraft('blk_',blanks));
+    const cq = lesson.conversationQuestions || [], ct = lesson.criticalThinking || [];
+    answers('Conversation Questions',cq,rec?.convQuestions || fromDraft('cq_',cq));
+    answers('Critical Thinking',ct,rec?.criticalThinking || fromDraft('ct_',ct));
+    const speak = lesson.conversation || [], details = rec?.speakingDetails || draft.speakingState || [];
+    answers('Speaking Practice · ระบบรู้จำเสียง',speak.map(x=>`${x.speaker}: ${x.text}`),speak.map((_,i)=>{
+      const s=details[i]; return s ? `คะแนนสูงสุด ${s.bestScore ?? 0}% · ลอง ${s.attempts ?? 0} ครั้ง${s.lastText ? '\nข้อความที่ระบบถอดเสียง: '+s.lastText : ''}` : '';
+    }));
+    el('captainScore').value = grade?.score ?? ''; el('captainFeedback').value = grade?.feedback ?? '';
+    el('captainSaved').textContent = grade ? `บันทึกแล้ว · ${grade.score}/10` : rec ? 'ยังไม่ได้ประเมิน' : 'ให้คะแนนได้เมื่อมีผลการเรียนที่ส่งแล้ว';
+    el('captainScore').disabled = !rec; el('captainFeedback').disabled = !rec; setBusy(busy);
+  }
+  el('captainGradeForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (busy || !packet) return;
+    const token = epoch, unit = el('captainUnit').value, id = el('captainStudent').value;
+    if (el('captainScore').value === '') return;
+    const score = Number(el('captainScore').value), feedback = el('captainFeedback').value;
+    setBusy(true); status('กำลังบันทึกคะแนน…');
+    try {
+      const result = await api('captainGrade',{studentId:id,unit,score,feedback}); if (token !== epoch) return;
+      packet.grades[unit] = result.grade; status('บันทึกคะแนนสำเร็จ'); render();
+    } catch(err) { if (token === epoch) status(err.message); }
+    finally { if (token === epoch) setBusy(false); }
+  });
+})();
+
 </script>
 </body>
 </html>
