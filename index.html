@@ -397,11 +397,7 @@
   .record-unit { display: flex; flex-direction: column; gap: 5px; }
   .record-unit .record-grade { border-top: 1px dashed #d9cee5; margin-top: 8px; padding-top: 9px; white-space: pre-wrap; }
   .record-unit .record-grade strong { color: #39705e; }
-  .record-code-panel { background: #f6f1fa; border: 1px solid #e1d8ed; border-radius: 14px; padding: 15px; margin-bottom: 15px; }
-  #recordAccessForm { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
-  #recordAccessCode { flex: 1 1 180px; min-width: 0; padding: 10px; border: 1px solid #d5ccdf; border-radius: 9px; font: inherit; }
-  #captainRecordCodeBox { background: #f6f1fa; border: 1px solid #e1d8ed; border-radius: 12px; padding: 12px; margin-top: 14px; }
-  #captainIssuedCode { overflow-wrap: anywhere; user-select: all; font-weight: 800; }
+  .record-score-panel { background: #f6f1fa; border: 1px solid #e1d8ed; border-radius: 14px; padding: 15px; margin-bottom: 15px; }
   @media(max-width:1200px) and (min-width:901px) { #viewHub .unit-grid, .collection-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
   @media(max-width:900px) {
     body.commu-student > .view.active { margin-left: 0; padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
@@ -429,7 +425,7 @@
   <button type="button" class="nav-item" data-nav="record" onclick="commuNavigate('record')"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M8 12h8m-8 4h5"/></svg></span><span class="nav-long">My Flight Record</span><span class="nav-short">Record</span></button>
   <div class="nav-group">CAPTAIN SERVICE</div>
   <button type="button" class="nav-item" data-nav="captain" onclick="commuNavigate('captain')"><span class="nav-icon" aria-hidden="true">✈</span><span class="nav-long">Captain’s Desk</span><span class="nav-short">Captain</span></button>
-  <div class="nav-progress"><div class="progress-meta"><strong>Journey progress</strong><span id="navProgressText">0 / 16</span></div><div class="progress-track"><div class="progress-fill" id="navProgressFill"></div></div><small>V.2.6 · Online · Gate 06</small></div>
+  <div class="nav-progress"><div class="progress-meta"><strong>Journey progress</strong><span id="navProgressText">0 / 16</span></div><div class="progress-track"><div class="progress-fill" id="navProgressFill"></div></div><small>V.2.7 · Online · Gate 06</small></div>
 </nav>
 
 
@@ -2058,12 +2054,6 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
             <label>บทเรียน<select id="captainUnit"></select></label>
           </div>
           <p class="subtle" id="captainTotals"></p>
-          <div id="captainRecordCodeBox" hidden>
-            <strong>Private Flight Record · รหัสเปิดดูผลประเมินของนักเรียน</strong>
-            <p class="subtle">สร้างรหัสให้นักเรียนคนที่เลือก ส่งให้เป็นการส่วนตัวเท่านั้น การสร้างใหม่จะยกเลิกรหัสเก่า</p>
-            <button type="button" class="btn flight-secondary" id="captainIssueCode">สร้าง / เปลี่ยนรหัสส่วนตัว</button>
-            <p id="captainIssuedCode" role="status"></p>
-          </div>
         </div>
         <div id="captainDetail" hidden>
           <div class="card">
@@ -2115,7 +2105,6 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
     busy = value;
     for (const id of ['captainStudent', 'captainUnit']) el(id).disabled = value;
     el('captainAuthForm').querySelector('button').disabled = value;
-    el('captainIssueCode').disabled = value || !packet;
     el('captainSave').disabled = value || !packet?.records?.some(r => String(r.unit) === el('captainUnit').value);
   }
   async function api(action, data = {}) {
@@ -2130,7 +2119,6 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
   }
   window.openCaptainDesk = () => {
     epoch++; code = ''; packet = null; busy = false;
-    el('captainRecordCodeBox').hidden = true; el('captainIssuedCode').textContent = '';
     el('captainAuth').hidden = false; el('captainDesk').hidden = true; el('captainDetail').hidden = true;
     el('captainCode').value = ''; status(''); setBusy(false); switchView('viewCaptain'); window.scrollTo(0,0);
   };
@@ -2138,7 +2126,6 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
     epoch++; code = ''; packet = null; busy = false;
     for (const id of ['captainAnswers','captainMetrics','captainStudent','captainUnit']) el(id).replaceChildren();
     el('captainFeedback').value = ''; el('captainScore').value = ''; el('captainCode').value = '';
-    el('captainRecordCodeBox').hidden = true; el('captainIssuedCode').textContent = '';
     el('captainSaved').textContent = ''; status(''); el('captainDesk').hidden = true; el('captainDetail').hidden = true;
     switchView('viewLogin'); window.scrollTo(0,0);
   };
@@ -2161,24 +2148,11 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
   el('captainStudent').addEventListener('change', async () => {
     if (busy) return;
     const token = ++epoch; packet = null; el('captainDetail').hidden = true;
-    el('captainRecordCodeBox').hidden = true; el('captainIssuedCode').textContent = '';
     const id = el('captainStudent').value; if (!id) return;
     setBusy(true); status('กำลังโหลดผลการเรียนและคำตอบ…');
     try {
       const result = await api('captainReview', { studentId: id }); if (token !== epoch) return;
-      packet = result; el('captainRecordCodeBox').hidden = false; status(''); render();
-    } catch(err) { if (token === epoch) status(err.message); }
-    finally { if (token === epoch) setBusy(false); }
-  });
-  el('captainIssueCode').addEventListener('click', async () => {
-    if (busy || !packet) return;
-    const token = epoch, id = el('captainStudent').value;
-    setBusy(true); status('กำลังสร้างรหัสส่วนตัว…'); el('captainIssuedCode').textContent = '';
-    try {
-      const result = await api('captainIssueRecordCode', {studentId:id});
-      if (token !== epoch) return;
-      el('captainIssuedCode').textContent = result.recordCode;
-      status('สร้างรหัสแล้ว · คัดลอกและส่งให้นักเรียนเป็นส่วนตัว');
+      packet = result; status(''); render();
     } catch(err) { if (token === epoch) status(err.message); }
     finally { if (token === epoch) setBusy(false); }
   });
@@ -2247,14 +2221,15 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
 </section>
 <section id="viewRecord" class="view">
   <div class="app-wrap">
-    <div class="collection-hero"><div class="eyebrow">PASSENGER COLLECTION · GATE 06</div><h1>My Flight Record</h1><p>ประวัติการเรียนและผลประเมินจาก Captain Chewy</p></div>
+    <div class="collection-hero"><div class="eyebrow">PASSENGER COLLECTION · GATE 06</div><h1>My Flight Record</h1><p>ประวัติการเรียนและคะแนนประเมินจาก Captain Chewy</p></div>
     <div class="card">
       <div class="progress-meta"><strong id="recordSummary"></strong><button class="btn flight-secondary" onclick="commuNavigate('home')">← กลับหน้าเลือกบท</button></div>
-      <div class="record-code-panel">
-        <strong>Captain Chewy’s Feedback · ข้อมูลส่วนตัว</strong>
-        <p class="subtle">กรอกรหัสเปิดดูผลประเมินที่ครูแจกให้เป็นรายบุคคล (ไม่ใช่รหัสนักเรียน) เพื่อดูคะแนนจริงและ Feedback ไม่ต้องใช้รหัสนี้ตอนเข้าเรียน</p>
-        <form id="recordAccessForm"><input id="recordAccessCode" type="password" autocomplete="off" required placeholder="รหัสเปิดดูผลประเมิน" aria-label="รหัสเปิดดูผลประเมิน"><button class="btn flight-action" type="submit">เปิดผลประเมิน</button><button type="button" class="btn flight-secondary" onclick="hideCommuGrades()">ซ่อนผลประเมิน</button></form>
-        <p id="recordAccessStatus" class="subtle" role="status"></p>
+      <div class="record-score-panel">
+        <div class="progress-meta">
+          <strong>Captain Chewy · คะแนนประเมิน</strong>
+          <button id="recordRefresh" class="btn flight-secondary" type="button">↻ อัปเดตคะแนน</button>
+        </div>
+        <p id="recordAccessStatus" class="subtle" role="status" aria-live="polite"></p>
       </div>
       <div id="flightRecords" class="collection-grid"></div>
     </div>
@@ -2262,7 +2237,7 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
 </section>
 
 <script>
-/* V2.6 · Navigation and passenger collection. Existing lesson functions are retained. */
+/* V2.7 · Navigation and on-demand read-only assessment scores. */
 let commuPrivateGrades = null;
 let commuGradeEpoch = 0;
 const navSwitch26 = switchView;
@@ -2288,12 +2263,10 @@ updateOverallProgressUI = function() { overall26(); updateCommuNav(); };
 function clearCommuGrades() {
   commuGradeEpoch++;
   commuPrivateGrades = null;
-  document.getElementById('recordAccessCode').value = '';
   document.getElementById('recordAccessStatus').textContent = '';
-  document.querySelector('#recordAccessForm button[type="submit"]').disabled = false;
+  document.getElementById('recordRefresh').disabled = false;
   document.getElementById('flightRecords').replaceChildren();
 }
-function hideCommuGrades() { clearCommuGrades(); renderFlightRecord(); }
 function commuNavigate(target) {
   if (!currentStudentId || loginBusy || savingFinal || stageBusy || document.getElementById('stageConfirm').open) return;
   if (document.getElementById('viewLesson').classList.contains('active')) {
@@ -2306,7 +2279,7 @@ function commuNavigate(target) {
   }
   currentUnitData = null;
   if (target === 'words') { switchView('viewWords'); renderWordPassport(); }
-  if (target === 'record') { switchView('viewRecord'); renderFlightRecord(); }
+  if (target === 'record') { switchView('viewRecord'); loadCommuScores(); }
   window.scrollTo(0,0);
 }
 function passportEntries() {
@@ -2347,26 +2320,41 @@ function renderFlightRecord() {
   document.getElementById('flightRecords').innerHTML = UNIT_CATALOG.map(u => {
     const r = studentRecords.find(x => Number(x.unit) === u.unit), d = allSubProgress[u.unit], grade = grades?.[u.unit];
     const state = r ? (r.status === 'Passed' ? 'ผ่านแล้ว' : 'ส่งแล้ว · ยังไม่ผ่าน') : d ? 'กำลังเรียน' : 'ยังไม่เริ่ม';
-    return `<article class="record-unit"><div class="eyebrow">STOP ${String(u.unit).padStart(2,'0')}</div><h3>${esc(u.title)}</h3><span class="badge ${r?.status === 'Passed'?'badge-pass':'badge-idle'}">${state}</span><p class="subtle">Vocabulary: ${esc(r?.vocabScore ?? d?.vocabScore ?? '—')}<br>Listening: ${esc(r?.blankScore ?? d?.blankScore ?? '—')}<br>Speaking: ${r ? esc(r.speakingAvg)+'%' : '—'}</p><div class="record-grade">${grades ? (grade ? `<strong>${esc(grade.score)} / 10</strong><p>${esc(grade.feedback || 'ไม่มีข้อเสนอแนะเพิ่มเติม')}</p>` : 'รอการประเมิน') : 'คะแนนจริง · เปิดด้วยรหัสส่วนตัว'}</div></article>`;
+    return `<article class="record-unit"><div class="eyebrow">STOP ${String(u.unit).padStart(2,'0')}</div><h3>${esc(u.title)}</h3><span class="badge ${r?.status === 'Passed'?'badge-pass':'badge-idle'}">${state}</span><p class="subtle">Vocabulary: ${esc(r?.vocabScore ?? d?.vocabScore ?? '—')}<br>Listening: ${esc(r?.blankScore ?? d?.blankScore ?? '—')}<br>Speaking: ${r ? esc(r.speakingAvg)+'%' : '—'}</p><div class="record-grade">${grades ? (grade ? `<strong>${esc(grade.score)} / 10</strong>` : 'รอการประเมิน') : 'คะแนนจริง · ยังไม่ได้โหลด'}</div></article>`;
   }).join('');
 }
-document.getElementById('recordAccessForm').addEventListener('submit', async event => {
-  event.preventDefault();
-  const id = currentStudentId, code = document.getElementById('recordAccessCode').value.trim();
-  if (!id || !code) return;
-  clearCommuGrades(); renderFlightRecord();
-  const epoch = commuGradeEpoch, button = event.currentTarget.querySelector('button[type="submit"]');
+async function loadCommuScores() {
+  const id = currentStudentId;
+  if (!id) return;
+  clearCommuGrades();
+  renderFlightRecord();
+  const epoch = commuGradeEpoch;
+  const button = document.getElementById('recordRefresh');
   const status = document.getElementById('recordAccessStatus');
-  button.disabled = true; status.textContent = 'กำลังตรวจสอบรหัสส่วนตัว…';
+  button.disabled = true;
+  status.textContent = 'กำลังโหลดคะแนนจาก Captain Chewy…';
   try {
-    const res = await fetch(SCRIPT_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'studentCaptainGrades',studentId:id,recordCode:code}),cache:'no-store'});
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'studentCaptainScores', studentId: id }),
+      cache: 'no-store'
+    });
+    if (!res.ok) throw Error('เชื่อมต่อระบบไม่สำเร็จ');
     const data = await res.json();
-    if (!data.ok) throw Error(data.message || 'เปิดผลประเมินไม่สำเร็จ');
+    if (!data.ok) throw Error(data.message || 'โหลดคะแนนไม่สำเร็จ');
     if (epoch !== commuGradeEpoch || currentStudentId !== id) return;
-    commuPrivateGrades = data.grades || {}; renderFlightRecord(); status.textContent = 'เปิดผลประเมินแล้ว';
-  } catch(err) { if (epoch === commuGradeEpoch) status.textContent = err.message; }
-  finally { if (epoch === commuGradeEpoch) button.disabled = false; }
-});
+    commuPrivateGrades = data.grades || {};
+    renderFlightRecord();
+    status.textContent = 'แสดงคะแนนล่าสุดแล้ว';
+  } catch (err) {
+    if (epoch === commuGradeEpoch) status.textContent = 'โหลดคะแนนไม่สำเร็จ · กดอัปเดตคะแนนเพื่อลองอีกครั้ง';
+  } finally {
+    if (epoch === commuGradeEpoch) button.disabled = false;
+  }
+}
+document.getElementById('recordRefresh').addEventListener('click', loadCommuScores);
+
 </script>
 
 </body>
