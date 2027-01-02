@@ -445,6 +445,33 @@
     #viewLogin .login-icon-box { width: 52px; height: 52px; font-size: 27px; }
   }
 </style>
+
+<style id="commu-v29-dashboard">
+  .captain-overview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .captain-unit-controls{align-items:end;margin:16px 0 12px}
+  .captain-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+  .captain-summary-box{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .captain-summary-box span{font-size:12px;letter-spacing:.5px;color:#62577f;font-weight:700}
+  .captain-summary-box strong{font-size:30px;line-height:1.1;color:#173e51}
+  .captain-summary-box small{font-size:14px;color:inherit}
+  .captain-summary-box.submitted{background:#eee8f5;color:#62577f}
+  .captain-summary-box.awaiting{background:#f6ecd7;color:#85662c}
+  .captain-summary-box.assessed{background:#e3eee7;color:#356c59}
+  .captain-summary-box.awaiting strong{color:#85662c}.captain-summary-box.assessed strong{color:#356c59}
+  #captainSearch{width:100%;margin-top:6px;padding:10px;border:1px solid #dcd5e7;border-radius:10px;font:inherit;background:white;color:#173e51;box-sizing:border-box}
+  .captain-table-wrap{overflow-x:auto;border:1px solid #e3ddeb;border-radius:14px;margin-top:18px}
+  .captain-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;min-width:680px}
+  .captain-table th{background:#eee8f5;color:#514567;padding:13px 12px;font-weight:800;white-space:nowrap}
+  .captain-table th small,.captain-table td small{display:block;font-size:12px;color:#756e80;font-weight:400}
+  .captain-table td{padding:12px;border-top:1px solid #ebe5f0;vertical-align:middle}
+  .captain-table tr[data-selected="true"] td{background:#f4eff9}
+  .captain-table .row-review{font-size:13px;padding:8px 13px;white-space:nowrap}
+  .captain-row-state{display:inline-block;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;background:#f0eff2;color:#68636e;white-space:nowrap}
+  .captain-row-state.awaiting{background:#f6ecd7;color:#85662c}.captain-row-state.assessed{background:#e3eee7;color:#356c59}
+  .captain-selected{font-weight:800;color:#62577f;margin:5px 0}
+  #captainStudent[hidden]{display:none!important}
+  @media(max-width:760px){.captain-summary{gap:6px}.captain-summary-box{padding:10px 8px}.captain-summary-box span{font-size:10px;letter-spacing:0;overflow-wrap:anywhere}.captain-summary-box strong{font-size:24px}.captain-summary-box small{font-size:12px}.captain-table-wrap{max-width:100%}}
+</style>
 </head>
 <body>
 
@@ -457,7 +484,7 @@
   <button type="button" class="nav-item" data-nav="record" onclick="commuNavigate('record')"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M8 12h8m-8 4h5"/></svg></span><span class="nav-long">My Flight Record</span><span class="nav-short">Record</span></button>
   <div class="nav-group">CAPTAIN SERVICE</div>
   <button type="button" class="nav-item" data-nav="captain" onclick="commuNavigate('captain')"><span class="nav-icon" aria-hidden="true">✈</span><span class="nav-long">Captain’s Desk</span><span class="nav-short">Captain</span></button>
-  <div class="nav-progress"><div class="progress-meta"><strong>Journey progress</strong><span id="navProgressText">0 / 16</span></div><div class="progress-track"><div class="progress-fill" id="navProgressFill"></div></div><small>V.2.8 · Online · Gate 06</small></div>
+  <div class="nav-progress"><div class="progress-meta"><strong>Journey progress</strong><span id="navProgressText">0 / 16</span></div><div class="progress-track"><div class="progress-fill" id="navProgressFill"></div></div><small>V.2.9 · Online · Gate 06</small></div>
 </nav>
 
 
@@ -2097,19 +2124,35 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
       </header>
       <p id="captainStatus" class="captain-status" role="status" aria-live="polite"></p>
       <div id="captainDesk" hidden>
-        <div class="card">
-          <div class="eyebrow">PASSENGER MANIFEST</div>
-          <h2>Choose a passenger & destination</h2>
-          <div class="captain-controls">
-            <label>นักเรียน ม.6/2<select id="captainStudent"></select></label>
-            <label>บทเรียน<select id="captainUnit"></select></label>
+        <div class="card captain-overview">
+          <div class="captain-overview-head">
+            <div><div class="eyebrow">GATE 06 · อ33202 · ม.6/2</div><h2>Assessment Overview</h2><p class="subtle">เลือกบทเรียนเพื่อดูสถานะและตรวจงานของนักเรียนทั้งห้อง</p></div>
+            <button type="button" class="btn flight-secondary" id="captainRefresh">↻ รีเฟรชข้อมูล</button>
           </div>
-          <p class="subtle" id="captainTotals"></p>
+          <div class="captain-controls captain-unit-controls">
+            <label>บทเรียน<select id="captainUnit"></select></label>
+            <p class="subtle" id="captainTotals"></p>
+          </div>
+          <div class="captain-summary" aria-live="polite">
+            <div class="captain-summary-box submitted"><span>SUBMITTED</span><strong id="captainSubmittedCount">—</strong><small>มีงานให้ตรวจ</small></div>
+            <div class="captain-summary-box awaiting"><span>AWAITING ASSESSMENT</span><strong id="captainAwaitingCount">—</strong><small>รอตรวจ</small></div>
+            <div class="captain-summary-box assessed"><span>ASSESSED</span><strong id="captainAssessedCount">—</strong><small>ประเมินแล้ว</small></div>
+          </div>
+          <div class="captain-controls">
+            <label>สถานะ<select id="captainFilter"><option value="all">ทั้งหมด</option><option value="awaiting">รอตรวจ</option><option value="assessed">ประเมินแล้ว</option><option value="missing">ยังไม่ส่ง</option></select></label>
+            <label>ค้นหานักเรียน<input id="captainSearch" type="search" placeholder="ชื่อหรือรหัสนักเรียน"></label>
+          </div>
+          <select id="captainStudent" hidden aria-label="นักเรียนที่กำลังตรวจ"></select>
+          <div class="captain-table-wrap" role="region" aria-label="ตารางตรวจประเมิน" tabindex="0">
+            <table class="captain-table"><thead><tr><th>นักเรียน</th><th>ผลจากระบบ<small>คำศัพท์ · ฟัง · พูด</small></th><th>สถานะ</th><th>คะแนนครู / 10</th><th>ตรวจงาน</th></tr></thead><tbody id="captainRows"></tbody></table>
+          </div>
+          <p class="subtle" id="captainOverviewNote" role="status"></p>
         </div>
         <div id="captainDetail" hidden>
           <div class="card">
             <div class="eyebrow">FLIGHT RECORD · SYSTEM RESULTS</div>
             <h2 id="captainUnitTitle"></h2>
+            <p id="captainSelectedName" class="captain-selected"></p>
             <p id="captainSubmission" class="subtle"></p>
             <div class="captain-metrics" id="captainMetrics"></div>
           </div>
@@ -2138,7 +2181,7 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
   </section>
 
 <script>
-/* V2.8 · Shared login screen. Teacher authorization remains on the server. */
+/* V2.9 · Shared login screen. Teacher authorization remains on the server. */
 function setCommuRoleBusy(value) {
   document.getElementById('studentRoleButton').disabled = value;
   document.getElementById('captainRoleButton').disabled = value;
@@ -2159,7 +2202,7 @@ function selectCommuLoginRole(role) {
 
 (() => {
   const el = id => document.getElementById(id);
-  let code = '', packet = null, epoch = 0, busy = false;
+  let code = '', packet = null, epoch = 0, busy = false, roster = [], overview = null;
   const status = (text, error = false) => {
     const onLogin = el('viewLogin').classList.contains('active');
     const target = el(onLogin ? 'captainLoginStatus' : 'captainStatus');
@@ -2177,7 +2220,8 @@ function selectCommuLoginRole(role) {
   }
   function setBusy(value) {
     busy = value;
-    for (const id of ['captainStudent', 'captainUnit']) el(id).disabled = value;
+    for (const id of ['captainStudent', 'captainUnit','captainRefresh','captainFilter','captainSearch']) el(id).disabled = value;
+    el('captainRows').querySelectorAll('button').forEach(b => b.disabled = value);
     el('captainAuthForm').querySelector('button').disabled = value;
     el('captainCode').disabled = value;
     setCommuRoleBusy(value);
@@ -2193,14 +2237,54 @@ function selectCommuLoginRole(role) {
     if (!result.ok) throw Error(result.message || 'ไม่สามารถดำเนินการได้');
     return result;
   }
+  function renderOverview() {
+    const unit = el('captainUnit').value;
+    const rows = el('captainRows'); rows.replaceChildren();
+    const known = overview !== null;
+    const data = known ? overview : roster;
+    const state = s => { const r=s.units?.[unit]; return !r?.submitted ? 'missing' : Number.isFinite(r.score) ? 'assessed' : 'awaiting'; };
+    const submitted = data.filter(s => state(s)!=='missing').length;
+    const assessed = data.filter(s => state(s)==='assessed').length;
+    el('captainSubmittedCount').textContent = known ? submitted : '—';
+    el('captainAwaitingCount').textContent = known ? submitted-assessed : '—';
+    el('captainAssessedCount').textContent = known ? assessed : '—';
+    const search = el('captainSearch').value.trim().toLowerCase(), filter=el('captainFilter').value;
+    const visible = data.filter(s => (!search || `${s.id} ${s.name}`.toLowerCase().includes(search)) && (filter==='all' || (known && state(s)===filter)));
+    const labels = {missing:'ยังไม่ส่ง',awaiting:'รอตรวจ',assessed:'ประเมินแล้ว'};
+    visible.forEach(s => {
+      const r = s.units?.[unit], st=state(s), tr=document.createElement('tr');
+      tr.dataset.selected=String(s.id===el('captainStudent').value);
+      const name=textNode('td',''); name.append(textNode('strong',s.name),textNode('small',`${s.id} · ${s.room || 'ม.6/2'}`));
+      const system=textNode('td',''); system.append(textNode('strong',r?`${r.vocabScore ?? '—'} · ${r.blankScore ?? '—'} · ${r.speakingAvg ?? '—'}%`:'—'));
+      const stateCell=textNode('td',''); stateCell.append(textNode('span',known?labels[st]:'ยังไม่โหลด','captain-row-state '+(known?st:'')));
+      const score=textNode('td',r && Number.isFinite(r.score)?`${r.score} / 10`:'—');
+      const action=textNode('td',''), btn=textNode('button',known&&st==='assessed'?'ดู / แก้คะแนน':known&&st==='missing'?'ดูความคืบหน้า':'ตรวจงาน','btn flight-secondary row-review');
+      btn.type='button'; btn.disabled=busy; btn.addEventListener('click',()=>loadStudent(s.id)); action.append(btn);
+      tr.append(name,system,stateCell,score,action); rows.append(tr);
+    });
+    if (!visible.length) { const tr=document.createElement('tr'), td=textNode('td','ไม่พบรายการตามตัวกรอง'); td.colSpan=5; tr.append(td); rows.append(tr); }
+    el('captainTotals').textContent=`${data.length} นักเรียน · ${UNIT_CATALOG.length} บทเรียน`;
+    if(known) el('captainOverviewNote').textContent=`แสดง ${visible.length} / ${data.length} คน · ยังไม่ส่ง ${data.length-submitted} คน`;
+  }
+  async function refreshOverview() {
+    if(busy) return;
+    const token=++epoch; packet=null; el('captainDetail').hidden=true; el('captainStudent').value='';
+    overview=null; renderOverview(); setBusy(true); el('captainOverviewNote').textContent='กำลังโหลดภาพรวมทั้งห้อง…';
+    try { const result=await api('captainOverview'); if(token!==epoch)return; overview=result.students; roster=result.students; renderOverview(); status(''); }
+    catch(err) { if(token===epoch){el('captainOverviewNote').textContent='โหลดภาพรวมไม่สำเร็จ · กดรีเฟรชเพื่อลองใหม่'; status(err.message,true);} }
+    finally { if(token===epoch)setBusy(false); }
+  }
+  el('captainRefresh').addEventListener('click',refreshOverview);
+  el('captainSearch').addEventListener('input',renderOverview);
+  el('captainFilter').addEventListener('change',renderOverview);
   window.openCaptainDesk = () => {
-    epoch++; code = ''; packet = null; busy = false;
+    epoch++; code = ''; packet = null; busy = false; roster=[]; overview=null; el('captainRows').replaceChildren();
     el('captainDesk').hidden = true; el('captainDetail').hidden = true;
     el('captainCode').value = ''; setBusy(false); switchView('viewLogin');
     selectCommuLoginRole('captain'); window.scrollTo(0,0);
   };
   window.closeCaptainDesk = () => {
-    epoch++; code = ''; packet = null; busy = false;
+    epoch++; code = ''; packet = null; busy = false; roster=[]; overview=null; el('captainRows').replaceChildren();
     for (const id of ['captainAnswers','captainMetrics','captainStudent','captainUnit']) el(id).replaceChildren();
     el('captainFeedback').value = ''; el('captainScore').value = ''; el('captainCode').value = '';
     el('captainSaved').textContent = ''; status(''); el('captainDesk').hidden = true; el('captainDetail').hidden = true;
@@ -2211,6 +2295,7 @@ function selectCommuLoginRole(role) {
     const token = ++epoch; code = el('captainCode').value; setBusy(true); status('กำลังโหลดรายชื่อนักเรียน…');
     try {
       const result = await api('captainRoster'); if (token !== epoch) return;
+      roster = result.students; overview=null;
       const students = el('captainStudent'); students.replaceChildren();
       option(students, '', 'เลือกนักเรียน');
       result.students.forEach(s => option(students,s.id,`${s.id} · ${s.name}`));
@@ -2218,23 +2303,23 @@ function selectCommuLoginRole(role) {
       UNIT_CATALOG.forEach(u => option(units,String(u.unit),`Stop ${String(u.unit).padStart(2,'0')} · ${u.title}`));
       el('captainCode').value = ''; status(''); el('captainDesk').hidden = false;
       switchView('viewCaptain'); window.scrollTo(0,0);
-      el('captainTotals').textContent = `${result.students.length} นักเรียน · ${UNIT_CATALOG.length} บทเรียน`;
+      el('captainSearch').value=''; el('captainFilter').value='all'; renderOverview();
       status('');
     } catch(err) { if (token === epoch) { code = ''; el('captainCode').value = ''; status(err.message, true); } }
-    finally { if (token === epoch) setBusy(false); }
+    finally { if (token === epoch) {setBusy(false); if(code && !el('captainDesk').hidden) refreshOverview();} }
   });
-  el('captainStudent').addEventListener('change', async () => {
+  async function loadStudent(id) {
     if (busy) return;
     const token = ++epoch; packet = null; el('captainDetail').hidden = true;
-    const id = el('captainStudent').value; if (!id) return;
+    if (!id) return; el('captainStudent').value=id; renderOverview();
     setBusy(true); status('กำลังโหลดผลการเรียนและคำตอบ…');
     try {
       const result = await api('captainReview', { studentId: id }); if (token !== epoch) return;
-      packet = result; status(''); render();
+      packet = result; status(''); render(); el('captainDetail').scrollIntoView({behavior:'smooth',block:'start'});
     } catch(err) { if (token === epoch) status(err.message); }
     finally { if (token === epoch) setBusy(false); }
-  });
-  el('captainUnit').addEventListener('change', () => { if (!busy) render(); });
+  }
+  el('captainUnit').addEventListener('change', () => { if (!busy) { packet=null; el('captainStudent').value=''; el('captainDetail').hidden=true; renderOverview(); } });
   function render() {
     if (!packet) return;
     const unit = el('captainUnit').value, lesson = UNITS_DATA[unit] || {};
@@ -2243,6 +2328,8 @@ function selectCommuLoginRole(role) {
     const grade = packet.grades[unit];
     el('captainDetail').hidden = false;
     el('captainUnitTitle').textContent = `Stop ${unit} · ${lesson.title || ''}`;
+    const student=roster.find(s=>s.id===el('captainStudent').value);
+    el('captainSelectedName').textContent=student?`${student.id} · ${student.name}`:'';
     el('captainSubmission').textContent = rec ? `ส่งผลแล้ว · ${rec.status}` : 'ยังไม่ส่งผลสุดท้าย · ข้อมูลร่างไม่ใช่คะแนนจริง';
     const metrics = el('captainMetrics'); metrics.replaceChildren();
     for (const [label,value] of [['Vocabulary',rec?.vocabScore ?? draft.vocabScore],['Listening & Blanks',rec?.blankScore ?? draft.blankScore],['Speaking',rec ? `${rec.speakingAvg}%` : '—']]) {
@@ -2278,7 +2365,9 @@ function selectCommuLoginRole(role) {
     setBusy(true); status('กำลังบันทึกคะแนน…');
     try {
       const result = await api('captainGrade',{studentId:id,unit,score,feedback}); if (token !== epoch) return;
-      packet.grades[unit] = result.grade; status('บันทึกคะแนนสำเร็จ'); render();
+      packet.grades[unit] = result.grade;
+      const student=overview?.find(s=>s.id===id); if(student?.units?.[unit]) student.units[unit].score=result.grade.score;
+      status('บันทึกคะแนนสำเร็จ'); render(); renderOverview();
     } catch(err) { if (token === epoch) status(err.message); }
     finally { if (token === epoch) setBusy(false); }
   });
