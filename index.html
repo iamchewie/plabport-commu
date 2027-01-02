@@ -350,8 +350,88 @@
   }
 </style>
 
+
+<style id="commu-v26-navigation">
+  :root { --nav-width: 244px; }
+  #commuNav { display: none; }
+  body.commu-student #commuNav { display: flex; }
+  #commuNav {
+    position: fixed; inset: 0 auto 0 0; width: var(--nav-width); z-index: 60;
+    flex-direction: column; gap: 16px; padding: 23px 17px;
+    background: #fcfafd; border-right: 1px solid #ded8e8; overflow-y: auto;
+  }
+  body.commu-student > .view.active { margin-left: var(--nav-width); }
+  .nav-brand { display: flex; align-items: center; gap: 11px; }
+  .nav-brand-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+    background: #173e51; color: #f1d7a4; border-radius: 14px; font-size: 25px; }
+  .nav-brand strong { display: block; color: #173e51; font-size: 17px; line-height: 1.25; }
+  .nav-brand small { display: block; font-size: 12px; color: #746b91; margin-top: 4px; }
+  .nav-group { font-size: 11px; font-weight: 800; letter-spacing: .09em; color: #746b91; margin: 8px 5px -8px; }
+  .nav-item { display: flex; align-items: center; text-align: left; gap: 10px; width: 100%;
+    border: 0; border-radius: 13px; padding: 12px 9px; background: transparent; cursor: pointer;
+    color: #52616e; font-size: 14px; font-weight: 800; line-height: 1.35; }
+  .nav-item:hover, .nav-item[aria-current="page"] { background: #e9e0f2; color: #55456d; }
+  .nav-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: none;
+    background: #eee8f4; border-radius: 10px; color: #62577f; font-size: 18px; }
+  .nav-icon svg { width: 19px; height: 19px; }
+  .nav-short { display: none; }
+  .nav-progress { margin-top: auto; background: #eeeaf4; border-radius: 14px; padding: 13px; font-size: 12px; }
+  .nav-progress .progress-meta { font-size: 12px; }
+  .nav-progress small { display: block; margin-top: 9px; color: #746b91; }
+  #viewWords .app-wrap, #viewRecord .app-wrap { max-width: 1180px; }
+  .collection-hero { background: linear-gradient(115deg,#173e51,#63577f); color: #fff;
+    border-radius: 19px; padding: 24px; margin-bottom: 16px; }
+  .collection-hero h1 { margin: 4px 0; font-size: clamp(25px,3vw,36px); line-height: 1.2; }
+  .collection-hero .eyebrow { color: #f1d7a4; }
+  .collection-hero p { margin: 7px 0 0; color: #f2eaf8; }
+  .collection-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
+  .collection-tools label { flex: 1 1 180px; font-size: 13px; font-weight: 700; color: #62577f; }
+  .collection-tools input, .collection-tools select { display: block; margin-top: 5px; padding: 10px; background: #fff; }
+  .collection-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  .passport-word, .record-unit { border: 1px solid #e2dbea; border-radius: 14px; background: #fcfafc; padding: 14px; min-width: 0; overflow-wrap: anywhere; }
+  .passport-word h3, .record-unit h3 { margin: 5px 0; color: #173e51; font-size: 18px; line-height: 1.35; }
+  .passport-word p, .record-unit p { margin: 5px 0; }
+  .passport-word .word-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .passport-word .word-line button { flex: none; }
+  .collection-empty { padding: 22px; text-align: center; background: #f6f2fa; color: #62577f; border-radius: 13px; }
+  .record-unit { display: flex; flex-direction: column; gap: 5px; }
+  .record-unit .record-grade { border-top: 1px dashed #d9cee5; margin-top: 8px; padding-top: 9px; white-space: pre-wrap; }
+  .record-unit .record-grade strong { color: #39705e; }
+  .record-code-panel { background: #f6f1fa; border: 1px solid #e1d8ed; border-radius: 14px; padding: 15px; margin-bottom: 15px; }
+  #recordAccessForm { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+  #recordAccessCode { flex: 1 1 180px; min-width: 0; padding: 10px; border: 1px solid #d5ccdf; border-radius: 9px; font: inherit; }
+  #captainRecordCodeBox { background: #f6f1fa; border: 1px solid #e1d8ed; border-radius: 12px; padding: 12px; margin-top: 14px; }
+  #captainIssuedCode { overflow-wrap: anywhere; user-select: all; font-weight: 800; }
+  @media(max-width:1200px) and (min-width:901px) { #viewHub .unit-grid, .collection-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+  @media(max-width:900px) {
+    body.commu-student > .view.active { margin-left: 0; padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+    #commuNav { inset: auto 0 0; width: 100%; flex-direction: row; justify-content: space-between;
+      gap: 4px; padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid #ded8e8;
+      box-shadow: 0 -4px 16px #4e3c6b12; overflow: visible; }
+    #commuNav .nav-brand, #commuNav .nav-group, #commuNav .nav-progress, .nav-long { display: none; }
+    .nav-item { flex: 1 1 0; flex-direction: column; text-align: center; gap: 3px; padding: 5px 2px; min-width: 0; }
+    .nav-short { display: block; font-size: 11px; }
+    .nav-icon { width: 29px; height: 29px; }
+    .collection-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media(max-width:480px) { .collection-grid { grid-template-columns: 1fr; } .collection-hero { padding: 18px; } }
+</style>
+
 </head>
 <body>
+
+<nav id="commuNav" aria-label="Communication terminal navigation">
+  <div class="nav-brand"><span class="nav-brand-icon" aria-hidden="true">✈</span><div><strong>Plab-port to English</strong><small>English for Communication</small></div></div>
+  <div class="nav-group">COMMUNICATION TERMINAL</div>
+  <button type="button" class="nav-item" data-nav="home" onclick="commuNavigate('home')"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="nav-long">Departure Hall</span><span class="nav-short">Home</span></button>
+  <div class="nav-group">PASSENGER COLLECTION</div>
+  <button type="button" class="nav-item" data-nav="words" onclick="commuNavigate('words')"><span class="nav-icon" aria-hidden="true">Aa</span><span class="nav-long">My Word Passport</span><span class="nav-short">Words</span></button>
+  <button type="button" class="nav-item" data-nav="record" onclick="commuNavigate('record')"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M8 12h8m-8 4h5"/></svg></span><span class="nav-long">My Flight Record</span><span class="nav-short">Record</span></button>
+  <div class="nav-group">CAPTAIN SERVICE</div>
+  <button type="button" class="nav-item" data-nav="captain" onclick="commuNavigate('captain')"><span class="nav-icon" aria-hidden="true">✈</span><span class="nav-long">Captain’s Desk</span><span class="nav-short">Captain</span></button>
+  <div class="nav-progress"><div class="progress-meta"><strong>Journey progress</strong><span id="navProgressText">0 / 16</span></div><div class="progress-track"><div class="progress-fill" id="navProgressFill"></div></div><small>V.2.6 · Online · Gate 06</small></div>
+</nav>
+
 
   <!-- VIEW 1: LOGIN -->
   <section id="viewLogin" class="view active">
@@ -1978,6 +2058,12 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
             <label>บทเรียน<select id="captainUnit"></select></label>
           </div>
           <p class="subtle" id="captainTotals"></p>
+          <div id="captainRecordCodeBox" hidden>
+            <strong>Private Flight Record · รหัสเปิดดูผลประเมินของนักเรียน</strong>
+            <p class="subtle">สร้างรหัสให้นักเรียนคนที่เลือก ส่งให้เป็นการส่วนตัวเท่านั้น การสร้างใหม่จะยกเลิกรหัสเก่า</p>
+            <button type="button" class="btn flight-secondary" id="captainIssueCode">สร้าง / เปลี่ยนรหัสส่วนตัว</button>
+            <p id="captainIssuedCode" role="status"></p>
+          </div>
         </div>
         <div id="captainDetail" hidden>
           <div class="card">
@@ -2029,6 +2115,7 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
     busy = value;
     for (const id of ['captainStudent', 'captainUnit']) el(id).disabled = value;
     el('captainAuthForm').querySelector('button').disabled = value;
+    el('captainIssueCode').disabled = value || !packet;
     el('captainSave').disabled = value || !packet?.records?.some(r => String(r.unit) === el('captainUnit').value);
   }
   async function api(action, data = {}) {
@@ -2043,6 +2130,7 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
   }
   window.openCaptainDesk = () => {
     epoch++; code = ''; packet = null; busy = false;
+    el('captainRecordCodeBox').hidden = true; el('captainIssuedCode').textContent = '';
     el('captainAuth').hidden = false; el('captainDesk').hidden = true; el('captainDetail').hidden = true;
     el('captainCode').value = ''; status(''); setBusy(false); switchView('viewCaptain'); window.scrollTo(0,0);
   };
@@ -2050,6 +2138,7 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
     epoch++; code = ''; packet = null; busy = false;
     for (const id of ['captainAnswers','captainMetrics','captainStudent','captainUnit']) el(id).replaceChildren();
     el('captainFeedback').value = ''; el('captainScore').value = ''; el('captainCode').value = '';
+    el('captainRecordCodeBox').hidden = true; el('captainIssuedCode').textContent = '';
     el('captainSaved').textContent = ''; status(''); el('captainDesk').hidden = true; el('captainDetail').hidden = true;
     switchView('viewLogin'); window.scrollTo(0,0);
   };
@@ -2072,11 +2161,24 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
   el('captainStudent').addEventListener('change', async () => {
     if (busy) return;
     const token = ++epoch; packet = null; el('captainDetail').hidden = true;
+    el('captainRecordCodeBox').hidden = true; el('captainIssuedCode').textContent = '';
     const id = el('captainStudent').value; if (!id) return;
     setBusy(true); status('กำลังโหลดผลการเรียนและคำตอบ…');
     try {
       const result = await api('captainReview', { studentId: id }); if (token !== epoch) return;
-      packet = result; status(''); render();
+      packet = result; el('captainRecordCodeBox').hidden = false; status(''); render();
+    } catch(err) { if (token === epoch) status(err.message); }
+    finally { if (token === epoch) setBusy(false); }
+  });
+  el('captainIssueCode').addEventListener('click', async () => {
+    if (busy || !packet) return;
+    const token = epoch, id = el('captainStudent').value;
+    setBusy(true); status('กำลังสร้างรหัสส่วนตัว…'); el('captainIssuedCode').textContent = '';
+    try {
+      const result = await api('captainIssueRecordCode', {studentId:id});
+      if (token !== epoch) return;
+      el('captainIssuedCode').textContent = result.recordCode;
+      status('สร้างรหัสแล้ว · คัดลอกและส่งให้นักเรียนเป็นส่วนตัว');
     } catch(err) { if (token === epoch) status(err.message); }
     finally { if (token === epoch) setBusy(false); }
   });
@@ -2131,5 +2233,141 @@ const submitStatus23=$('submitMsg');new MutationObserver(()=>{const t=submitStat
 })();
 
 </script>
+
+<section id="viewWords" class="view">
+  <div class="app-wrap">
+    <div class="collection-hero"><div class="eyebrow">PASSENGER COLLECTION · GATE 06</div><h1>My Word Passport</h1><p>สมุดสะสมคำศัพท์จากบทเรียน · Listen, remember and grow.</p></div>
+    <div class="card">
+      <div class="progress-meta"><strong id="wordPassportCount">0 คำ</strong><button class="btn flight-secondary" onclick="commuNavigate('home')">← กลับหน้าเลือกบท</button></div>
+      <div class="collection-tools"><label>เลือกบทเรียน<select id="passportUnit" onchange="renderWordPassport()"><option value="all">ทุกบท</option></select></label><label>ค้นหาคำศัพท์<input id="passportSearch" type="search" placeholder="English / ไทย" oninput="renderWordPassport()"></label></div>
+      <div id="passportWords" class="collection-grid"></div>
+      <p id="passportAudioStatus" class="subtle" role="status"></p>
+    </div>
+  </div>
+</section>
+<section id="viewRecord" class="view">
+  <div class="app-wrap">
+    <div class="collection-hero"><div class="eyebrow">PASSENGER COLLECTION · GATE 06</div><h1>My Flight Record</h1><p>ประวัติการเรียนและผลประเมินจาก Captain Chewy</p></div>
+    <div class="card">
+      <div class="progress-meta"><strong id="recordSummary"></strong><button class="btn flight-secondary" onclick="commuNavigate('home')">← กลับหน้าเลือกบท</button></div>
+      <div class="record-code-panel">
+        <strong>Captain Chewy’s Feedback · ข้อมูลส่วนตัว</strong>
+        <p class="subtle">กรอกรหัสเปิดดูผลประเมินที่ครูแจกให้เป็นรายบุคคล (ไม่ใช่รหัสนักเรียน) เพื่อดูคะแนนจริงและ Feedback ไม่ต้องใช้รหัสนี้ตอนเข้าเรียน</p>
+        <form id="recordAccessForm"><input id="recordAccessCode" type="password" autocomplete="off" required placeholder="รหัสเปิดดูผลประเมิน" aria-label="รหัสเปิดดูผลประเมิน"><button class="btn flight-action" type="submit">เปิดผลประเมิน</button><button type="button" class="btn flight-secondary" onclick="hideCommuGrades()">ซ่อนผลประเมิน</button></form>
+        <p id="recordAccessStatus" class="subtle" role="status"></p>
+      </div>
+      <div id="flightRecords" class="collection-grid"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* V2.6 · Navigation and passenger collection. Existing lesson functions are retained. */
+let commuPrivateGrades = null;
+let commuGradeEpoch = 0;
+const navSwitch26 = switchView;
+switchView = function(viewId) {
+  navSwitch26(viewId);
+  const map = { viewHub: 'home', viewLesson: 'home', viewWords: 'words', viewRecord: 'record' };
+  document.body.classList.toggle('commu-student', !!currentStudentId && !!map[viewId]);
+  document.querySelectorAll('#commuNav [data-nav]').forEach(button => {
+    if (map[viewId] === button.dataset.nav) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  if (viewId !== 'viewRecord') clearCommuGrades();
+  if (viewId === 'viewLogin') { document.getElementById('passportSearch').value = ''; document.getElementById('passportUnit').value = 'all'; document.getElementById('passportWords').replaceChildren(); }
+  updateCommuNav();
+};
+function updateCommuNav() {
+  const n = new Set(studentRecords.filter(r => r.status === 'Passed' && UNITS_DATA[Number(r.unit)]).map(r => Number(r.unit))).size;
+  document.getElementById('navProgressText').textContent = `${n} / ${UNIT_CATALOG.length}`;
+  document.getElementById('navProgressFill').style.width = `${n / UNIT_CATALOG.length * 100}%`;
+}
+const overall26 = updateOverallProgressUI;
+updateOverallProgressUI = function() { overall26(); updateCommuNav(); };
+function clearCommuGrades() {
+  commuGradeEpoch++;
+  commuPrivateGrades = null;
+  document.getElementById('recordAccessCode').value = '';
+  document.getElementById('recordAccessStatus').textContent = '';
+  document.querySelector('#recordAccessForm button[type="submit"]').disabled = false;
+  document.getElementById('flightRecords').replaceChildren();
+}
+function hideCommuGrades() { clearCommuGrades(); renderFlightRecord(); }
+function commuNavigate(target) {
+  if (!currentStudentId || loginBusy || savingFinal || stageBusy || document.getElementById('stageConfirm').open) return;
+  if (document.getElementById('viewLesson').classList.contains('active')) {
+    stopRecording(); stopSpeech(); scheduleSaveSubProgress();
+  } else stopSpeech();
+  if (target === 'home') { showHub(); return; }
+  if (target === 'captain') {
+    // End the student view before entering the separate teacher session.
+    logout(); openCaptainDesk(); return;
+  }
+  currentUnitData = null;
+  if (target === 'words') { switchView('viewWords'); renderWordPassport(); }
+  if (target === 'record') { switchView('viewRecord'); renderFlightRecord(); }
+  window.scrollTo(0,0);
+}
+function passportEntries() {
+  return UNIT_CATALOG.flatMap(item => {
+    const lesson = UNITS_DATA[item.unit];
+    if (!lesson) return [];
+    const passed = studentRecords.some(r => Number(r.unit) === item.unit && r.status === 'Passed');
+    const heard = new Set(allSubProgress[item.unit]?.listenedWords || []);
+    return lesson.vocabulary.map((v,i) => ({...v, i, unit:item.unit, title:item.title,
+      info:WORD_ENRICHMENT[item.unit]?.[i] || [], pos:POS_BY_UNIT[item.unit]?.[v.word] || ''}))
+      .filter(v => passed || heard.has(v.word));
+  });
+}
+const passportSelect = document.getElementById('passportUnit');
+UNIT_CATALOG.forEach(u => { const opt = document.createElement('option'); opt.value = u.unit; opt.textContent = `Stop ${u.unit} · ${u.title}`; passportSelect.append(opt); });
+function renderWordPassport() {
+  const entries = passportEntries(), unit = passportSelect.value;
+  const query = document.getElementById('passportSearch').value.trim().toLowerCase();
+  document.getElementById('wordPassportCount').textContent = `${entries.length} คำสะสม (นับแยกตามบท)`;
+  const shown = entries.filter(w => (unit === 'all' || String(w.unit) === unit) && [w.word,w.info[0],w.meaning].join(' ').toLowerCase().includes(query));
+  document.getElementById('passportWords').innerHTML = shown.length ? shown.map(w => `
+    <article class="passport-word"><div class="eyebrow">STOP ${String(w.unit).padStart(2,'0')} · COLLECTED</div>
+    <div class="word-line"><h3>${esc(w.word)} <span class="pos">(${esc(w.pos)})</span></h3><button class="btn btn-secondary audio-icon" aria-label="ฟังคำศัพท์" onclick="playPassportWord(${w.unit},${w.i})">${speakerIcon}</button></div>
+    <div class="ipa">${w.info[3] ? '/'+esc(w.info[3])+'/' : ''}</div><p class="thai-meaning">${esc(w.info[0])}</p><p class="subtle">${esc(w.meaning)}</p><p>${esc(w.info[1])}</p></article>`).join('') : '<div class="collection-empty">ยังไม่มีคำศัพท์ตรงกับรายการนี้ · เริ่มฟังคำศัพท์ในบทเรียนเพื่อสะสมใน Passport</div>';
+}
+function playPassportWord(unit,index) {
+  const word = UNITS_DATA[unit]?.vocabulary[index]?.word;
+  if (!word || !currentStudentId) return;
+  const ok = speakText(vocabAudio(word),'female');
+  document.getElementById('passportAudioStatus').textContent = ok ? `Playing: ${word}` : 'อุปกรณ์ไม่รองรับเสียงภาษาอังกฤษ';
+}
+function renderFlightRecord() {
+  if (!currentStudentId) return;
+  const grades = commuPrivateGrades;
+  const evaluated = grades ? UNIT_CATALOG.filter(u => Number.isFinite(grades[u.unit]?.score)) : [];
+  const total = evaluated.reduce((sum,u) => sum + grades[u.unit].score,0);
+  document.getElementById('recordSummary').textContent = `ส่งผลแล้ว ${new Set(studentRecords.map(r=>Number(r.unit)).filter(u=>UNITS_DATA[u])).size} / ${UNIT_CATALOG.length} บท${grades ? ` · ประเมินแล้ว ${evaluated.length} บท · ${total}/${evaluated.length*10 || 0} คะแนน` : ''}`;
+  document.getElementById('flightRecords').innerHTML = UNIT_CATALOG.map(u => {
+    const r = studentRecords.find(x => Number(x.unit) === u.unit), d = allSubProgress[u.unit], grade = grades?.[u.unit];
+    const state = r ? (r.status === 'Passed' ? 'ผ่านแล้ว' : 'ส่งแล้ว · ยังไม่ผ่าน') : d ? 'กำลังเรียน' : 'ยังไม่เริ่ม';
+    return `<article class="record-unit"><div class="eyebrow">STOP ${String(u.unit).padStart(2,'0')}</div><h3>${esc(u.title)}</h3><span class="badge ${r?.status === 'Passed'?'badge-pass':'badge-idle'}">${state}</span><p class="subtle">Vocabulary: ${esc(r?.vocabScore ?? d?.vocabScore ?? '—')}<br>Listening: ${esc(r?.blankScore ?? d?.blankScore ?? '—')}<br>Speaking: ${r ? esc(r.speakingAvg)+'%' : '—'}</p><div class="record-grade">${grades ? (grade ? `<strong>${esc(grade.score)} / 10</strong><p>${esc(grade.feedback || 'ไม่มีข้อเสนอแนะเพิ่มเติม')}</p>` : 'รอการประเมิน') : 'คะแนนจริง · เปิดด้วยรหัสส่วนตัว'}</div></article>`;
+  }).join('');
+}
+document.getElementById('recordAccessForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const id = currentStudentId, code = document.getElementById('recordAccessCode').value.trim();
+  if (!id || !code) return;
+  clearCommuGrades(); renderFlightRecord();
+  const epoch = commuGradeEpoch, button = event.currentTarget.querySelector('button[type="submit"]');
+  const status = document.getElementById('recordAccessStatus');
+  button.disabled = true; status.textContent = 'กำลังตรวจสอบรหัสส่วนตัว…';
+  try {
+    const res = await fetch(SCRIPT_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'studentCaptainGrades',studentId:id,recordCode:code}),cache:'no-store'});
+    const data = await res.json();
+    if (!data.ok) throw Error(data.message || 'เปิดผลประเมินไม่สำเร็จ');
+    if (epoch !== commuGradeEpoch || currentStudentId !== id) return;
+    commuPrivateGrades = data.grades || {}; renderFlightRecord(); status.textContent = 'เปิดผลประเมินแล้ว';
+  } catch(err) { if (epoch === commuGradeEpoch) status.textContent = err.message; }
+  finally { if (epoch === commuGradeEpoch) button.disabled = false; }
+});
+</script>
+
 </body>
 </html>
